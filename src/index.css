@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-navy-900: #0A1A2F;
+  --color-navy-800: #0F2240;
+  --color-navy-700: #142B52;
+  --color-navy-600: #1A3463;
+  --color-navy-500: #1F3D75;
+  --color-navy-200: #D2DBF7;
+  --color-navy-100: #E4E9F9;
+  --color-navy-50: #F3F6FD;
+
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E5E7EB;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-navy-900 font-sans antialiased;
+  }
+  
+  ::selection {
+    @apply bg-navy-700 text-white;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-50;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-500 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-navy-600;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl;
+  }
+  
+  .section-padding {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+  
+  .card {
+    @apply bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+  
+  .btn-primary {
+    @apply bg-navy-900 text-white px-6 py-3 rounded-lg font-medium 
+           hover:bg-navy-800 transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-navy-500 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-navy-900 px-6 py-3 rounded-lg font-medium border border-slate-200
+           hover:bg-slate-50 transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-navy-500 focus:ring-offset-2;
+  }
+  
+  .heading-1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight;
+  }
+  
+  .heading-2 {
+    @apply text-3xl sm:text-4xl font-bold leading-tight;
+  }
+  
+  .heading-3 {
+    @apply text-2xl sm:text-3xl font-semibold;
+  }
+  
+  .text-muted {
+    @apply text-gray-600;
+  }
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Three.js canvas */
+.three-canvas {
+  @apply w-full h-full;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply animate-pulse bg-slate-200 rounded;
+}
+
+/* Force noir pour Home page - override tout avec spécificité maximale */
+section .home-title-black,
+section h1.home-title-black,
+section h1.home-title-black span {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+section .home-text-black,
+section p.home-text-black {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+section .home-button-black,
+section a.home-button-black,
+section .home-button-black:hover {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+section .home-button-white,
+section a.home-button-white,
+section .home-button-white:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
