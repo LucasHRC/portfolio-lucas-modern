@@ -27,6 +27,10 @@ export const skillNodes: GraphNode[] = [
   { id: 'skill-rd', label: 'R&D & Innovation', type: 'SKILL', descriptionShort: 'Design thinking, prototypage rapide, tests' },
   { id: 'skill-web', label: 'Dev Web (HTML/Tailwind/React)', type: 'SKILL', descriptionShort: 'Interfaces modernes, responsive design' },
   { id: 'skill-devops', label: 'Cloud & Docker', type: 'SKILL', descriptionShort: 'Containers, déploiement, infrastructure' },
+  { id: 'skill-crisis', label: 'Gestion de crise & responsabilité', type: 'SKILL', descriptionShort: 'Gestion du stress, protocoles stricts, décisions sous pression' },
+  { id: 'skill-discipline', label: 'Discipline & Endurance', type: 'SKILL', descriptionShort: 'Rigueur quotidienne, constance, résilience, gestion effort long terme' },
+  { id: 'skill-leadership', label: 'Leadership & Transmission', type: 'SKILL', descriptionShort: 'Coaching, pédagogie, communication, structuration' },
+  { id: 'skill-performance', label: 'Performance & Organisation', type: 'SKILL', descriptionShort: 'Planification long terme, optimisation, analyse performances' },
 ]
 
 // Projets personnels (PROJECT)
@@ -45,7 +49,7 @@ export const projectNodes: GraphNode[] = [
     type: 'PROJECT',
     slug: '4hirschauer',
     descriptionShort: 'Plateforme SaaS de réservation',
-    descriptionLong: 'Plateforme complète de gestion locative : Supabase (DB, auth), n8n (pricing dynamique, emails), interface Tailwind, déploiement Hostinger. En production pour un business locatif réel.',
+    descriptionLong: 'Plateforme complète de gestion locative : Supabase appliqué dans le futur (DB, auth), n8n (pricing dynamique, emails), interface Tailwind, déploiement Hostinger. En production pour un business locatif réel.',
   },
   {
     id: 'proj-24h',
@@ -62,22 +66,6 @@ export const projectNodes: GraphNode[] = [
     slug: 'pianopatch',
     descriptionShort: 'Produit cuir recyclé - Kickstarter',
     descriptionLong: 'Conception, design, prototypage d\'un produit en cuir recyclé. Étude de marché, stratégie Kickstarter, branding, campagne. Démarche éco-conception et innovation responsable.',
-  },
-  {
-    id: 'proj-mydaily',
-    label: 'MyDailyAgent',
-    type: 'PROJECT',
-    slug: 'mydailyagent',
-    descriptionShort: 'Assistant santé intelligent',
-    descriptionLong: 'Dashboard React/TypeScript, analyse séances sport par IA, génération recettes adaptatives selon calories, liste courses IA. Pipeline Supabase + n8n + LLM local Mac Mini M4.',
-  },
-  {
-    id: 'proj-immich',
-    label: 'Immich Cloud Photo',
-    type: 'PROJECT',
-    slug: 'immich-cloud-photo',
-    descriptionShort: 'Serveur cloud photo personnel',
-    descriptionLong: 'Serveur Docker local, SSD externe monté, upload massif Google Takeout, analyse doublons, LaunchAgent macOS, préparation accès HTTPS Cloudflare.',
   },
 ]
 
@@ -107,6 +95,22 @@ export const experienceNodes: GraphNode[] = [
     descriptionShort: 'IoT & Software Developer - Malta Industry 4.0',
     descriptionLong: 'Projets mécatroniques et IoT pour l\'équipe Industry 4.0. Conception de stations de recharge connectées, tablettes nominatives, montres de suivi. Tests en environnement industriel international.',
   },
+  {
+    id: 'exp-aquaboulevard',
+    label: 'Sauveteur Aquatique Aquaboulevard',
+    type: 'EXPERIENCE',
+    slug: 'aquaboulevard',
+    descriptionShort: 'BNSSA - Aquaboulevard de Paris',
+    descriptionLong: 'Sauveteur aquatique à l\'Aquaboulevard de Paris, l\'un des complexes aquatiques les plus fréquentés de France. Responsable de la sécurité de centaines de personnes par jour. Gestion de situations d\'urgence, application rigoureuse des protocoles PSE1 et BNSSA. Expérience en conditions extrêmes (canicule, affluence record).',
+  },
+  {
+    id: 'exp-triathlon',
+    label: 'Triathlon',
+    type: 'EXPERIENCE',
+    slug: 'triathlon',
+    descriptionShort: 'Championnat de France UNSS Top 5 — Coaching — Discipline',
+    descriptionLong: 'Parcours triathlon complet : natation compétitive (4 podiums), équipe compétitive, stages intensifs, Championnat de France UNSS (Top 5), coaching jeunesse, classe triathlon Lycée Michelet. Discipline, rigueur, endurance, transmission.',
+  },
 ]
 
 // Définition des liens (edges)
@@ -131,16 +135,6 @@ export const graphEdges: GraphEdge[] = [
   { sourceId: 'proj-pianopatch', targetId: 'skill-cad' },
   { sourceId: 'proj-pianopatch', targetId: 'skill-rd' },
   
-  // MyDailyAgent
-  { sourceId: 'proj-mydaily', targetId: 'skill-ia' },
-  { sourceId: 'proj-mydaily', targetId: 'skill-automation' },
-  { sourceId: 'proj-mydaily', targetId: 'skill-supabase' },
-  { sourceId: 'proj-mydaily', targetId: 'skill-web' },
-  
-  // Immich
-  { sourceId: 'proj-immich', targetId: 'skill-devops' },
-  { sourceId: 'proj-immich', targetId: 'skill-automation' },
-  
   // Microsoft 2017 (première expérience)
   { sourceId: 'exp-microsoft', targetId: 'skill-ia' },
   { sourceId: 'exp-microsoft', targetId: 'skill-threejs' },
@@ -156,6 +150,16 @@ export const graphEdges: GraphEdge[] = [
   { sourceId: 'exp-stmicro', targetId: 'skill-cad' },
   { sourceId: 'exp-stmicro', targetId: 'skill-3dprint' },
   { sourceId: 'exp-stmicro', targetId: 'skill-rd' },
+  
+  // Aquaboulevard (expérience)
+  { sourceId: 'exp-aquaboulevard', targetId: 'skill-crisis' },
+  { sourceId: 'exp-aquaboulevard', targetId: 'skill-rd' },
+  
+  // Triathlon (expérience centrale)
+  { sourceId: 'exp-triathlon', targetId: 'skill-discipline' },
+  { sourceId: 'exp-triathlon', targetId: 'skill-performance' },
+  { sourceId: 'exp-triathlon', targetId: 'skill-leadership' },
+  { sourceId: 'exp-triathlon', targetId: 'skill-crisis' },
 ]
 
 // Tous les noeuds combinés

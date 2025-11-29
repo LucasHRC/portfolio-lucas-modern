@@ -1,0 +1,1993 @@
+{
+  "app": {
+    "name": "Portfolio Lucas Hirschauer"
+  },
+  "home": {
+    "hero": {
+      "title": "Lucas Hirschauer",
+      "subtitle": "Ingénieur Innovation & R&D",
+      "p1": "Je conçois des solutions techniques à partir de besoins réels — de l'analyse métier au prototype fonctionnel, jusqu'à l'automatisation et la mise en production.",
+      "p2": "Étudiant ingénieur en dernière année à l'ESILV (Creative Technology – IA & 3D), j'interviens à la frontière entre ingénierie, conseil et développement.",
+      "p3": "J'analyse un besoin, j'identifie les contraintes, puis je conçois et développe des POC concrets : prototypes hardware, outils logiciels, workflows automatisés, maquettes 3D ou plateformes IA.",
+      "ctaAbout": "À propos",
+      "ctaPortfolio": "Portfolio",
+      "ctaContact": "Me contacter"
+    },
+    "stats": {
+      "p1Label": "Projets techniques menés",
+      "p2Label": "Brevet déposé (Race&Lock)",
+      "p3Label": "Domaines clés : IA, 3D, IoT, Automatisation",
+      "p4Label": "Ans d'expérimentations, prototypes & R&D appliquée",
+      "objective": "Mon objectif : passer rapidement d'une idée à une solution testable, robuste et alignée avec les usages terrain."
+    },
+    "language": {
+      "label": "Langue",
+      "fr": "FR",
+      "en": "EN"
+    }
+  },
+  "header": {
+    "nav": {
+      "home": "Accueil",
+      "portfolio": "Portfolio",
+      "neuralMap": "Neural Map",
+      "contact": "Contact",
+      "about": "À propos"
+    },
+    "profile": {
+      "avatarAlt": "Portrait de Lucas Hirschauer",
+      "name": "Lucas Hirschauer",
+      "subtitle": "22 ans • ESILV — M2 Creative Technologies",
+      "bio": "Ingénieur en devenir, passionné par l'innovation, la 3D, l'IA et l'automatisation de systèmes concrets.",
+      "signatureAlt": "Signature de Lucas Hirschauer",
+      "close": "Fermer"
+    }
+  },
+  "about": {
+    "hero": {
+      "title": "À propos",
+      "intro": "Ingénieur créatif passionné par l'innovation. Je transforme des idées en produits fonctionnels, de la conception 3D à l'IA, en passant par l'automatisation."
+    },
+    "who": {
+      "title": "Qui je suis",
+      "p1": "Étudiant ingénieur en dernière année à l'ESILV (M2 Creative Technology), je me spécialise dans le prototypage rapide et l'innovation concrète.",
+      "p2": "Ma particularité : je maîtrise toute la chaîne de création, du hardware (conception CAO, impression 3D, tests mécaniques) au software (automatisation, IA, infrastructure). J'ai déposé un brevet, créé des plateformes SaaS en production, et monté un serveur IA complet sur Mac Mini M4.",
+      "p3": "Mon approche : transformer une idée en prototype fonctionnel rapidement, tester, itérer, et passer à l'industrialisation quand c'est validé.",
+      "ctaPortfolio": "Voir mes projets",
+      "ctaContact": "Me contacter"
+    },
+    "timeline": {
+      "title": "Parcours",
+      "sport": "Sport",
+      "professional": "Professionnel",
+      "innovation": "Innovation"
+    },
+    "skills": {
+      "title": "Compétences",
+      "hardware3d": {
+        "title": "Hardware & 3D",
+        "items": [
+          "CAO SolidWorks/Fusion",
+          "CATIA",
+          "Impression 3D",
+          "Prototypage rapide",
+          "Tests mécaniques"
+        ]
+      },
+      "softwareAuto": {
+        "title": "Software & Auto",
+        "items": [
+          "n8n workflows",
+          "Supabase",
+          "React/TypeScript",
+          "Docker",
+          "APIs REST"
+        ]
+      },
+      "aiMl": {
+        "title": "IA & ML",
+        "items": [
+          "LLMs locaux",
+          "Three.js 3D",
+          "Agents IA",
+          "WebGPU"
+        ]
+      },
+      "softskills": {
+        "title": "Soft Skills",
+        "items": [
+          "Curiosité",
+          "Proactivité",
+          "Communication",
+          "Adaptabilité",
+          "Résolution de problèmes"
+        ]
+      }
+    },
+    "ctaSection": {
+      "title": "Intéressé par mon profil ?",
+      "text": "Découvrez mes projets détaillés ou contactez-moi pour discuter d'une collaboration.",
+      "ctaPortfolio": "Voir mes projets",
+      "ctaContact": "Me contacter"
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "Contact",
+      "subtitle": "Discutons de votre projet — Innovation, prototypage ou automatisation"
+    },
+    "methods": {
+      "title": "Restons en contact",
+      "email": "Email",
+      "phone": "Téléphone",
+      "linkedin": "LinkedIn"
+    },
+    "availability": {
+      "title": "Disponibilité",
+      "text": "Actuellement à la recherche d'un stage de 6 mois en fin d'année, je suis particulièrement intéressé par les opportunités dans les domaines de la modélisation 3D et de l'automatisation de processus industriels. Passionné par l'innovation technique et la résolution de problèmes complexes, je souhaite contribuer à des projets stimulants qui allient créativité et expertise technique."
+    },
+    "form": {
+      "title": "Envoyez un message",
+      "description": "Ce formulaire est anonyme — vous pouvez m'envoyer un message sans partager vos données personnelles. Que ce soit pour un conseil sur le site, une question technique, ou si vous êtes recruteur, c'est un lien direct pour me contacter. Je recevrai votre message comme notification. Le backend sera implémenté prochainement.",
+      "labelMessage": "Message",
+      "placeholderMessage": "Votre message...",
+      "submit": "Envoyer le message"
+    },
+    "signatureAlt": "Signature de Lucas Hirschauer"
+  },
+  "projects": {
+    "page": {
+      "title": "Projets",
+      "subtitle": "De l'idée au prototype fonctionnel — Innovation hardware, software et design"
+    },
+    "cards": {
+      "raceLock": {
+        "title": "Race&Lock",
+        "subtitle": "Co-inventeur",
+        "description": "Antivol vélo breveté, pré-série validée, présenté au salon Vélo in Paris. Finaliste Moovjee 2023.",
+        "tags": ["Hardware", "3D", "Innovation", "Brevet"],
+        "featured": true
+      },
+      "fourHirschauer": {
+        "title": "Plateforme de réservation",
+        "subtitle": "4hirschauer",
+        "description": "Plateforme SaaS complète de réservation avec pricing dynamique, déployée en production. Utilisée par un business locatif réel.",
+        "tags": ["Web", "Automatisation", "Full-stack", "Production"],
+        "featured": true
+      },
+      "stmicroelectronics": {
+        "title": "Stage STMicroelectronics",
+        "subtitle": "Malta - Industry 4.0",
+        "description": "Solutions IoT pour Industry 4.0, tests en environnement industriel international. Stations recharge connectées.",
+        "tags": ["IoT", "Industrie 4.0", "Hardware"]
+      },
+      "skyvioo": {
+        "title": "CRM Skyvioo",
+        "subtitle": "Workflow automation",
+        "description": "CRM automatisé avec n8n, qualification prospects, emails HTML, en production chez Skyvioo. Gain de 15h/semaine.",
+        "tags": ["Automatisation", "CRM", "No-code"]
+      },
+      "innovationDefense": {
+        "title": "24H Innovation Défense",
+        "subtitle": "Forces Spéciales",
+        "description": "Tente modulaire prototypée en 24h pour le Ministère des Armées. Présentation finale devant jury militaire.",
+        "tags": ["Hardware", "Prototypage rapide"]
+      },
+      "pianopatch": {
+        "title": "PianoPatch",
+        "subtitle": "Kickstarter",
+        "description": "Produit cuir recyclé, campagne Kickstarter, démarche éco-conception. Expérience complète design produit + business model.",
+        "tags": ["Design produit", "Eco-conception"]
+      },
+      "aquaboulevard": {
+        "title": "Sauveteur Aquatique",
+        "subtitle": "Aquaboulevard de Paris - BNSSA",
+        "description": "Sauveteur aquatique à l'Aquaboulevard, l'un des complexes aquatiques les plus fréquentés de France. Responsable de la sécurité de centaines de personnes par jour. Gestion de situations d'urgence et conditions extrêmes.",
+        "tags": ["Sécurité", "Responsabilité", "Gestion de crise", "BNSSA"]
+      },
+      "triathlon": {
+        "title": "Triathlon",
+        "subtitle": "Championnat de France UNSS Top 5",
+        "description": "Parcours triathlon complet : natation compétitive (4 podiums), équipe compétitive, stages intensifs, Championnat de France UNSS (Top 5), coaching jeunesse. Discipline, rigueur, endurance, transmission.",
+        "tags": ["Sport", "Performance", "Coaching", "Discipline", "Endurance"]
+      }
+    },
+    "cta": {
+      "viewFull": "Voir le projet complet",
+      "arrow": "→"
+    },
+    "badge": {
+      "featured": "Projet phare"
+    }
+  },
+  "portfolio": {
+    "page": {
+      "title": "Portfolio complet",
+      "subtitle": "Projets personnels et expériences professionnelles — Innovation hardware, software, IA et automatisation"
+    },
+    "filters": {
+      "all": "Tout voir",
+      "projects": "Projets",
+      "experiences": "Expériences",
+      "labelAllCount": "Tout voir ({{count}})",
+      "labelProjectsCount": "Projets ({{count}})",
+      "labelExperiencesCount": "Expériences ({{count}})"
+    },
+    "items": {
+      "raceLock": {
+        "title": "Race&Lock",
+        "type": "PROJET",
+        "period": "2024 — En cours",
+        "organization": "Co-inventeur",
+        "description": "Antivol vélo breveté. Conception complète, prototypage, tests mécaniques, sourcing, pré-série et industrialisation light.",
+        "achievements": [
+          "Brevet déposé (co-inventeur)",
+          "Présenté salon Vélo in Paris",
+          "Finaliste Moovjee 2023",
+          "Mentionné par Frandroid",
+          "50+ unités pré-série produites"
+        ],
+        "tags": ["Hardware", "3D", "Innovation", "Brevet"],
+        "featured": true
+      },
+      "skyvioo": {
+        "title": "CRM Skyvioo",
+        "type": "EXPÉRIENCE",
+        "period": "Avr 2025 — Août 2025",
+        "organization": "Skyvioo Paris Event Center",
+        "description": "Conception CRM complet automatisé pour qualifier prospects et gérer apprenants. Workflows n8n, emails HTML, en production.",
+        "achievements": [
+          "CRM from scratch en production",
+          "Gain 15h/semaine tâches admin",
+          "Automatisation complète pipeline prospects",
+          "Templates emails HTML professionnels"
+        ],
+        "tags": ["Automatisation", "CRM", "n8n", "Production"],
+        "featured": true
+      },
+      "microsoft2017": {
+        "title": "Stage Microsoft France",
+        "type": "EXPÉRIENCE",
+        "period": "Janvier 2017",
+        "organization": "Microsoft France",
+        "description": "Ma première immersion dans l'innovation tech : IA, HoloLens, réalité mixte, Power BI, cybersécurité. L'expérience qui a tout déclenché.",
+        "achievements": [
+          "Découverte de l'IA (2017, avant le boom)",
+          "Initiation à la réalité mixte (HoloLens)",
+          "Première vision de l'automatisation",
+          "Rencontre avec ingénieurs Microsoft"
+        ],
+        "tags": ["Innovation", "IA", "Stage 3ème", "Découverte"]
+      },
+      "aquaboulevard": {
+        "title": "Sauveteur Aquatique",
+        "type": "EXPÉRIENCE",
+        "period": "2020 — 2022",
+        "organization": "Aquaboulevard de Paris",
+        "description": "Sauveteur aquatique (BNSSA) à l'Aquaboulevard, l'un des complexes aquatiques les plus fréquentés de France. Responsable de la sécurité de centaines de personnes par jour.",
+        "achievements": [
+          "Formations PSE1 et BNSSA obtenues au lycée",
+          "Gestion de situations d'urgence en conditions extrêmes",
+          "Expérience en période de canicule avec affluence record",
+          "Application rigoureuse des protocoles de sécurité",
+          "Développement de compétences en gestion du stress et responsabilité"
+        ],
+        "tags": ["Sécurité", "Responsabilité", "Gestion de crise", "BNSSA"]
+      },
+      "triathlon": {
+        "title": "Triathlon",
+        "type": "EXPÉRIENCE",
+        "period": "2009 — 2025",
+        "organization": "Parcours complet",
+        "description": "Parcours triathlon complet : natation compétitive (4 podiums), équipe compétitive, stages intensifs, Championnat de France UNSS (Top 5), coaching jeunesse, classe triathlon.",
+        "achievements": [
+          "Championnat de France UNSS — Top 5 en relais équipe",
+          "4 podiums en natation compétitive (2e brasse, 3e crawl/dos/papillon)",
+          "Coaching et encadrement jeunesse à partir de 2017",
+          "Stages intensifs réguliers (2-3 par an)",
+          "Classe triathlon Lycée Michelet en seconde",
+          "Évolution naturelle vers BNSSA et sécurité aquatique"
+        ],
+        "tags": ["Sport", "Performance", "Coaching", "Discipline", "Endurance"]
+      },
+      "fourHirschauer": {
+        "title": "Plateforme 4hirschauer",
+        "type": "PROJET",
+        "period": "Juin 2025 — En cours",
+        "organization": "Développeur & Associé",
+        "description": "Plateforme SaaS complète de gestion locative avec pricing dynamique, automatisations emails, déployée en production.",
+        "achievements": [
+          "Plateforme en production (business locatif réel)",
+          "Pricing dynamique automatisé",
+          "Interface client + dashboard propriétaire",
+          "Déploiement cloud Hostinger"
+        ],
+        "tags": ["Web", "SaaS", "Supabase", "Full-stack"],
+        "featured": true
+      },
+      "stmicro": {
+        "title": "STMicroelectronics",
+        "type": "EXPÉRIENCE",
+        "period": "Mai 2023 — Août 2023",
+        "organization": "STMicroelectronics Malta",
+        "description": "Projets IoT et mécatroniques. Stations recharge connectées, tablettes nominatives, tests industriels internationaux.",
+        "achievements": [
+          "3 lignes production équipées",
+          "Réduction 30% temps setup",
+          "Solutions déployées en usine",
+          "Tests environnement international",
+          "IoT CAO"
+        ],
+        "tags": ["IoT", "CAO", "Hardware"]
+      },
+      "innovationDefense": {
+        "title": "24H Innovation Défense",
+        "type": "PROJET",
+        "period": "Mai 2025",
+        "organization": "Ministère des Armées",
+        "description": "Prototypage express tente modulaire isolante en 24h pour Forces Spéciales. Modélisation, impression 3D, assemblage, présentation jury.",
+        "achievements": [
+          "Prototype fonctionnel en 24h",
+          "Validation jury militaire",
+          "Travail sous pression",
+          "Cahier des charges défense"
+        ],
+        "tags": ["Hardware", "Prototypage rapide", "R&D"]
+      },
+      "pianopatch": {
+        "title": "PianoPatch",
+        "type": "PROJET",
+        "period": "2024 — 2025",
+        "organization": "Kickstarter",
+        "description": "Produit cuir recyclé éco-conçu. Design produit, étude marché, stratégie Kickstarter, branding et campagne complète.",
+        "achievements": [
+          "Campagne Kickstarter lancée",
+          "Démarche éco-conception",
+          "Cycle produit complet (design → marché)",
+          "Expérience business model"
+        ],
+        "tags": ["Design produit", "Eco-conception", "Marketing"]
+      }
+    },
+    "labels": {
+      "featured": "Projet phare",
+      "projectType": "Projet personnel",
+      "experienceType": "Expérience pro",
+      "achievementsTitle": "Réalisations clés :",
+      "viewFull": "Voir le projet complet",
+      "arrow": "→"
+    }
+  },
+  "neuralMap": {
+    "title": "Neural Portfolio Map",
+    "subtitle": "Explorez mes projets, expériences et compétences en 3D",
+    "back": "Retour à l'accueil",
+    "legend": {
+      "title": "Légende",
+      "projects": "Projets",
+      "experiences": "Expériences",
+      "skills": "Compétences"
+    },
+    "navigation": {
+      "title": "Navigation",
+      "rotate": "• Glisser pour faire pivoter",
+      "zoom": "• Molette pour zoomer",
+      "clickProject": "• Clic sur projet → page détaillée",
+      "clickSkill": "• Clic sur compétence → voir liens"
+    },
+    "panel": {
+      "skillBadge": "Compétence",
+      "viewFull": "Voir le projet complet",
+      "usedIn": "Utilisée dans {{count}} projet{{suffix}} :",
+      "usedInSuffixPlural": "s"
+    },
+    "nodeTypes": {
+      "project": "Projet",
+      "experience": "Pro",
+      "skill": "Skill"
+    }
+  },
+  "projectLayout": {
+    "breadcrumb": {
+      "home": "Accueil",
+      "projects": "Projets"
+    },
+    "navigation": {
+      "prev": "← Projet précédent",
+      "next": "Projet suivant →",
+      "back": "← Retour aux projets"
+    }
+  },
+  "project": {
+    "raceLock": {
+      "hero": {
+        "title": "Race&Lock",
+        "subtitle": "Cadenas vélo à triple usage — Co-inventeur avec Gaëtan Hirschauer",
+        "visitSite": "Visiter le site Race&Lock",
+        "logoAlt": "Logo Race&Lock"
+      },
+      "video": {
+        "notSupported": "Votre navigateur ne supporte pas la lecture de vidéos."
+      },
+      "contribution": {
+        "title": "Ma contribution (co-inventeur)",
+        "conception3d": {
+          "title": "Conception 3D & R&D",
+          "items": [
+            "Modélisation 3D complète (Fusion 360, SolidWorks)",
+            "Études mécaniques et contraintes d'usage",
+            "Analyse des points de rupture et optimisation géométrique",
+            "Design des dispositifs de serrage et tubes",
+            "Ergonomie et positionnement des accoudoirs",
+            "Simulations de résistance et validation CAO"
+          ]
+        },
+        "prototyping": {
+          "title": "Prototypage & Tests",
+          "items": [
+            "Prototypes FDM, SLA, multi-matériaux",
+            "Tests de résistance mécanique en conditions réelles",
+            "Tests d'usure et de durabilité",
+            "Itérations rapides basées sur feedback utilisateurs",
+            "Validation ergonomie position aérodynamique",
+            "Optimisation des tolérances et ajustements"
+          ]
+        },
+        "industrialization": {
+          "title": "Industrialisation",
+          "items": [
+            "Sourcing fournisseurs métallurgie et usinage",
+            "Montage pré-série (50+ unités)",
+            "Installation sur vélos clients à Clamart",
+            "Collecte retours utilisateurs et améliorations",
+            "Optimisation processus de production",
+            "Gestion qualité et contrôle dimensionnel"
+          ]
+        },
+        "ip": {
+          "title": "Propriété Intellectuelle & Communication",
+          "items": [
+            "Dépôt de brevet (co-inventeur avec Gaëtan)",
+            "Branding et identité visuelle",
+            "Pitch investisseurs (finaliste Moovjee 2023)",
+            "Présentation salon Vélo in Paris",
+            "Relations presse (Frandroid, etc.)"
+          ]
+        },
+        "images": {
+          "transparentViewAlt": "Vue transparente de la fixation Race&Lock",
+          "handlebarAlt": "Race&Lock installé sur guidon"
+        }
+      },
+      "origin": {
+        "title": "L'origine du projet",
+        "p1": "**Mon frère Gaëtan et moi sommes triathlètes.** Depuis des années, nous faisons tous nos déplacements en vélo — entraînements, compétitions, trajets quotidiens. Et comme beaucoup de cyclistes urbains, nous avons eu **énormément de problèmes de vol de vélo**, nous contraignant à utiliser des cadenas en U : plus lourds, plus encombrants, mais plus sécurisants.",
+        "p2": "Le déclic est venu quand nous avons voulu adopter une **position aérodynamique sur nos guidons** pour mieux combattre le vent, même pour un simple trajet. Nous avons alors pensé : *\"Et si on trouvait une solution pour accrocher ce cadenas sur le guidon ?\"*",
+        "p3": "L'idée était simple : **donner une utilité au cadenas en U sur le vélo pour justifier son poids et équilibrer le vélo**. Au lieu de le transporter comme un fardeau, pourquoi ne pas en faire un prolongateur de guidon fonctionnel ?"
+      },
+      "principle": {
+        "title": "Principe de fonctionnement",
+        "diagramAlt": "Schéma éclaté Race&Lock avec numérotation",
+        "step1": {
+          "title": "Plaque molletonnée (1)",
+          "description": "Deux \"reposes bras\" composés d'une plaque molletonnée pour les coudes, fixés sur les petits tubes (3). Permettent de poser les coudes pour adopter une position plus efficace et aérodynamique sur le vélo."
+        },
+        "step2": {
+          "title": "Cadenas en U (2)",
+          "description": "Le cadenas en U classique. Ses deux extrémités sont insérées dans les petits tubes (3). Une fois verrouillé, il devient \"prisonnier\" et sert de prolongateur du guidon en posant les mains sur la partie arrondie de la forme en U."
+        },
+        "step3": {
+          "title": "Petits tubes (3)",
+          "description": "Deux petits tubes qui reçoivent les extrémités du cadenas en U (2). Ils sont assemblés avec les dispositifs de serrage (4) et supportent les reposes bras (1)."
+        },
+        "step4": {
+          "title": "Dispositifs de serrage (4)",
+          "description": "Deux dispositifs de serrage qui fixent l'ensemble sur le guidon du vélo. Ils maintiennent les petits tubes (3) et permettent l'installation/désinstallation rapide du système."
+        },
+        "assembly": {
+          "title": "Assemblage en 4 étapes",
+          "steps": [
+            "Les 2 extrémités de la forme en U du cadenas (2) sont insérées dans 2 petits tubes (3) assemblés par 2 dispositifs de serrage sur le guidon (4).",
+            "Les 2 dispositifs de serrage sur le guidon (4) sont fixés sur le guidon du vélo.",
+            "2 \"reposes bras\" composés d'une plaque molletonnée pour les coudes (1) fixés sur les 2 petits tubes (3) permettent de poser les coudes pour adopter une position plus efficace en vélo.",
+            "En faisant dépasser les 2 extrémités de la forme en U du cadenas (2) insérées dans les 2 petits tubes (3), on peut alors verrouiller la base du cadenas en U (2). Le cadenas en U (2) est alors prisonnier et sert de prolongateurs du guidon en posant les mains sur la partie arrondie de la forme en U (2)."
+          ]
+        }
+      },
+      "threeInOne": {
+        "title": "Un produit \"3 en 1\"",
+        "parking": {
+          "title": "Mode parking",
+          "description": "Le cadenas en U est l'antivol de vélo le plus robuste. En mode parking, Race&Lock sécurise votre vélo avec la même efficacité qu'un cadenas U classique."
+        },
+        "urban": {
+          "title": "Usage urbain",
+          "description": "Porte-bagage avant visible du conducteur, éclairage en avant du vélo, support de téléphone GPS déporté au centre du cadenas, brassard ou sacoche. Tout en surveillant vos affaires."
+        },
+        "sport": {
+          "title": "Usage sportif",
+          "description": "Prolongateur de guidon permettant une position aérodynamique et confortable. Les accoudoirs permettent de poser les coudes pour une meilleure efficacité contre le vent."
+        }
+      },
+      "advantages": {
+        "title": "Les avantages Race&Lock",
+        "items": [
+          "**Fonction utile, sportive et esthétique** au rangement de votre cadenas en U",
+          "**Porte-bagage visible du conducteur** ou éclairage dégagé même avec un sac",
+          "**Téléphone GPS déporté** au centre du cadenas en U, meilleure vue ergonomique et protégé",
+          "**Pas de risque de vol** du prolongateur car, en mode parking, il est utilisé en cadenas",
+          "**Possibilité d'envisager un cadenas en U léger** — l'effet dissuasif de la forme peut suffire",
+          "**Sécuriser son vélo n'a jamais été aussi agréable**"
+        ]
+      },
+      "results": {
+        "title": "Résultats & Impact",
+        "stats": {
+          "patent": {
+            "value": "1",
+            "label": "Brevet déposé",
+            "subtitle": "Co-inventeur"
+          },
+          "units": {
+            "value": "50+",
+            "label": "Unités pré-série",
+            "subtitle": "Produites & installées"
+          },
+          "moovjee": {
+            "value": "2023",
+            "label": "Finaliste Moovjee",
+            "subtitle": "Concours jeunes entrepreneurs"
+          },
+          "press": {
+            "value": "4",
+            "label": "Mentions presse",
+            "subtitle": "Frandroid + 3 journaux locaux"
+          }
+        },
+        "presentations": {
+          "title": "Présentations & Médias",
+          "veloParis": "Salon Vélo in Paris — Présentation du produit et démonstrations en direct",
+          "frandroid": {
+            "text": "Frandroid —",
+            "link": "Article de presse tech",
+            "suffix": "mentionnant Race&Lock comme innovation vélo"
+          },
+          "moovjee": "Moovjee 2023 — Finaliste du concours jeunes entrepreneurs, pitch devant jury investisseurs"
+        },
+        "local": {
+          "title": "Reconnaissance locale — Projet familial entrepreneurial",
+          "description": "Race&Lock a été reconnu comme un projet familial entrepreneurial et a fait l'objet d'articles dans plusieurs journaux locaux des Hauts-de-Seine :",
+          "clickToZoom": "Cliquez sur une image pour l'agrandir",
+          "note": "Ces articles locaux ont mis en avant notre démarche entrepreneuriale familiale et l'innovation apportée par Race&Lock dans le domaine du vélo urbain.",
+          "journalAlt": {
+            "vanves": "Article Journal de Vanves sur Race&Lock",
+            "issy": "Article Journal d'Issy-les-Moulineaux sur Race&Lock",
+            "clamart": "Article Journal de Clamart sur Race&Lock"
+          }
+        }
+      },
+      "techStack": {
+        "title": "Stack technique",
+        "items": [
+          "Fusion 360",
+          "SolidWorks",
+          "Impression 3D FDM",
+          "Impression 3D SLA",
+          "Tests mécaniques",
+          "CAO avancée",
+          "Prototypage rapide",
+          "Métallurgie",
+          "Usinage",
+          "Industrialisation"
+        ]
+      },
+      "reflection": {
+        "title": "Ce que Race&Lock m'a appris",
+        "p1": "Race&Lock représente **mon premier projet complet, du concept à l'industrialisation**. En co-inventant avec mon frère Gaëtan, j'ai appris l'intégralité de la chaîne : R&D, modélisation 3D, prototypage, tests mécaniques, propriété intellectuelle, business model, présentation publique et relations presse.",
+        "p2": "C'est aussi le projet qui m'a confirmé que **l'innovation hardware était ma voie** : transformer un problème quotidien (le poids du cadenas) en solution fonctionnelle (prolongateur aérodynamique) m'a montré le pouvoir de l'ingénierie créative et de la modélisation 3D.",
+        "p3": "Aujourd'hui, Race&Lock est toujours en vente à Clamart, et chaque installation me rappelle que l'innovation naît souvent de problèmes simples qu'on transforme en opportunités."
+      },
+      "modal": {
+        "zoom": "Zoomer",
+        "zoomOut": "Dézoomer",
+        "reset": "Reset",
+        "close": "Fermer",
+        "zoomIndicator": "Zoom: {{percent}}% • Molette pour zoomer • Glisser pour déplacer",
+        "journalAlt": "Article de journal agrandi"
+      }
+    },
+    "fourHirschauer": {
+      "hero": {
+        "title": "Plateforme de Gestion Locative — 4 Hirschauer",
+        "subtitle": "Projet complet : site public + plateforme admin + automatisations"
+      },
+      "context": {
+        "title": "Site public — 9 Babord & Tribord",
+        "subtitle": "Écosystème digital complet pour la gestion locative",
+        "navigateLeft": "→ Naviguer vers le site",
+        "contextTitle": "Contexte : un investissement familial",
+        "p1": "Ce projet est né d'un **investissement immobilier familial** : deux cottages haut de gamme face à la mer en Bretagne Sud — **9 Babord** (9 voyageurs, 80m²) et **9 Tribord** (6 voyageurs, 50m²). La structure de gestion s'appelle **4 Hirschauer**.",
+        "origin": "**Origine :** Après mon stage chez **SKYVIOO**, j'ai voulu appliquer mes compétences en automatisation (n8n) pour créer une application utile à ma famille, avec une vraie finalité business.",
+        "p2": "Ce n'est pas un simple site vitrine : c'est un **écosystème digital complet**, avec une partie publique (visiteurs) et une partie privée (gestion interne), fonctionnant comme un **mini-SaaS professionnel** utilisé quotidiennement.",
+        "iframeTitle": "Site 9 Babord & Tribord",
+        "iframeError": {
+          "title": "Navigation directe non disponible",
+          "text": "Le site ne peut pas être affiché dans cette iframe pour des raisons de sécurité.",
+          "visitSite": "Visiter le site 9-babord-tribord.com →"
+        }
+      },
+      "objectives": {
+        "title": "Objectifs du projet",
+        "public": {
+          "title": "Site public (visiteurs)",
+          "items": [
+            "Présentation des cottages avec galeries photos",
+            "Consultation des dates disponibles en temps réel",
+            "Affichage des tarifs dynamiques selon saison",
+            "Formulaire de demande de réservation",
+            "Calendrier synchronisé avec la gestion interne",
+            "Interface moderne, responsive, simple"
+          ]
+        },
+        "admin": {
+          "title": "Plateforme admin (gestion interne)",
+          "items": [
+            "Dashboard avec KPIs et statistiques",
+            "Gestion complète des réservations (CRUD)",
+            "Calendrier unifié des deux cottages",
+            "Traitement des demandes entrantes",
+            "Tarifs dynamiques avec algorithme maison",
+            "Communication automatisée via n8n",
+            "Interface pensée pour utilisateur non-technique"
+          ]
+        },
+        "summary": "**En résumé :** Une plateforme de gestion locative qui fonctionne comme un **CRM + PMS (Property Management System)**, mais faite maison, adaptée aux besoins spécifiques de la famille, et utilisable par quelqu'un de non-technique (ma mère)."
+      },
+      "role": {
+        "title": "Mon rôle : architecte full-stack",
+        "design": {
+          "title": "Design & Frontend",
+          "items": [
+            "Conception UI/UX du site public et de l'interface admin",
+            "Développement HTML + TailwindCSS responsive",
+            "Intégration JavaScript + Alpine.js pour l'interactivité",
+            "Optimisation de l'expérience utilisateur (conversion, simplicité)",
+            "Design pensé pour utilisateur non-technique"
+          ]
+        },
+        "backend": {
+          "title": "⚙️ Backend & Automatisation",
+          "items": [
+            "Architecture complète de la plateforme (public + privé)",
+            "n8n comme orchestrateur backend (webhooks, APIs, logique métier)",
+            "Intégration Supabase (base de données, auth, policies)",
+            "Workflows n8n pour automatisation emails et demandes",
+            "Algorithme de pricing dynamique (saisons, durée, événements)",
+            "Système de gestion des disponibilités multi-cottages"
+          ]
+        },
+        "analytics": {
+          "title": "Analytics & Business",
+          "items": [
+            "Dashboard avec KPIs (CA, taux d'occupation, revenus)",
+            "Statistiques de réservations et tendances",
+            "Suivi des performances des cottages",
+            "Préparation synchronisation Airbnb/Booking (V2)"
+          ]
+        },
+        "production": {
+          "title": "Production & Maintenance",
+          "items": [
+            "Déploiement sur infrastructure cloud",
+            "Maintenance et évolution continue",
+            "Optimisation des performances",
+            "Architecture scalable avec Supabase + n8n"
+          ]
+        }
+      },
+      "publicSite": {
+        "title": "Site public : expérience visiteur",
+        "intro": "Le site public **9-babord-tribord.com** offre une expérience moderne et fluide pour les visiteurs souhaitant découvrir les cottages et effectuer une demande de réservation.",
+        "features": {
+          "presentation": {
+            "title": "Présentation des cottages",
+            "description": "Pages dédiées pour chaque cottage avec descriptions détaillées, galeries photos, équipements, et informations pratiques."
+          },
+          "calendar": {
+            "title": "Calendrier synchronisé",
+            "description": "Affichage en temps réel des disponibilités, synchronisé avec la plateforme de gestion interne pour éviter les doubles réservations."
+          },
+          "pricing": {
+            "title": "Tarifs dynamiques",
+            "description": "Calcul automatique des prix selon la saison (haute/basse), la durée du séjour, et les événements spéciaux."
+          },
+          "form": {
+            "title": "Formulaire de demande",
+            "description": "Formulaire optimisé pour la conversion, avec validation en temps réel et envoi automatique vers la plateforme admin."
+          }
+        }
+      },
+      "adminPlatform": {
+        "title": "Plateforme de gestion : interface admin complète",
+        "dashboard": {
+          "title": "Dashboard & Accueil plateforme",
+          "description": "Vue d'ensemble immédiate avec KPIs clés : chiffre d'affaires, taux d'occupation, nombre de réservations, revenus par cottage. Interface claire et intuitive pour un suivi rapide de l'activité.",
+          "imageAlt": "Dashboard plateforme de gestion 4Hirschauer"
+        },
+        "calendar": {
+          "title": "Calendrier unifié des réservations",
+          "description": "Vue calendrier synchronisée des deux cottages (Babord et Tribord) avec visualisation claire des périodes occupées, disponibles, et en attente. Permet une gestion rapide des disponibilités et évite les conflits de réservation.",
+          "imageAlt": "Calendrier des réservations 4Hirschauer"
+        },
+        "reservations": {
+          "title": "Gestion des réservations",
+          "description": "Tableau complet avec toutes les réservations : dates, clients, cottage, statut, montant. Filtres par cottage, période, statut. Actions rapides : modifier, annuler, voir détails. Interface pensée pour une gestion efficace au quotidien.",
+          "imageAlt": "Tableau des réservations 4Hirschauer"
+        },
+        "modification": {
+          "title": "Modification d'une réservation / CRM interne",
+          "description": "Interface détaillée pour modifier une réservation : dates, nombre de voyageurs, tarif, statut, notes. Gestion complète du dossier client avec historique des communications et suivi personnalisé. Fonctionnalités CRM intégrées.",
+          "imageAlt": "Menu modification réservation 4Hirschauer"
+        },
+        "analytics": {
+          "title": "Analytics & KPIs",
+          "description": "Dashboard analytique avec graphiques de performance : évolution du CA, taux d'occupation par mois, revenus par cottage, tendances saisonnières. Outils de pilotage pour optimiser la stratégie tarifaire et la gestion.",
+          "imageAlt": "Analytics plateforme de gestion 4Hirschauer"
+        }
+      },
+      "architecture": {
+        "title": "Architecture technique",
+        "stack": {
+          "title": "Stack technologique",
+          "frontend": {
+            "title": "Frontend",
+            "items": [
+              "HTML5 sémantique",
+              "TailwindCSS (design system cohérent)",
+              "JavaScript vanilla",
+              "Alpine.js (interactivité légère)",
+              "Responsive design mobile-first"
+            ]
+          },
+          "backend": {
+            "title": "Backend (n8n)",
+            "items": [
+              "n8n comme orchestrateur backend",
+              "Webhooks (réception demandes)",
+              "API REST vers Supabase",
+              "Algorithme pricing dynamique",
+              "Emails transactionnels",
+              "Traitement automatique"
+            ]
+          },
+          "database": {
+            "title": "Base de données",
+            "items": [
+              "Supabase (PostgreSQL)",
+              "Tables relationnelles",
+              "Authentification intégrée",
+              "Policies de sécurité",
+              "API REST native"
+            ]
+          }
+        },
+        "flow": {
+          "title": "Architecture : Frontend → n8n → Supabase",
+          "p1": "**Flux de données :** Le frontend (HTML/JS) communique avec **n8n via webhooks**, qui orchestre toute la logique métier et interagit avec **Supabase** pour le stockage des données. n8n sert de couche backend complète : validation, traitement, automatisations, et gestion des APIs.",
+          "p2": "Cette architecture permet une **séparation claire des responsabilités** : le frontend reste léger, n8n gère toute la logique complexe, et Supabase assure la persistance et la sécurité des données."
+        },
+        "workflows": {
+          "title": "Workflows automatisés",
+          "items": [
+            "**Réception demande :** Webhook → Validation → Notification admin",
+            "**Confirmation réservation :** Génération email automatique avec détails",
+            "**Rappels :** Emails automatiques avant arrivée",
+            "**Pricing dynamique :** Calcul automatique selon saison, durée, événements",
+            "**Synchronisation :** Calendrier public ↔ Plateforme admin en temps réel"
+          ]
+        },
+        "scalability": {
+          "title": "Évolutivité & Scalabilité",
+          "text": "L'architecture actuelle avec **Supabase + n8n** est déjà scalable et prête pour l'évolution : base de données relationnelle robuste, authentification intégrée, API REST native, policies de sécurité. Préparation également pour synchronisation avec **Airbnb** et **Booking.com** via APIs, et extension à d'autres propriétés."
+        }
+      },
+      "challenges": {
+        "title": "Défis techniques & solutions",
+        "sync": {
+          "title": "Synchronisation multi-cottages",
+          "challenge": "**Défi :** Gérer deux cottages indépendants avec calendriers synchronisés, éviter les conflits de réservation, maintenir la cohérence des données.",
+          "solution": "**Solution :** Architecture centralisée avec gestion unifiée des disponibilités, validation en temps réel des conflits, calendrier unique avec distinction visuelle par cottage."
+        },
+        "requests": {
+          "title": "Gestion des demandes",
+          "challenge": "**Défi :** Traiter automatiquement les demandes entrantes, notifier l'admin, gérer les réponses et suivis.",
+          "solution": "**Solution :** Workflow n8n complet : réception webhook, validation, notification email admin, création automatique dans la plateforme, suivi des statuts."
+        },
+        "ui": {
+          "title": "Simplification UI",
+          "challenge": "**Défi :** Créer une interface admin utilisable par quelqu'un de non-technique (ma mère), intuitive, sans formation nécessaire.",
+          "solution": "**Solution :** Design épuré, navigation claire, actions évidentes, feedbacks visuels, aide contextuelle. Tests utilisateur avec utilisateur réel non-technique."
+        },
+        "reliability": {
+          "title": "⚡ Fiabilité & Performance",
+          "challenge": "**Défi :** Assurer la disponibilité 24/7, gérer les pics de trafic, maintenir la synchronisation en temps réel.",
+          "solution": "**Solution :** Architecture robuste, gestion d'erreurs, retry automatique, monitoring, optimisation des requêtes, cache stratégique."
+        }
+      },
+      "evolution": {
+        "title": "Évolution (V2 en construction)",
+        "features": {
+          "title": "Prochaines fonctionnalités",
+          "items": [
+            "**Synchronisation Airbnb :** Import/export automatique des réservations via API",
+            "**Synchronisation Booking.com :** Gestion multi-canaux centralisée",
+            "**Multi-utilisateur :** Gestion des rôles et permissions avancés",
+            "**Paiements en ligne :** Intégration Stripe pour réservations directes",
+            "**Notifications push :** Alertes temps réel sur mobile",
+            "**Rapports avancés :** Analytics prédictifs, recommandations tarifaires IA",
+            "**Extension multi-propriétés :** Gestion de plusieurs locations depuis une seule plateforme"
+          ]
+        },
+        "ai": {
+          "title": "Axe d'amélioration : Intelligence commerciale",
+          "p1": "Je réfléchis à l'intégration d'un modèle d'IA pour la qualification automatique des prospects. L'objectif serait d'analyser les conversations et les formulaires de demande pour prédire la probabilité de conversion et générer des recommandations d'appel personnalisées.",
+          "p2": "Cette approche pourrait être appliquée aux demandes de réservation pour optimiser le taux de conversion : priorisation des leads les plus prometteurs, identification des signaux d'engagement, et personnalisation des relances selon le profil de chaque prospect."
+        },
+        "note": "La plateforme est conçue pour évoluer progressivement, en gardant toujours la simplicité d'utilisation comme priorité, tout en ajoutant des fonctionnalités avancées pour optimiser la gestion et augmenter les revenus."
+      },
+      "conclusion": {
+        "title": "Conclusion : un projet utile et formateur",
+        "intro": "Ce projet représente bien plus qu'un simple site web : c'est un **mini-SaaS complet**, utilisé quotidiennement en production pour gérer un business locatif réel. Il démontre ma capacité à :",
+        "skills": {
+          "architecture": {
+            "title": "Architecture produit",
+            "description": "Concevoir et mettre en production un système complet, de la conception à l'exploitation."
+          },
+          "fullstack": {
+            "title": "Full-stack engineering",
+            "description": "Maîtriser frontend, backend, automatisation, et intégrer le tout de manière cohérente."
+          },
+          "automation": {
+            "title": "Automatisation avancée",
+            "description": "Créer des workflows complexes avec n8n pour optimiser les processus métier."
+          },
+          "ux": {
+            "title": "UX pour non-technique",
+            "description": "Simplifier une plateforme complexe pour la rendre accessible à tous les utilisateurs."
+          }
+        },
+        "final": "**4Hirschauer** est mon terrain d'expérimentation idéal : une plateforme réelle, utilisée en production, qui me permet de tester de nouvelles technologies, d'optimiser les processus, et d'appliquer concrètement mes compétences en automatisation et intelligence artificielle. C'est aussi un projet qui a une vraie utilité pour ma famille, ce qui rend le développement d'autant plus motivant."
+      },
+      "modal": {
+        "close": "✕",
+        "imageAlt": "Vue agrandie"
+      }
+    },
+    "stmicroelectronics": {
+      "hero": {
+        "title": "STMicroelectronics Malta",
+        "subtitle": "Stage IoT & Software Development — Industry 4.0 (Avril-Août 2023)"
+      },
+      "context": {
+        "title": "STMicroelectronics — Contexte",
+        "p1": "**STMicroelectronics** est une entreprise du CAC40 spécialisée dans les semi-conducteurs. J'ai effectué mon stage dans leur usine de **Kirkop, Malte**, au sein de l'équipe **IE4.0 IoT and Software Development**.",
+        "p2": "L'équipe développe des prototypes IoT pour améliorer les conditions de travail des opérateurs et optimiser les processus de production. C'est là que j'ai travaillé sur plusieurs projets concrets pendant 5 mois.",
+        "keyFigures": {
+          "title": "Chiffres clés",
+          "items": [
+            "**CA 2020** : 10,22 milliards $",
+            "**R&D** : 1,53 milliard $ (2020)",
+            "**40+** usines et centres de recherche",
+            "**Siège** : Genève, Suisse"
+          ]
+        },
+        "sectors": {
+          "title": "Secteurs d'activité",
+          "items": [
+            "Solutions automobiles",
+            "Solutions industrielles & puissance",
+            "Électronique grand public"
+          ]
+        }
+      },
+      "internship": {
+        "title": "Contexte de mon stage",
+        "period": {
+          "value": "Avril-Août 2023",
+          "label": "Durée du stage",
+          "subtitle": "5 mois"
+        },
+        "location": {
+          "value": "Kirkop, Malta",
+          "label": "Localisation",
+          "subtitle": "Environnement 100% anglophone"
+        },
+        "team": {
+          "value": "IE4.0",
+          "label": "Équipe",
+          "subtitle": "IoT and Software Development"
+        },
+        "description": "L'équipe développe des solutions IoT pour l'usine : objets connectés, automatisation, et outils pour faciliter le travail des opérateurs. J'ai été intégré directement sur plusieurs projets en cours."
+      },
+      "missions": {
+        "title": "Mes 5 missions principales",
+        "watch": {
+          "title": "Montre connectée pour opérateurs",
+          "description": "J'ai participé au développement d'une **montre connectée** pour les opérateurs de l'usine. L'objectif était de leur donner accès à des informations en temps réel et de faciliter la communication sur le terrain.",
+          "features": {
+            "title": "Fonctionnalités",
+            "items": [
+              "GPS pour navigation dans l'usine",
+              "Affichage d'informations en temps réel",
+              "Réception de tâches assignées",
+              "Connexion au réseau interne sécurisé"
+            ]
+          },
+          "role": {
+            "title": "Mon rôle",
+            "items": [
+              "Développement des fonctionnalités",
+              "Tests et intégration",
+              "Documentation technique",
+              "Support aux tests utilisateurs"
+            ]
+          }
+        },
+        "robot": {
+          "title": "Robot Marius — Bras autonome",
+          "description": "Projet principal de l'équipe : un **bras robotique autonome** pour assister les opérateurs. J'ai travaillé sur la partie conception mécanique et modélisation 3D des composants.",
+          "work": {
+            "title": "Ce que j'ai fait",
+            "items": [
+              "Apprentissage d'**Autodesk Inventor Pro** en autodidacte",
+              "Conception de **chariots** pour transporter les microcomposants",
+              "Design de **boîtiers** pour scanners QR code",
+              "Modélisation 3D complète des pièces"
+            ]
+          },
+          "learnings": {
+            "title": "Apprentissages",
+            "items": [
+              "CAO 3D avec Inventor",
+              "Conception mécanique industrielle",
+              "Contraintes de production réelles",
+              "Collaboration avec équipe robotique"
+            ]
+          }
+        },
+        "csharp": {
+          "title": "Système de casiers automatiques — C# et MySQL",
+          "description": "J'ai développé un système d'**automatisation de casiers** pour la recharge de tablettes destinées aux opérateurs. Application **C#** connectée à une base de données **MySQL** pour gérer les accès et les réservations.",
+          "features": {
+            "title": "Fonctionnalités",
+            "items": [
+              "Casiers avec ouverture automatique",
+              "Authentification par badge/identifiant",
+              "Base MySQL pour gérer les utilisateurs",
+              "Interface C# pour l'administration"
+            ]
+          },
+          "tech": {
+            "title": "Technologies",
+            "items": [
+              "C# (Windows Forms)",
+              "MySQL (requêtes, jointures)",
+              "Communication matériel/logiciel",
+              "Gestion d'erreurs et logs"
+            ]
+          }
+        },
+        "inventor": {
+          "title": "Conception 3D avec Autodesk Inventor Pro",
+          "description": "J'ai appris **Autodesk Inventor Pro** en autodidacte pour modéliser des équipements industriels. J'ai conçu plusieurs pièces qui ont été utilisées dans les projets de l'équipe.",
+          "carts": {
+            "title": "Chariots microcomposants",
+            "items": [
+              "Modélisation 3D complète",
+              "Respect des contraintes techniques",
+              "Design ergonomique",
+              "Itérations selon retours équipe"
+            ]
+          },
+          "cases": {
+            "title": "Boîtiers scanners QR",
+            "items": [
+              "Protection des scanners",
+              "Facilité d'utilisation",
+              "Intégration dans l'environnement",
+              "Tests de résistance"
+            ]
+          },
+          "note": "J'ai pu voir mes modèles 3D être fabriqués et utilisés dans l'usine, ce qui m'a permis de comprendre l'importance de la précision en conception industrielle."
+        },
+        "confidentiality": {
+          "title": "Gestion de la confidentialité",
+          "description": "J'ai été formé aux **protocoles de sécurité** de STMicroelectronics. Gestion des e-mails sensibles, classification des documents, et respect strict des règles de confidentialité dans une grande entreprise.",
+          "email": {
+            "title": "Gestion e-mails",
+            "items": [
+              "Protocoles de sécurité stricts",
+              "Identification e-mails sensibles",
+              "Chiffrement et accès restreint"
+            ]
+          },
+          "classification": {
+            "title": "Classification",
+            "items": [
+              "Tri par niveau de sensibilité",
+              "Systèmes de classification",
+              "Accès aux personnes autorisées"
+            ]
+          },
+          "training": {
+            "title": "Formations",
+            "items": [
+              "Meilleures pratiques sécurité",
+              "Outils et technologies avancées",
+              "Protection maximale données"
+            ]
+          }
+        }
+      },
+      "english": {
+        "title": "Environnement anglophone",
+        "p1": "Tout se passait en **anglais** : réunions, discussions, e-mails, documentation technique. Au début, c'était un vrai défi, surtout pour les termes techniques en IoT et développement. Au fil des semaines, j'ai pris mes marques et j'ai pu communiquer naturellement.",
+        "progress": {
+          "title": "Progression",
+          "items": [
+            "Immersion totale dès le premier jour",
+            "Apprentissage du vocabulaire technique IoT/dev",
+            "Participation active aux réunions",
+            "Présentations techniques en anglais"
+          ]
+        },
+        "team": {
+          "title": "Équipe internationale",
+          "items": [
+            "Collègues de 10+ nationalités",
+            "Échanges culturels enrichissants",
+            "Adaptation aux codes professionnels",
+            "Expérience de travail internationale"
+          ]
+        },
+        "note": "Cette expérience m'a vraiment fait progresser en anglais professionnel. Aujourd'hui, je suis à l'aise pour travailler dans un environnement international."
+      },
+      "techStack": {
+        "title": "Stack technique",
+        "items": [
+          "Autodesk Inventor Pro",
+          "C#",
+          "MySQL",
+          "IoT",
+          "GPS Tracking",
+          "Programmation embarquée",
+          "Modélisation 3D",
+          "CAO",
+          "Prototypage",
+          "Mécatronique",
+          "Industry 4.0",
+          "Robotique"
+        ]
+      },
+      "results": {
+        "title": "Résultats & Impact",
+        "missions": {
+          "value": "5",
+          "label": "Missions complétées",
+          "subtitle": "IoT, Robot, C#, CAO, Sécurité"
+        },
+        "months": {
+          "value": "5",
+          "label": "Mois de stage",
+          "subtitle": "Avril à mi-août 2023"
+        },
+        "english": {
+          "value": "100%",
+          "label": "Anglophone",
+          "subtitle": "Environnement international"
+        },
+        "company": {
+          "value": "CAC40",
+          "label": "Entreprise",
+          "subtitle": "Leader semi-conducteurs"
+        }
+      },
+      "recommendation": {
+        "title": "Recommandation LinkedIn",
+        "text": "**Howard Tang** était le directeur de l'équipe **Industrial Engineering 4.0** (IoT & Software Development) à Malte. Il gérait une équipe de 30 personnes de plus de 10 nationalités dans la plus grande usine de ST à Malte. Son expertise en Industry 4.0, robotisation et digitalisation m'a beaucoup appris sur les enjeux de la production industrielle moderne.",
+        "imageAlt": "Recommandation LinkedIn de Howard Tang pour Lucas Hirschauer"
+      },
+      "reflection": {
+        "title": "Bilan du stage",
+        "p1": "Ce stage m'a permis de travailler sur des **projets concrets** dans une grande entreprise. J'ai appris à utiliser des outils professionnels (Autodesk Inventor, C#), à travailler en équipe internationale, et à gérer des projets techniques de bout en bout.",
+        "p2": "L'aspect le plus formateur a été de voir mes **conceptions 3D être fabriquées** et utilisées dans l'usine. Ça m'a fait comprendre l'importance de la précision et des contraintes réelles en industrie.",
+        "p3": "J'ai aussi découvert les **enjeux de sécurité** dans une grande entreprise : gestion de la confidentialité, protocoles stricts, classification des documents. C'est un aspect que je n'avais pas vraiment abordé avant.",
+        "p4": "Cette expérience a confirmé mon intérêt pour l'**IoT et l'Industry 4.0**. Travailler sur des projets qui ont un impact réel dans une usine, c'est ce qui me motive."
+      },
+      "thanks": {
+        "title": "Remerciements",
+        "sammy": "**Sammy Cassar**, mon tuteur, pour sa patience et ses explications. Il m'a vraiment aidé à comprendre les enjeux techniques et à progresser rapidement.",
+        "gorkem": "**Gorkem** (RH) pour son aide dans les démarches administratives et son accueil à mon arrivée à Malte.",
+        "team": "**L'équipe IE4.0** pour leur accueil et leur disponibilité. J'ai beaucoup appris en travaillant avec eux.",
+        "stm": "**STMicroelectronics** pour cette opportunité. C'était un stage formateur dans un environnement professionnel de haut niveau."
+      },
+      "images": {
+        "siteAlt": "STMicroelectronics site de Kirkop, Malta"
+      }
+    },
+    "skyvioo": {
+      "hero": {
+        "title": "CRM Skyvioo",
+        "subtitle": "Stage Automatisation CRM & Traçabilité Qualiopi — Avril-Août 2025"
+      },
+      "intro": "**Avril-Août 2025.** Stage chez **Skyvioo** (formation drone, Paris). Transformation complète d'un processus manuel en système automatisé compatible **Qualiopi** et **RGPD**. **Apprentissage 100% autonome** : de l'analyse des besoins à la mise en production, en passant par l'exploration des solutions et l'apprentissage de n8n avec les données réelles de l'entreprise.",
+      "whatIDid": {
+        "title": "Ce que j'ai fait",
+        "analysis": {
+          "number": "1",
+          "title": "Analyse & Exploration stratégique",
+          "text": "Audit complet, **exploration exhaustive** de toutes les solutions (HubSpot, Pipedrive, Notion, Baserow, Supabase). **Choix stratégique** : n8n hébergé sur **KVM Hostinger existant** (coût 0€) + Airtable gratuit (affichage uniquement). **Automatisations via API** : toutes les logiques sur n8n, Airtable pour l'interface. **Coût total : 0€/mois** vs 100-300€/mois."
+        },
+        "development": {
+          "number": "2",
+          "title": "Conception & Développement",
+          "text": "Architecture CRM Airtable (Leads, Logs, Actions), workflows n8n (ingestion, relances, emails), templates HTML standardisés. **Apprentissage n8n en autonomie** avec les données réelles de l'entreprise, de zéro à la production."
+        },
+        "compliance": {
+          "number": "3",
+          "title": "Conformité & Traçabilité",
+          "text": "Mise en place de logs standardisés pour **Qualiopi**, conformité **RGPD** (finalités, minimisation, droits), sécurité (secrets chiffrés). Système prêt pour audit Qualiopi."
+        },
+        "production": {
+          "number": "4",
+          "title": "Mise en Production",
+          "text": "Déploiement, tests, documentation, passation équipe. **Système utilisé quotidiennement** par l'équipe commerciale. **Gain de 15h/semaine** sur les tâches administratives."
+        }
+      },
+      "learning": {
+        "title": "Apprentissage 100% autonome",
+        "p1": "Ce stage a été **extrêmement formateur**. Partant de zéro sur l'automatisation et n8n, j'ai tout appris par moi-même en partant de la simple **analyse des besoins** jusqu'à la **proposition de solution** et son implémentation complète.",
+        "journey": {
+          "title": "Parcours d'apprentissage",
+          "items": [
+            "**Analyse des besoins** : audit processus, identification problèmes",
+            "**Exploration solutions** : benchmark complet, tests (Notion, Baserow, Supabase)",
+            "**Proposition solution** : architecture Airtable + n8n, justification économique",
+            "**Apprentissage n8n** : de zéro à la production avec données réelles",
+            "**Intégration** : webhooks, APIs, gestion d'erreurs, logs"
+          ]
+        },
+        "skills": {
+          "title": "Compétences acquises",
+          "items": [
+            "**n8n** : workflows complexes, webhooks, Function, Airtable",
+            "**Architecture CRM** : design schéma, relations, vues personnalisées",
+            "**Emails HTML** : templates responsive, personnalisation",
+            "**Qualiopi & RGPD** : conformité, traçabilité, sécurité",
+            "**Autonomie** : apprentissage continu, résolution problèmes"
+          ]
+        }
+      },
+      "impact": {
+        "title": "Impact business : libération de temps pour recruter",
+        "intro": "**Résultat concret** : grâce à l'automatisation mise en place, **Nicolas (fondateur)** a pu **se libérer du temps** et a pu recruter :",
+        "closer": {
+          "title": "👔 Nouveau Closer",
+          "text": "Recrutement d'un **closer** pour prendre en charge la conversion des prospects. Le système automatisé permet une délégation claire et un suivi transparent."
+        },
+        "trainer": {
+          "title": "🎓 Nouveau Formateur",
+          "text": "Recrutement d'**alex en drone** pour les sessions pratiques. Nicolas peut désormais se concentrer sur la stratégie et le développement."
+        },
+        "quote": "\"L'automatisation a permis de transformer le temps passé sur des tâches répétitives en opportunité de croissance. Le système mis en place a directement facilité l'embauche de deux personnes clés.\""
+      },
+      "results": {
+        "title": "Résultats",
+        "time": "15h",
+        "timeLabel": "Gain/semaine",
+        "recruitments": "2",
+        "recruitmentsLabel": "Recrutements facilités",
+        "cost": "0€",
+        "costLabel": "Coût/mois (vs 100-300€)"
+      },
+      "exploration": {
+        "title": "Choix stratégique : coût zéro grâce à l'infrastructure existante",
+        "intro": "**J'ai tout essayé** : exploration exhaustive de toutes les solutions du marché. C'est juste que **Airtable** offrait le meilleur compromis en intégration pour approfondir l'automatisation dans **n8n** et facilité de construction d'un UX simple et clair pour un CRM.",
+        "tested": {
+          "title": "Solutions testées",
+          "items": [
+            "**CRM payants** : HubSpot, Pipedrive, Salesforce (trop chers, surdimensionnés)",
+            "**Notion** : testé, limité pour workflows complexes",
+            "**Baserow** : testé, moins mature qu'Airtable",
+            "**Supabase** : testé, nécessite plus de dev — <button id='supabase-4hirschauer-link' class='text-blue-600 hover:text-blue-800 underline cursor-pointer font-normal'>appliqué au projet 4Hirschauer dans le futur (projet perso pour approfondir l'automatisation)</button>",
+            "**n8n cloud** : testé, mais coûteux en abonnement",
+            "**Autres solutions** : toutes évaluées et comparées"
+          ]
+        },
+        "chosen": {
+          "title": "Solution retenue : n8n + Airtable",
+          "items": [
+            "**n8n hébergé** : installé sur le **KVM Hostinger existant** (coût 0€)",
+            "**Airtable gratuit** : version gratuite pour l'affichage uniquement",
+            "**Automatisations via API** : toutes les logiques sur n8n, appels API vers Airtable",
+            "**Coût total : 0€/mois** vs 100-300€/mois pour CRM classique",
+            "**Flexibilité totale** : adaptation aux besoins spécifiques",
+            "**Qualiopi** : traçabilité complète avec <a href='#logs-section' class='text-blue-600 hover:text-blue-800 underline cursor-pointer'>logs</a>"
+          ]
+        },
+        "why": {
+          "title": "Pourquoi ce choix était stratégique",
+          "p1": "Nicolas avait déjà un **KVM Hostinger** pour son site. J'ai proposé d'utiliser cette infrastructure existante pour héberger n8n en local, réduisant les coûts à zéro. Airtable en version gratuite suffit pour l'affichage, car toutes les automatisations sont gérées par n8n via appels API. Cette architecture permet d'avoir un système professionnel complet **sans aucun coût supplémentaire**.",
+          "p2": "Résultat : **0€/mois** au lieu de 100-300€/mois pour un CRM classique, avec la même fonctionnalité."
+        }
+      },
+      "problem": {
+        "title": "Problématique initiale",
+        "before": {
+          "title": "Avant",
+          "items": [
+            "Gestion des leads via Google Sheets",
+            "Envoi d'emails personnalisés manuels",
+            "Suivi des relances géré manuellement",
+            "Traçabilité Qualiopi à mettre en place"
+          ]
+        },
+        "after": {
+          "title": "Après",
+          "items": [
+            "CRM Airtable centralisé",
+            "Workflows n8n automatisés",
+            "Emails HTML standardisés",
+            "Traçabilité complète Qualiopi"
+          ]
+        }
+      },
+      "architecture": {
+        "title": "Architecture technique déployée",
+        "airtable": {
+          "title": "Base de données Airtable",
+          "text": "Schéma relationnel avec 5 tables interconnectées : Leads (prospects), Interactions/Logs (historique), Actions n8n (déclencheurs), Formations (catalogues), Sessions (planning). Relations bidirectionnelles pour navigation fluide entre données."
+        },
+        "n8n": {
+          "title": "Moteur d'automatisation n8n",
+          "text": "Workflows déclenchés par webhooks (formulaires), normalisation des données via Functions JavaScript, détection de doublons par téléphone prioritaire, séquences de relances temporisées, envoi d'emails transactionnels, écriture automatique des logs."
+        },
+        "templates": {
+          "title": "Templates de communication",
+          "text": "Bibliothèque de 5 modèles HTML responsive : première relance (accroche secteur drone), deuxième relance (rappel opportunité), relance finale (dernière chance), programme détaillé (contenu formation), financement CPF (explication étapes MCF)."
+        },
+        "compliance": {
+          "title": "Conformité réglementaire",
+          "text": "Format de log standardisé (horodatage ISO, acteur, type, lien fiche) pour audit Qualiopi. Respect RGPD : finalités documentées, minimisation des données collectées, durée de conservation limitée, secrets API stockés chiffrés dans n8n."
+        }
+      },
+      "interfaces": {
+        "title": "Interfaces CRM Airtable",
+        "dashboard": {
+          "title": "Dashboard Prospects",
+          "description": "Tableau de bord centralisé affichant les métriques clés : nombre total de prospects (35), appels effectués (17), mails envoyés (58). Graphiques de répartition des statuts avec pourcentages, filtres par responsable et date. Outil de pilotage pour l'équipe commerciale.",
+          "imageAlt": "Dashboard Prospects Skyvioo"
+        },
+        "leads": {
+          "title": "Vue Leads (Grid)",
+          "description": "Interface principale de gestion des prospects en mode grille. Colonnes organisées : prénom, nom, téléphone, email, source d'origine, statut avec codes couleur. Remplace complètement l'ancien système Google Sheets. Vue d'ensemble immédiate de l'état de chaque lead.",
+          "imageAlt": "Vue Leads Skyvioo"
+        },
+        "detail": {
+          "title": "Fiche Lead Détaillée",
+          "description": "Vue détaillée d'un prospect avec toutes les fonctionnalités : boutons d'action automatisés (Relance Auto 3j, Ajouter Appel, Envoyer Mail), compteurs de communications (Mails et Appels), historique chronologique des actions, notes libres, possibilité de grouper. Traçabilité complète de chaque interaction.",
+          "imageAlt": "Fiche Lead Skyvioo"
+        },
+        "logs": {
+          "title": "Table des Logs",
+          "description": "Journalisation exhaustive de toutes les actions système. Chaque entrée contient : horodatage précis, type d'action (création lead, envoi mail, relance, mise à jour statut), acteur responsable (humain ou automate n8n), lead concerné, notes contextuelles. Base de données des preuves pour la certification Qualiopi.",
+          "imageAlt": "Table des Logs Skyvioo"
+        }
+      },
+      "workflows": {
+        "title": "Flux automatisés implémentés",
+        "ingestion": {
+          "title": "Pipeline d'ingestion Lead",
+          "text": "Réception webhook (Fillout/Typeform/Tally) → Function de normalisation (format téléphone +33, split prénom/nom, trim) → Recherche Airtable par téléphone puis email → Décision Create/Update selon existence → Écriture log d'action."
+        },
+        "relance": {
+          "title": "Séquence de relance",
+          "text": "Déclenchement manuel via flag Airtable (Relance1/2/Finale) → Lecture données lead → Génération email HTML personnalisé avec prénom → Envoi SMTP → Mise à jour statut lead → Création entrée log avec timestamp et acteur n8n."
+        }
+      },
+      "techStack": {
+        "title": "Stack technique",
+        "items": [
+          "n8n",
+          "Airtable",
+          "Webhooks",
+          "HTML/CSS",
+          "JavaScript",
+          "SMTP",
+          "Fillout",
+          "Typeform",
+          "Tally"
+        ]
+      },
+      "modal": {
+        "close": "×",
+        "imageAlt": "Image agrandie"
+      },
+      "popup": {
+        "title": "Plateforme de Gestion Locative — 4 Hirschauer",
+        "subtitle": "Plateforme SaaS complète de gestion locative avec pricing dynamique, automatisations emails, déployée en production.",
+        "seeProject": "Voir le projet complet"
+      }
+    },
+    "innovationDefense": {
+      "hero": {
+        "title": "24 Heures Innovation – Ministère des Armées & Forces Spéciales",
+        "subtitle": "Hackathon militaire organisé par l'Agence de l'innovation de défense à Bayonne : 24 heures pour partir d'un besoin opérationnel réel et livrer un prototype fonctionnel devant un jury composé d'opérationnels des Forces Spéciales et d'experts du Ministère des Armées.",
+        "context": "90 étudiants issus d'écoles d'ingénieurs et de design (ESILV, ENSTA Paris, ENIT, ESTIA, ENS, ISAE-Supaero, CentraleSupélec, Saint-Cyr, etc.) ont travaillé sur 15 problématiques terrain, encadrés par des coachs méthodes et un FabLab complet."
+      },
+      "context": {
+        "title": "Contexte de l'événement",
+        "text": "Le hackathon **24 Heures Innovation**, organisé par l'Agence de l'innovation de défense (**AID**) au profit des Forces Spéciales, réunit des étudiants de grandes écoles d'ingénieurs et de design autour de problématiques réelles rencontrées sur le terrain. En 24 heures, chaque équipe doit identifier un besoin opérationnel, proposer une solution, concevoir un **POC (Proof of Concept)** et le présenter devant un jury composé d'opérationnels du **Commandement des Opérations Spéciales (COS)** et d'experts du Ministère des Armées (article officiel de l'AID)."
+      },
+      "problem": {
+        "title": "Problématique choisie",
+        "intro": "Avec mon équipe, nous avons travaillé sur la conception de **tentes modulaires capables de bloquer les ondes électromagnétiques**. L'objectif :",
+        "items": [
+          "protéger des communications sensibles dans des zones exposées ;",
+          "réduire les risques de détection ennemie ;",
+          "créer des bulles opérationnelles sécurisées lors de déploiements rapides."
+        ]
+      },
+      "role": {
+        "title": "Mon rôle dans l'équipe",
+        "p1": "J'ai pris en charge l'intégralité de la partie **CAO / prototypage** : transformer une idée validée par les opérationnels en un prototype imprimable et assemblable en moins de 24 heures.",
+        "items": [
+          "**Modélisation CAO** sur SolidWorks & Fusion 360.",
+          "**Assemblages paramétriques** pour garantir la modularité des tentes.",
+          "**Simulations mécaniques** simples pour valider les connexions.",
+          "**Étude des matériaux** et principes de blindage électromagnétique.",
+          "**Design for 3D printing** : orientation, épaisseurs, tolérances.",
+          "**Tests et itérations** en continu pendant le hackathon.",
+          "**Interface technique** avec l'équipe et les coachs AID."
+        ],
+        "tools": {
+          "title": "🧰 Outils & environnement",
+          "items": [
+            "SolidWorks & Fusion 360 pour la CAO.",
+            "Imprimantes 3D FDM du FabLab mis à disposition par l'AID.",
+            "Équipe pluridisciplinaire (ingénieurs, designers, militaires).",
+            "Contraintes temps & matériel : 24h, une seule nuit, itérations limitées."
+          ]
+        }
+      },
+      "approach": {
+        "title": "Approche technique & méthodologie",
+        "design": {
+          "title": "Design pour l'impression 3D",
+          "text": "Simplification géométrique des pièces, limitation du nombre de supports, optimisation des sections pour imprimer vite sans perdre en rigidité. Objectif : un prototype imprimable dans la nuit avec un taux d'échec minimal."
+        },
+        "modularity": {
+          "title": "Modularité & assemblage",
+          "text": "Conception d'**interfaces standardisées** entre modules (charnières, jonctions, inserts) afin de pouvoir reconfigurer la tente en fonction du terrain. Assemblage pensé pour être manipulable avec des gants et sous stress."
+        },
+        "mvp": {
+          "title": "Stratégie 24h / MVP",
+          "text": "Priorisation extrême : focus sur un **MVP** démontrable (un module représentatif) plutôt que sur une solution complète. Boucles rapides : conception → impression partielle → test d'assemblage → ajustement."
+        }
+      },
+      "confidentiality": {
+        "title": "Confidentialité & périmètre public",
+        "text": "Une partie des détails (choix finaux, résultats de tests, intégration dans les doctrines d'emploi) reste **confidentielle** du fait du contexte militaire. Cette page se concentre donc sur la **démarche d'ingénierie**, mon rôle, les compétences mobilisées et la capacité à livrer un POC crédible en 24 heures."
+      },
+      "skills": {
+        "title": "Compétences mobilisées",
+        "items": [
+          "CAO avancée (SolidWorks / Fusion 360)",
+          "Prototypage rapide & impression 3D",
+          "Analyse mécanique légère & assemblages",
+          "Travail sous contrainte extrême (24h)",
+          "Gestion du temps & priorisation",
+          "Collaboration avec opérationnels & coachs",
+          "Innovation appliquée à la défense",
+          "Structuration de POC",
+          "Présentation technique à un jury militaire"
+        ]
+      },
+      "results": {
+        "title": "Résultat & apprentissages",
+        "time": "24h",
+        "timeLabel": "Concept → prototype physique présenté au jury.",
+        "challenge": "Challenge AID",
+        "challengeLabel": "Événement officiel de l'Agence de l'innovation de défense, au profit des Forces Spéciales.",
+        "p1": "Le prototype a été jugé **pertinent et opérationnel** par les encadrants et les équipes des Forces Spéciales. Au-delà du résultat, cette expérience m'a appris à :",
+        "items": [
+          "garder une approche ingénieur structurée malgré la pression du temps ;",
+          "découper un problème complexe en un POC démontrable ;",
+          "communiquer efficacement avec des profils très différents (militaires, coachs, designers) ;",
+          "prendre des décisions techniques rapides sans sacrifier la robustesse."
+        ]
+      }
+    },
+    "pianoPatch": {
+      "hero": {
+        "title": "PianoPatch – Upcycled Music Learning Tool",
+        "subtitle": "Transforming luxury leather scraps into intuitive piano learning tiles.",
+        "tagline": "Élégance • Recyclage • Apprentissage"
+      },
+      "intro": {
+        "p1": "PianoPatch est un système éducatif fabriqué à partir de **chutes de cuir de luxe recyclées**, découpées en tuiles colorées placées sur les touches de piano. Chaque tuile représente une note musicale grâce à un code couleur simple. Le produit rend l'apprentissage du piano intuitif, visuel et élégant — créé sous contraintes sévères dans le cadre d'un défi Quickstarter.",
+        "challengeTitle": "Né d'un défi Quickstarter",
+        "challengeIntro": "Le défi nous imposait de :",
+        "challengeItems": [
+          "Utiliser **un seul et unique** procédé de fabrication : **la découpe**",
+          "Utiliser exclusivement **des chutes de cuir de marques de luxe**",
+          "Développer le produit en **moins de 6 mois**",
+          "Maintenir la récompense principale **sous 50 $**",
+          "Tourner la vidéo en **une seule journée** avec un smartphone",
+          "Lancer une campagne **de 30 jours maximum**",
+          "Lancer un **vrai Kickstarter** sous le label \"Quickstarter\"",
+          "**Pas de publicité payante**, pas de stretch goals"
+        ],
+        "challengeConclusion": "Cela nous a forcés à concevoir un produit simple, manufacturable, élégant et à forte valeur ajoutée."
+      },
+      "product": {
+        "title": "PianoPatch est votre clé.",
+        "p1": "Notre produit est une série de tuiles en cuir colorées conçues pour s'adapter parfaitement sur les touches de n'importe quel piano ou clavier. Chaque tuile associe une note à une couleur, aidant les débutants à reconnaître immédiatement les touches, les gammes et les motifs. Cela transforme l'apprentissage du piano en quelque chose d'intuitif, amusant et magnifiquement tactile."
+      },
+      "advantages": {
+        "learning": {
+          "title": "Faciliter l'apprentissage du piano",
+          "p1": "De nombreux débutants ont du mal à associer les notes aux touches.",
+          "p2": "Avec PianoPatch :",
+          "items": [
+            "Chaque note = une couleur",
+            "L'apprentissage devient visuel",
+            "La mémorisation est plus rapide",
+            "Le jeu devient fluide"
+          ],
+          "note": "Un guide utilisateur complet est inclus."
+        },
+        "recycling": {
+          "title": "Donner une seconde vie au cuir",
+          "text": "Nous collectons des chutes de cuir auprès de marques de luxe, les découpons à une épaisseur fine, et les transformons en quelque chose d'utile. Cela réduit les déchets et apporte une touche premium et durable à l'apprentissage musical."
+        }
+      },
+      "specs": {
+        "title": "Spécifications produit",
+        "material": "**Matériau :** Cuir upcyclé de marques de luxe",
+        "adhesion": "**Adhésion :** Ruban micro-suction (sans résidu, réutilisable)",
+        "dimensions": "**Dimensions :** 35 × 16 mm (conçu pour touches de piano standard)",
+        "colors": "**Couleurs :** Une palette par note",
+        "compatibility": "**Compatibilité :** Pianos acoustiques, pianos numériques, claviers MIDI",
+        "imageAlt": "Design et mesures PianoPatch"
+      },
+      "microsuction": {
+        "title": "Ruban micro-suction",
+        "p1": "Le ruban micro-suction utilise des milliers de poches d'air microscopiques qui se comportent comme de minuscules ventouses. Cela permet à chaque tuile de :",
+        "items": [
+          "S'accrocher fermement",
+          "Ne jamais endommager les touches",
+          "Rester parfaitement repositionnable",
+          "Ne laisser absolument aucun résidu",
+          "Offrir une sensation premium et invisible à l'usage"
+        ],
+        "note": "Cette technologie est essentielle à l'expérience PianoPatch."
+      },
+      "packs": {
+        "title": "Packs Kickstarter & Tarification",
+        "discovery": {
+          "price": "7 €",
+          "title": "Discovery Pack",
+          "description": "Tuiles pour 1 octave (7 notes) — palette complète codée par couleur."
+        },
+        "harmony": {
+          "price": "7 €",
+          "title": "Harmony Pack",
+          "description": "Tuiles pour 1 gamme (7 notes) — système monochrome."
+        },
+        "soloist": {
+          "price": "12 €",
+          "title": "Soloist Pack",
+          "description": "Tuiles pour 1 octave + 1 gamme."
+        },
+        "virtuoso": {
+          "price": "23 €",
+          "title": "Virtuoso Pack",
+          "description": "Double octave + double gamme."
+        },
+        "bandmaster": {
+          "price": "45 €",
+          "title": "Bandmaster Pack",
+          "description": "7 octaves + 1 gamme."
+        },
+        "beethoven": {
+          "price": "99 €",
+          "title": "Beethoven Pack",
+          "description": "10 octaves + 10 gammes."
+        }
+      },
+      "prototyping": {
+        "title": "Prototypage & Itération",
+        "v1": "**Première version :** chutes découpées manuellement, tests d'ajustement",
+        "v2": "**Deuxième :** intégration micro-suction, compatibilité avec pianos acoustiques & numériques",
+        "final": "**Finale :** finition premium, palette de couleurs validée, emballage éco-responsable",
+        "finalNote": "La version finale (35 × 16 mm)"
+      },
+      "team": {
+        "title": "Qui sommes-nous ?",
+        "text": "Nous sommes une équipe d'étudiants passionnés par l'innovation et la musique. Notre mission : créer un outil pédagogique qui soit intuitif, élégant et durable."
+      },
+      "quickstarter": {
+        "title": "Pourquoi Quickstarter ?",
+        "intro": "Les règles Quickstarter (d'Oscar Lhermitte) légitiment notre approche et expliquent les contraintes d'ingénierie :",
+        "items": [
+          "Moins de 6 mois de l'idée au lancement",
+          "Campagne de moins de 30 jours",
+          "Récompenses sous 50 $",
+          "Vidéo tournée en une journée",
+          "Pas de publicité payante",
+          "Pas de stretch goals",
+          "Inclure \"Quickstarter\" dans le nom"
+        ]
+      },
+      "risks": {
+        "title": "Risques & Défis",
+        "challenges": {
+          "title": "Défis principaux",
+          "intro": "En tant qu'étudiants jonglant avec des stages, les principaux défis incluent :",
+          "items": [
+            "Disponibilité des fournisseurs",
+            "Retards d'approvisionnement",
+            "Fermetures estivales",
+            "Timing de production",
+            "Variations de matériaux"
+          ]
+        },
+        "solutions": {
+          "title": "Solutions mises en place",
+          "intro": "Nous avons résolu cela en :",
+          "items": [
+            "Construisant des périodes tampons",
+            "Sécurisant les matériaux tôt",
+            "Maintenant une communication en temps réel avec les fournisseurs"
+          ]
+        }
+      },
+      "video": {
+        "title": "Vidéo de présentation Kickstarter",
+        "notSupported": "Votre navigateur ne supporte pas la lecture de vidéos."
+      },
+      "conclusion": {
+        "text": "PianoPatch est un exercice d'innovation basée sur les contraintes : trouver une utilisation éducative significative pour les chutes de cuir de luxe, utiliser un seul procédé de fabrication, et lancer une vraie campagne Kickstarter en moins de six mois."
+      }
+    },
+    "microsoft2017": {
+      "hero": {
+        "title": "Stage de découverte — Microsoft France",
+        "subtitle": "Ma première immersion dans le monde de l'innovation technologique",
+        "p1": "**2017.** J'avais 14 ans. Ce stage de 3ᵉ chez Microsoft France à Issy-les-Moulineaux a marqué le début de ma fascination pour l'innovation technologique. Une semaine d'immersion au cœur d'une des plus grandes entreprises tech au monde, à une époque où l'on parlait déjà d'intelligence artificielle, de réalité mixte et d'automatisation.",
+        "p2": "C'est cette expérience qui m'a fait réaliser à quel point la technologie évolue vite, et surtout, à quel point elle peut transformer notre quotidien. Sept ans plus tard, je conçois des systèmes IA, des prototypes hardware et des plateformes d'automatisation — tout ce que j'ai découvert ce jour-là."
+      },
+      "context": {
+        "title": "Le contexte",
+        "location": {
+          "title": "Lieu",
+          "text": "Microsoft France, 37 Quai du Président Roosevelt, 92130 Issy-les-Moulineaux"
+        },
+        "period": {
+          "title": "Période",
+          "text": "Janvier 2017 — Stage de découverte professionnelle (1 semaine)"
+        },
+        "employees": {
+          "title": "Effectif",
+          "text": "~1 700 employés en France, 120 000 dans le monde (2017)"
+        },
+        "leader": {
+          "title": "Dirigeant",
+          "text": "Carlo Purassanta, Président Microsoft France"
+        }
+      },
+      "discoveries": {
+        "title": "Ce que j'ai découvert",
+        "ai": {
+          "title": "Intelligence Artificielle (2017)",
+          "p1": "Ma première introduction à l'IA. On parlait déjà de réseaux neuronaux, de neurobiologie computationnelle et de machines capables de \"simuler l'intelligence\".",
+          "note": "→ Aujourd'hui, je déploie des serveurs LLM locaux et conçois des agents IA pour automatiser des tâches complexes. Cette conférence a planté la première graine."
+        },
+        "hololens": {
+          "title": "HoloLens & Réalité Mixte",
+          "p1": "Découverte du casque HoloLens : réalité augmentée + virtuelle, hologrammes dans le champ de vision réel, mini-ordinateur surpuissant embarqué. Un outil de travail, pas juste un gadget.",
+          "p2": "Ce qui m'a vraiment marqué, c'était de pouvoir interagir avec des modèles 3D appliqués à la réalité, voir des hologrammes se superposer à l'environnement réel. Ce qui m'a le plus impressionné, c'étaient les **capteurs LIDAR** intégrés au casque. Le système analysait l'environnement en temps réel pour adapter les modèles 3D aux surfaces, aux obstacles et à la géométrie de la pièce. Les hologrammes semblaient vraiment ancrés dans le monde réel, réagissaient aux mouvements et s'intégraient naturellement à l'espace.",
+          "note": "→ Cette expérience m'a fait comprendre la fusion entre numérique et physique. Aujourd'hui, quand je travaille sur des projets 3D ou de visualisation, je garde cette idée d'interaction spatiale et d'adaptation à l'environnement en tête."
+        },
+        "powerbi": {
+          "title": "Power BI & Data Analysis",
+          "p1": "Présentation de Power BI : analyse de données, visualisations interactives, statistiques 3D géolocalisées. L'importance de transformer des données brutes en insights actionnables.",
+          "note": "→ Cette logique data-driven influence aujourd'hui mes projets : dashboards React, pipelines Supabase, analyse de données pour mes projets web."
+        },
+        "security": {
+          "title": "Cybersécurité & Cyber-criminalité",
+          "p1": "Introduction aux enjeux de sécurité : hacking, protection des données, mots de passe, identifiants. Comprendre les risques pour mieux se protéger.",
+          "note": "→ Cette sensibilisation précoce m'a rendu vigilant sur la sécurité dans tous mes projets (authentification, chiffrement, gestion des accès)."
+        },
+        "dev": {
+          "title": "Programmation & Développement",
+          "p1": "Initiation au code : qu'est-ce qu'un programme ? Comment \"dire à une machine ce qu'elle doit faire\" ? Langages impératifs, fonctions, logique algorithmique.",
+          "note": "→ C'est ici que j'ai compris que le code n'était pas magique, juste de la logique. Aujourd'hui, je maîtrise TypeScript, Python, SQL et j'automatise des workflows entiers."
+        }
+      },
+      "format": {
+        "title": "Le déroulement",
+        "intro": "**Format :** 4 conférences par jour (2 le matin, 2 l'après-midi) animées par des experts internes et des intervenants spécialisés.",
+        "schedule": {
+          "monday": {
+            "day": "Lundi",
+            "content": "Visite, état du marché, Power BI"
+          },
+          "tuesday": {
+            "day": "Mardi",
+            "content": "Intelligence Artificielle, Cybersécurité, Réseaux sociaux, HoloLens"
+          },
+          "wednesday": {
+            "day": "Mercredi",
+            "content": "Son & Lumière (AV tech), Introduction au code"
+          },
+          "thursday": {
+            "day": "Jeudi",
+            "content": "Xbox & gaming, Jeu photo"
+          },
+          "friday": {
+            "day": "Vendredi",
+            "content": "Rencontre avec étudiants, Récapitulatif"
+          }
+        }
+      },
+      "impact": {
+        "title": "L'impact sur mon parcours",
+        "vision": "**Une vision précoce de l'innovation.** Découvrir HoloLens, l'IA et Power BI à 14 ans m'a montré que la technologie n'était pas figée, mais en perpétuelle évolution. Cette semaine m'a donné envie de créer, pas juste de consommer.",
+        "culture": "**La culture d'entreprise tech.** Voir des ingénieurs travailler sans horaires fixes, juste avec des objectifs, m'a ouvert les yeux sur les méthodes agiles et la confiance donnée aux équipes. Aujourd'hui, je valorise l'autonomie et la responsabilisation dans mes projets.",
+        "prototyping": "**L'importance du prototypage rapide.** Comprendre que chaque produit Microsoft (Xbox, Surface, HoloLens) était le résultat d'itérations, de tests, d'échecs (comme le téléphone Windows Phone) m'a appris que l'innovation passe par l'expérimentation.",
+        "systemic": "**Une première vision systémique.** Découvrir qu'une entreprise comme Microsoft couvrait logiciels, hardware, services cloud, gaming, IA... m'a fait réaliser l'importance de maîtriser plusieurs domaines pour créer des solutions complètes. Aujourd'hui, je combine CAO, IoT, dev web et automatisation."
+      },
+      "figures": {
+        "title": "Microsoft France en 2017",
+        "employeesFr": "1 700",
+        "employeesFrLabel": "employés en France",
+        "employeesWorld": "120k",
+        "employeesWorldLabel": "employés dans le monde",
+        "countries": "107",
+        "countriesLabel": "pays d'implantation",
+        "revenue": "573M€",
+        "revenueLabel": "CA France 2016"
+      },
+      "themes": {
+        "title": "Les thématiques explorées",
+        "xbox": {
+          "title": "Xbox & Gaming",
+          "text": "Évolution de la Xbox (2001 → One S en 2016), stratégie gaming, importance de l'écran TV comme interface premium. Découverte de la Kinect et des interfaces gestuelles."
+        },
+        "av": {
+          "title": "Son & Lumière",
+          "text": "Métier de projeteur : gestion d'amphithéâtres, réglages son/lumière, streaming live YouTube en temps réel, traduction simultanée 5 langues, optimisation énergétique des présentations."
+        },
+        "social": {
+          "title": "Réseaux sociaux & Web 2.0",
+          "text": "Médias sociaux, intelligence collective, collaboration en ligne. Mais aussi sensibilisation aux dangers et à la protection de la vie privée."
+        },
+        "ecosystem": {
+          "title": "Écosystème Microsoft",
+          "text": "Surface, Windows, Office (Word, Excel, PowerPoint), Windows Phone (échec commercial), stratégie multi-device. Comprendre pourquoi certains produits échouent."
+        }
+      },
+      "reflection": {
+        "title": "Avec le recul d'aujourd'hui",
+        "p1": "Ce stage était ma première immersion dans le monde professionnel, et surtout, dans un environnement d'innovation technologique de niveau mondial. À l'époque, je ne comprenais pas tout — les réseaux neuronaux, la réalité mixte, les workflows automatisés — mais j'étais fasciné.",
+        "p2": "Sept ans plus tard, **je réalise que cette semaine a structuré l'intégralité de mon parcours** :",
+        "items": [
+          "L'IA que j'ai découverte en 2017, je la déploie aujourd'hui (LLMs locaux, agents IA)",
+          "La 3D que j'ai vue avec HoloLens, je la pratique avec Three.js et la modélisation CAO",
+          "L'automatisation dont on parlait, je la construis avec n8n et Supabase",
+          "Le prototypage rapide, je l'applique sur Race&Lock et mes projets IoT"
+        ],
+        "p3": "Microsoft m'a montré que la technologie pouvait être un outil de transformation. Aujourd'hui, je conçois des solutions concrètes qui transforment des idées en prototypes fonctionnels — exactement ce que j'ai vu à 14 ans."
+      },
+      "thanks": {
+        "title": "Remerciements",
+        "text": "Merci à **Meriam**, responsable du stage, pour son organisation impeccable et sa bienveillance. Merci à **Stéphane Decourtis**, mon tuteur, pour m'avoir accompagné dans cette découverte. Merci à tous les conférenciers et employés Microsoft pour leur accueil et leur passion communicative. Et merci à **Bill Gates et Paul Allen** d'avoir créé cette entreprise qui continue d'inspirer des milliers de jeunes comme moi."
+      },
+      "gallery": {
+        "title": "Galerie photos",
+        "issyAlt": "Photo Microsoft France — Issy-les-Moulineaux",
+        "hololensAlt": "Photo HoloLens / Démo réalité mixte"
+      }
+    },
+    "triathlon": {
+      "title": "Triathlon",
+      "subtitle": "De la natation compétitive au Championnat de France — Discipline, rigueur et transmission",
+      "logoAlt": "Logo FFTRI - Fédération Française de Triathlon",
+      "hero": {
+        "p1": "Le triathlon n'est pas qu'un sport pour moi — c'est une discipline qui a structuré mon adolescence et façonné mon mental. Cette discipline fondée sur la rigueur, la polyvalence et l'endurance a construit les bases de ce que je suis aujourd'hui.",
+        "p2": "De mes premiers podiums en natation à mon intégration en classe triathlon au lycée, en passant par le Championnat de France UNSS où nous avons terminé dans le top 5, le triathlon m'a appris la discipline quotidienne, la gestion de l'effort sur le long terme et la résilience face à l'adversité.",
+        "p3": "Aujourd'hui encore, le triathlon reste un élément central de mon équilibre. Cette discipline, cette rigueur, cette capacité à tenir sur la durée, font partie intégrante de qui je suis. C'est plus qu'un sport — c'est une manière de vivre, un état d'esprit qui structure mon quotidien."
+      },
+      "histoire": {
+        "title": "Histoire complète",
+        "genese": {
+          "title": "La genèse — \"Avant le triathlon\"",
+          "p1": "Enfant, j'ai testé plusieurs sports : capoeira, judo, tennis, ping-pong. Aucun ne m'avait vraiment accroché jusqu'à la découverte de la natation en fin de primaire.",
+          "p2": "La progression a été rapide. Ma première compétition m'a valu <strong class=\"text-navy-900\">4 podiums</strong> : 2e en brasse, 3e en crawl, dos et papillon. Cette première réussite a été fondatrice dans la construction de ma confiance. Pour la première fois, je me sentais légitime dans un sport, j'avais trouvé quelque chose où j'excellais naturellement.",
+          "p3": "La natation m'a appris la régularité, l'écoute de mon corps, et surtout cette sensation de progression constante qui devient addictive."
+        },
+        "decouverte": {
+          "title": "La découverte du triathlon (CE2-5e)",
+          "p1": "La transition natation → triathlon s'est faite naturellement. J'avais déjà la base aquatique, il ne manquait que le vélo et la course à pied. Mais surtout, ce qui m'a séduit, c'était l'enchaînement des trois disciplines.",
+          "p2": "Dans mes premières séances, j'ai ressenti quelque chose d'évident : la polyvalence, le défi de maîtriser trois sports différents, et surtout ce plaisir particulier de l'enchaînement — sortir de l'eau, enfiler le casque, partir sur le vélo, puis enchaîner sur la course. Chaque transition est un moment critique où tout peut se jouer.",
+          "p3": "Le triathlon est devenu \"évident\" parce qu'il combinait tout ce que j'aimais : l'endurance, la technique, la stratégie, et cette dimension mentale où il faut gérer l'effort sur la durée tout en restant performant."
+        },
+        "structuration": {
+          "title": "Les années de structuration — équipe compétitive (2015-2017)",
+          "p1": "Entre 2015 et 2017, j'ai intégré une équipe compétitive. Les entraînements sont devenus plus intensifs, plus structurés. J'ai commencé à faire <strong class=\"text-navy-900\">2 à 3 stages par an</strong>, de deux types bien distincts.",
+          "p2": "Il y avait des <strong class=\"text-navy-900\">stages de vélo uniquement</strong> avec des objectifs comme Paris → Sainte-Suzanne : <strong class=\"text-navy-900\">600-700 km de vélo en 4 jours</strong>, en dormant dans des stades. Des efforts longs, répétés, dans le froid parfois, avec cette discipline quasi militaire : se lever tôt, s'entraîner, récupérer, répéter.",
+          "p3": "Et il y avait des <strong class=\"text-navy-900\">stages triathlon</strong>, plus tranquilles, comme celui du Belambra à Nice. On faisait les trois sports tous les jours dans un complexe avec de magnifiques paysages, des cols à monter, une piscine et tout l'espace pour courir. Ces stages étaient plus équilibrés, plus variés, mais tout aussi intenses.",
+          "p4": "Cette période a forgé littéralement mon adolescence sportive et mentale. Le collectif, l'endurance mentale, la capacité à tenir sur la durée, à gérer la fatigue, à rester focus même quand le corps crie. C'est là que j'ai appris ce que signifie vraiment la discipline.",
+          "stageBelambraAlt": "Stage triathlon Belambra Nice",
+          "veloNiceAlt": "Stage Nice — Après montée des cols"
+        },
+        "performance": {
+          "title": "La performance nationale — Championnat de France UNSS (Top 5)",
+          "p1": "En 2018, qualification pour le <strong class=\"text-navy-900\">Championnat de France UNSS</strong>. L'aboutissement de plusieurs années d'entraînement, la concrétisation de tous ces efforts. Nous étions une équipe soudée. L'expérience de la compétition nationale était intense. Nous avons terminé dans le <strong class=\"text-navy-900\">top 5 de France</strong> en relais équipe.",
+          "timeline": {
+            "preparation": {
+              "title": "Préparation",
+              "text": "Après avoir remporté les <strong class=\"text-navy-900\">championnats régionaux</strong>, nous nous sommes qualifiés pour le Championnat de France. Entraînement ensemble, optimisation des transitions, motivation mutuelle. Cette dimension collective était essentielle. Juste avant le départ, nous écoutions attentivement les consignes de notre coach pour être prêts à donner le meilleur de nous-mêmes.",
+              "coachAlt": "Consignes du coach avant le départ",
+              "groupeAlt": "Équipe régionale qualifiée pour le Championnat de France",
+              "tanguyAlt": "Préparation transitions avec Tanguy"
+            },
+            "natation": {
+              "title": "Épreuve natation en mer",
+              "text": "Première épreuve du triathlon : départ en mer, nage en eau libre. L'ambiance était intense, l'eau fraîche, le départ groupé. Cette première partie du triathlon exigeait une gestion de l'effort dès le départ pour ne pas s'épuiser avant les deux autres épreuves."
+            },
+            "velo": {
+              "title": "Épreuve vélo",
+              "text": "Descente avant d'enchaîner sur la course à pied. Chaque transition compte.",
+              "descenteAlt": "Descente vélo championnat"
+            },
+            "course": {
+              "title": "Course à pied / Relais équipe",
+              "text": "Dernière épreuve après la natation et le vélo : la course à pied en relais par équipe, bord de mer. Le niveau était élevé, l'enjeu était réel. Chaque relais comptait pour le classement final.",
+              "merAlt": "Course bord de mer",
+              "rapprocheAlt": "Course relais plan rapproché"
+            }
+          },
+          "conclusion": "Cette performance a eu un impact énorme sur ma confiance, ma rigueur et ma compréhension du haut niveau. J'avais prouvé que je pouvais performer à l'échelle nationale, que tout ce travail avait un sens."
+        },
+        "classe": {
+          "title": "L'intégration en Classe Triathlon — Lycée Michelet",
+          "p1": "En seconde, intégration en <strong class=\"text-navy-900\">classe triathlon au Lycée Michelet</strong>. Horaires aménagés, substitution de l'EPS par des entraînements spécifiques, rythme quotidien structuré autour du sport.",
+          "p2": "Cette structuration a transformé mon organisation, ma discipline et ma maturité. Apprendre à gérer études et entraînements intensifs, à optimiser mon temps, à récupérer efficacement. Le triathlon n'était plus juste un hobby, c'était devenu une partie intégrante de mon éducation.",
+          "p3": "Cette expérience m'a appris que la performance, qu'elle soit sportive ou académique, se construit dans la régularité et la structuration. Des leçons que j'applique encore aujourd'hui dans mes projets."
+        },
+        "transmission": {
+          "title": "La transmission — coaching à partir de 2017",
+          "p1": "À partir de 2017, j'ai atteint un niveau suffisant pour encadrer les plus jeunes. J'ai commencé à coacher la natation, les transitions, la course, la gestion de l'effort. Cette expérience de transmission a été fondatrice.",
+          "p2": "Découvrir la pédagogie, apprendre à communiquer clairement, à structurer une séance, à adapter mon discours selon le niveau. Développer cette posture de \"modèle\" — pas juste performer, mais aussi transmettre, faire progresser les autres.",
+          "p3": "Ce leadership naturel, cette capacité à expliquer, à structurer, à motiver, je les retrouve aujourd'hui dans ma manière d'aborder mes projets techniques, de documenter mon travail, de collaborer en équipe. Le coaching m'a appris que la performance individuelle n'a de sens que si elle peut être partagée et transmise."
+        },
+        "professionnalisation": {
+          "title": "Professionnalisation en sécurité — BNSSA + PSE1 + Aquaboulevard",
+          "p1": "L'obtention du <strong class=\"text-navy-900\">BNSSA</strong> et du <strong class=\"text-navy-900\">PSE1</strong>, puis mon poste de sauveteur à l'Aquaboulevard, ont marqué une évolution naturelle : du \"sportif\" au \"professionnel de la sécurité\".",
+          "p2": "Le lien direct entre triathlon → sécurité → vigilance → responsabilité était évident. Mes compétences aquatiques, ma capacité à gérer le stress, mon endurance physique et mentale — tout convergeait vers ce rôle de sauveteur.",
+          "p3": "Cette transition a renforcé ma gestion du stress, m'a donné une posture d'adulte responsable très tôt. La cohérence de cette évolution — du sportif compétitif au professionnel de la sécurité — montre comment une passion peut devenir une compétence professionnelle."
+        },
+        "aujourdhui": {
+          "title": "Aujourd'hui — La pratique adulte",
+          "p1": "Aujourd'hui, je maintiens cet équilibre : running, vélo, salle. Le triathlon n'est plus ma priorité absolue, mais l'état d'esprit triathlète continue d'influencer ma vie quotidienne.",
+          "p2": "Dans mes projets, cette discipline se retrouve : planification long terme, gestion de l'effort, capacité à tenir sur la durée. Dans mes études, cette rigueur : régularité, constance, optimisation du temps. Dans ma vie personnelle, cette résilience : capacité à rebondir, à gérer les périodes intenses, à maintenir l'équilibre.",
+          "p3": "Le mindset triathlète — cette combinaison de discipline, d'endurance et de polyvalence — reste un pilier de mon identité. C'est cette base qui me permet d'aborder des projets complexes avec confiance et rigueur."
+        }
+      },
+      "timeline": {
+        "title": "Timeline",
+        "items": [
+          {
+            "period": "2009-2011",
+            "text": "Multisports — Découverte de différents sports"
+          },
+          {
+            "period": "2011-2012",
+            "text": "Natation compétitive — 4 podiums (2e brasse, 3e crawl/dos/papillon)"
+          },
+          {
+            "period": "2012-2015",
+            "text": "Début triathlon — Découverte et progression"
+          },
+          {
+            "period": "2015-2017",
+            "text": "Équipe compétitive + stages intensifs (2-3 par an)"
+          },
+          {
+            "period": "2018",
+            "text": "<strong class=\"text-navy-900\">Championnat de France UNSS — Top 5</strong>"
+          },
+          {
+            "period": "2018-2019",
+            "text": "Coaching / Encadrement jeunesse"
+          },
+          {
+            "period": "2019-2021",
+            "text": "BNSSA + PSE1 + Aquaboulevard"
+          },
+          {
+            "period": "2021-2025",
+            "text": "Pratique adulte / mindset triathlète"
+          }
+        ]
+      },
+      "competences": {
+        "title": "Compétences transférables",
+        "mental": {
+          "title": "Mental & Mindset",
+          "items": [
+            "Endurance mentale",
+            "Discipline quotidienne",
+            "Résilience",
+            "Gestion du stress",
+            "Patience stratégique",
+            "Stabilité émotionnelle"
+          ]
+        },
+        "performance": {
+          "title": "Performance & Organisation",
+          "items": [
+            "Gestion du temps",
+            "Planification long terme",
+            "Optimisation effort/récupération",
+            "Constance dans l'exécution",
+            "Analyse des performances"
+          ]
+        },
+        "coaching": {
+          "title": "Coaching & Transmission",
+          "items": [
+            "Pédagogie",
+            "Communication claire",
+            "Structuration d'une séance",
+            "Leadership naturel",
+            "Écoute active"
+          ]
+        },
+        "securite": {
+          "title": "Secours & Sécurité",
+          "items": [
+            "Gestion des situations d'urgence",
+            "Vigilance",
+            "Responsabilité",
+            "Sang-froid",
+            "Premiers secours (PSE1)",
+            "Sécurité aquatique (BNSSA)"
+          ]
+        }
+      },
+      "famille": {
+        "title": "Contexte familial",
+        "description": "Famille sportive — Mère marathonienne depuis plus de 30 ans, père ingénieur marathonien, frère triathlète",
+        "sportAlt": "Famille sportive",
+        "veloAlt": "Famille en vacances sur vélos"
+      },
+      "images": {
+        "gerardmerAlt": "Triathlon de Gérardmer",
+        "departNatationAlt": "Préparation avant départ natation",
+        "modalAlt": "Image agrandie",
+        "close": "×"
+      },
+      "conclusion": {
+        "title": "Conclusion",
+        "p1": "Le triathlon a construit les fondations de ce que je suis aujourd'hui : la discipline, la rigueur, l'endurance, la capacité à gérer l'effort sur le long terme. De mes premiers podiums en natation au Championnat de France, en passant par le coaching et la professionnalisation en sécurité, chaque étape a contribué à forger mon caractère et mes compétences.",
+        "p2": "Aujourd'hui encore, le triathlon reste un élément central de mon équilibre. Cette discipline, cette rigueur, cette capacité à tenir sur la durée, font partie intégrante de qui je suis.",
+        "p3": "C'est pourquoi ce hobby mérite une page entière dans mon portfolio : le triathlon n'est pas qu'un sport, c'est une discipline qui continue de structurer ma vie professionnelle et personnelle. C'est cette base qui me permet d'aborder des projets complexes avec confiance, rigueur et résilience."
+      }
+    },
+    "aquaboulevard": {
+      "title": "Sauveteur Aquatique – Aquaboulevard de Paris",
+      "subtitle": "BNSSA — Responsabilité et gestion de crise en environnement extrême",
+      "logoAlt": "Logo Aquaboulevard",
+      "context": {
+        "title": "Contexte & motivations",
+        "passerelleAlt": "Passerelle Aquaboulevard de nuit - bassins éclairés",
+        "passerelleCaption": "Passerelle de nuit — Bassins éclairés à l'extérieur",
+        "p1": "En seconde au <strong class=\"text-navy-900\">Lycée Michelet</strong>, en classe triathlon, j'ai cherché une première expérience professionnelle qui corresponde à mes valeurs : responsabilité, autonomie et lien avec le sport. L'Aquaboulevard de Paris, l'un des complexes aquatiques les plus fréquentés de France, m'a offert cette opportunité.",
+        "p2": "Au-delà de l'aspect financier — ce job m'a permis de financer une partie de ma vie lycéenne, mes transports et mon matériel — c'était surtout l'envie d'exercer un rôle à forte responsabilité dans un environnement exigeant. À 16-18 ans, j'étais responsable de la sécurité de centaines, voire milliers de personnes par jour.",
+        "p3": "Cette expérience m'a appris à me sentir légitime dans un rôle critique, à gérer le stress dans des environnements chaotiques, et à appliquer des protocoles stricts avec rigueur. Des compétences que je transpose aujourd'hui dans mes projets d'ingénierie, où la fiabilité et la gestion de systèmes complexes sont essentielles."
+      },
+      "formations": {
+        "title": "Formations : PSE1 & BNSSA",
+        "pse1": {
+          "badge": "PSE1",
+          "title": "Premiers Secours en Équipe de niveau 1",
+          "description": "Formation exigeante axée sur les gestes de premiers secours en équipe : prise en charge de victimes, bilan, mise en position latérale de sécurité, réanimation cardio-pulmonaire, utilisation du défibrillateur, gestion des hémorragies et des détresses respiratoires.",
+          "note": "Travail en conditions simulées de stress, scénarios d'urgence, coordination avec d'autres secouristes. Cette formation m'a appris à rester lucide sous pression et à appliquer des protocoles avec précision."
+        },
+        "bnssa": {
+          "badge": "BNSSA",
+          "title": "Brevet National de Sécurité et de Sauvetage Aquatique",
+          "description": "Formation spécialisée en secours aquatique : techniques de sauvetage, remorquage, dégagements, approche de victime en panique, gestion des situations d'urgence dans l'eau.",
+          "note": "Exigence d'un niveau de natation élevé — vitesse, endurance, aisance dans l'eau. Gestion d'exercices d'apnée et de sauvetage en conditions difficiles. J'ai obtenu ces deux formations très tôt, alors que beaucoup de titulaires sont déjà majeurs."
+        }
+      },
+      "missions": {
+        "title": "Missions à l'Aquaboulevard",
+        "bassinPrincipalAlt": "Bassin principal - Point de vue surveillance",
+        "bassinPrincipalCaption": "Bassin principal — Point de vue depuis un poste de surveillance",
+        "surveillance": {
+          "title": "Surveillance active",
+          "p1": "Organisation en postes de surveillance avec rotation et zones attribuées. Chaque sauveteur est responsable d'une zone spécifique : bassin à vagues, toboggans, rivière sauvage, pataugeoires, jacuzzis, zones profondes.",
+          "p2": "La surveillance active implique un balayage systématique et continu de la zone. Détection des comportements à risque : plongeons dangereux, apnées prolongées, jeux risqués. Attention particulière aux enfants et aux personnes en difficulté dans les zones profondes. Priorisation des zones critiques où la concentration de monde et les risques sont maximaux.",
+          "p3": "Gestion du bruit constant, des distractions visuelles et du flux de personnes, tout en maintenant une concentration absolue sur la sécurité. Cette capacité de \"scanning permanent\" — rester focus plusieurs heures, repérer les micro-signaux (gestes, attitudes, réactions des baigneurs) — se retrouve aujourd'hui dans ma manière d'analyser des systèmes complexes et de détecter les points de défaillance potentiels."
+        },
+        "interventions": {
+          "title": "Interventions de secours",
+          "p1": "Les interventions varient selon la situation : début de noyade avec personne paniquée et épuisée, crampes ou malaises dans l'eau, enfants qui boivent la tasse, glissades au bord des bassins, malaises liés à la chaleur et à la déshydratation.",
+          "p2": "Pour chaque situation, application rigoureuse des protocoles BNSSA et PSE1. Évaluation de la situation en quelques secondes, décision rapide sur l'intervention à mener. Coordination avec l'équipe : alerte radio, relais avec un autre sauveteur, prise en charge médicale si nécessaire.",
+          "p3": "Garder son sang-froid même en présence de cris, de panique ou de foule. Cette capacité à rester lucide sous pression, à prendre des décisions rapides et à coordonner une réponse structurée, je l'applique aujourd'hui dans la gestion de projets techniques où les enjeux sont élevés et les délais serrés."
+        },
+        "prevention": {
+          "title": "Prévention & relation au public",
+          "p1": "Rappels constants des règles de sécurité : pas de course, pas de plongeon dans les zones non prévues, surveillance des enfants, respect des zones de profondeur. Gestion de groupes variés : colonies de vacances, groupes d'adolescents, familles nombreuses.",
+          "bassinInterieurAlt": "Bassin intérieur Aquaboulevard",
+          "bassinInterieurCaption": "Environnement intérieur — Diversité des bassins et zones de surveillance",
+          "p2": "Capacité à intervenir de manière ferme mais calme, pour éviter les conflits et maintenir un environnement sécurisé. L'art de dire \"non\" sans agressivité, de faire comprendre les règles sans créer de tension. Compréhension de la psychologie des usagers : ils viennent pour s'amuser, pas pour se faire engueuler.",
+          "p3": "Anticipation des situations dangereuses — prévenir plutôt que subir. Cette approche proactive, cette capacité à identifier les risques avant qu'ils ne se concrétisent, je la transpose dans mes projets d'ingénierie où l'anticipation des problèmes et la prévention des bugs sont essentielles."
+        },
+        "materiel": {
+          "title": "Matériel & procédures",
+          "p1": "Contrôle régulier du matériel de secours : bouées, planches de sauvetage, radios de communication, trousses de secours. Vérification systématique des zones à risque : bords glissants, volumes d'eau remués, jets puissants, profondeur des bassins.",
+          "p2": "Participation aux exercices internes : simulation d'évacuation, scénarios d'incident, entraînements de remise à niveau. Cette rigueur dans la vérification et la maintenance, cette attention aux détails et aux procédures, se retrouve dans ma manière de documenter mes projets, de structurer mes workflows et de garantir la fiabilité des systèmes que je conçois."
+        }
+      },
+      "canicule": {
+        "title": "Périodes de canicule & affluence extrême",
+        "p1": "Pendant l'une de mes périodes de travail, j'ai été en poste lors d'une <strong class=\"text-navy-900\">grosse canicule récente</strong>, dans un des étés les plus chauds des dernières années. L'Aquaboulevard était littéralement débordé par l'affluence.",
+        "p2": "Concrètement, cela signifiait : bassins bondés, files d'attente importantes, zones de circulation saturées, public très varié (familles, groupes, jeunes, touristes). La fatigue, la chaleur, le risque de malaise et de début de noyade étaient accrus.",
+        "p3": "Cette période était particulièrement marquante car la charge mentale était bien plus forte que lors d'un été \"normal\". La vigilance devait être permanente, le moindre relâchement pouvait avoir des conséquences graves. La coordination entre sauveteurs était critique pour tenir la journée.",
+        "p4": "J'ai aussi travaillé deux ans avant cette grosse canicule, ce qui m'a donné un recul sur le fonctionnement normal du site et une comparaison entre une gestion classique de la surveillance et une gestion en mode \"affluence extrême\". Cette expérience m'a appris à adapter mes méthodes selon le contexte, à gérer la pression et à maintenir la qualité du service même dans des conditions exceptionnelles."
+      },
+      "competences": {
+        "title": "Compétences développées",
+        "responsabilite": {
+          "title": "Responsabilité & fiabilité très tôt",
+          "text": "À 16-18 ans, responsable de la sécurité de centaines voire milliers de personnes par jour. Apprentissage de la légitimité dans un rôle à forte responsabilité. Cette maturité précoce m'a appris à assumer les conséquences de mes décisions et à prendre en charge des situations critiques."
+        },
+        "stress": {
+          "title": "Gestion du stress & environnements chaotiques",
+          "text": "Environnement bruyant, saturé, visuellement chargé. Beaucoup de signaux à traiter simultanément : il faut filtrer, prioriser, rester lucide. Capacité à maintenir la clarté et la concentration même dans le chaos."
+        },
+        "rigueur": {
+          "title": "Rigueur protocolaire & sens du procédé",
+          "text": "Respect strict des procédures BNSSA et PSE1. Chaque geste compte, chaque étape doit être respectée. Cette rigueur dans l'application des protocoles est devenue une habitude, une manière de travailler."
+        },
+        "equipe": {
+          "title": "Travail en équipe & coordination",
+          "text": "Communication continue entre sauveteurs. Gestion des transitions de poste, des relais, des situations complexes. Coordination essentielle pour assurer une surveillance continue et une réaction rapide en cas d'urgence."
+        },
+        "endurance": {
+          "title": "Endurance & discipline",
+          "text": "Physique : rester performant sur la durée. Mental : rester focus même en fin de journée, sous la chaleur, avec du bruit. Cette endurance, à la fois physique et mentale, est nécessaire pour tenir des journées entières de surveillance."
+        },
+        "autonomie": {
+          "title": "Autonomie financière & maturité",
+          "text": "Source de revenus réelle au lycée, pas juste un \"petit job d'été\". Rôle critique dans un contexte à haut enjeu. Cette autonomie financière m'a permis de financer mes transports, mon matériel et de gagner en indépendance."
+        }
+      },
+      "apprentissages": {
+        "title": "Ce que cette expérience m'a appris",
+        "p1": "Cette expérience de sauveteur aquatique à l'Aquaboulevard est fondatrice dans mon parcours. Elle m'a appris très tôt ce que signifie assumer une responsabilité réelle, gérer la pression et appliquer des protocoles avec rigueur.",
+        "p2": "L'expérience de la canicule m'a particulièrement marqué : gérer un environnement en surcharge, maintenir la qualité de la surveillance malgré la pression, adapter les méthodes selon le contexte. Rester lucide quand tout s'accélère, prendre des décisions rapides sans paniquer.",
+        "p3": "Cette expérience m'a aussi appris l'importance de la prévention : mieux vaut anticiper un problème que de devoir intervenir dans l'urgence. Observer, analyser, anticiper — trois compétences que j'ai développées sur le terrain.",
+        "p4": "Enfin, cette expérience m'a donné confiance dans ma capacité à gérer des situations complexes et à prendre des décisions rapides sous pression. À 16-18 ans, être responsable de la sécurité de centaines de personnes par jour, ça forge un caractère."
+      }
+    }
+  }
+}
+
+

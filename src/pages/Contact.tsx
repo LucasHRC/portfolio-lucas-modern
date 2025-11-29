@@ -1,44 +1,66 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
     message: '',
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const { t } = useTranslation('common')
 
-  const [cvForm, setCvForm] = useState({
-    email: '',
-    reason: '',
-  })
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Form submitted:', formData)
-  }
+    setIsSubmitting(true)
+    setSubmitStatus('idle')
 
-  const handleCvSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log('CV request:', cvForm)
+    try {
+      const response = await fetch('https://mac-mini-de-lucas.tail7bfe69.ts.net/webhook/Message-Direct-Portfolio', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: formData.message,
+          timestamp: new Date().toISOString(),
+        }),
+      })
+
+      if (response.ok) {
+        setSubmitStatus('success')
+        setFormData({ message: '' })
+        // Réinitialiser le message de succès après 5 secondes
+        setTimeout(() => setSubmitStatus('idle'), 5000)
+      } else {
+        setSubmitStatus('error')
+        setTimeout(() => setSubmitStatus('idle'), 5000)
+      }
+    } catch (error) {
+      console.error('Erreur lors de l\'envoi du message:', error)
+      setSubmitStatus('error')
+      setTimeout(() => setSubmitStatus('idle'), 5000)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const contactMethods = [
     {
       icon: '✉️',
-      title: 'Email',
+      title: t('contact.methods.email'),
       value: 'lucas.hirschauer@gmail.com',
       href: 'mailto:lucas.hirschauer@gmail.com',
     },
     {
       icon: '📱',
-      title: 'Téléphone',
+      title: t('contact.methods.phone'),
       value: '07 83 70 62 99',
       href: 'tel:+33783706299',
     },
     {
       icon: '💼',
-      title: 'LinkedIn',
+      title: t('contact.methods.linkedin'),
       value: 'Lucas Hirschauer',
       href: 'https://linkedin.com/in/lucas-hirschauer',
     },
@@ -54,9 +76,11 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h1 className="heading-2 text-navy-900 mb-4">Contact</h1>
+          <h1 className="heading-2 text-navy-900 mb-4">
+            {t('contact.hero.title')}
+          </h1>
           <p className="text-xl text-slate-700 max-w-3xl mx-auto">
-            Discutons de votre projet — Innovation, prototypage ou automatisation
+            {t('contact.hero.subtitle')}
           </p>
         </motion.div>
 
@@ -67,7 +91,7 @@ export default function Contact() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <h2 className="heading-3 text-navy-900 mb-8">Restons en contact</h2>
+            <h2 className="heading-3 text-navy-900 mb-8">{t('contact.methods.title')}</h2>
             
             <div className="space-y-6 mb-12">
               {contactMethods.map((method, index) => (
@@ -94,171 +118,80 @@ export default function Contact() {
               ))}
             </div>
 
+            {/* Signature */}
+            <div className="mb-12 flex justify-center">
+              <div className="bg-white px-6 py-4 rounded-xl border border-slate-200 shadow-sm">
+                <img
+                  src="/images/signature_LH.png"
+                  alt={t('contact.signatureAlt')}
+                  className="h-12 w-auto object-contain"
+                />
+              </div>
+            </div>
+
             <div className="p-8 bg-gradient-to-br from-navy-50 to-blue-50 rounded-2xl">
               <h3 className="font-semibold text-navy-900 mb-3">
-                Disponibilité
+                {t('contact.availability.title')}
               </h3>
               <p className="text-slate-700">
-                Actuellement disponible pour des projets freelance, 
-                collaborations et opportunités de stage.
+                {t('contact.availability.text')}
               </p>
             </div>
           </motion.div>
 
-          {/* Contact Form + CV */}
+          {/* Formulaire de contact */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             className="space-y-8"
           >
-            {/* Formulaire contact classique */}
+            {/* Formulaire contact anonyme */}
             <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
-              <h2 className="heading-3 text-navy-900 mb-8">Envoyez un message</h2>
+              <h2 className="heading-3 text-navy-900 mb-4">
+                {t('contact.form.title')}
+              </h2>
+              <p className="text-slate-600 mb-6 text-sm leading-relaxed">
+                {t('contact.form.description')}
+              </p>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-2">
-                    Nom
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    className="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    required
-                    className="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  />
-                </div>
-
-                <div>
                   <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">
-                    Message
+                    {t('contact.form.labelMessage')}
                   </label>
                   <textarea
                     id="message"
                     required
-                    rows={5}
+                    rows={6}
+                    placeholder={t('contact.form.placeholderMessage')}
                     className="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all resize-none"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   />
                 </div>
 
+                {submitStatus === 'success' && (
+                  <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
+                    {t('contact.form.success', 'Message envoyé avec succès !')}
+                  </div>
+                )}
+                {submitStatus === 'error' && (
+                  <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                    {t('contact.form.error', 'Erreur lors de l\'envoi. Veuillez réessayer.')}
+                  </div>
+                )}
                 <motion.button
                   type="submit"
-                  className="w-full btn-primary"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  disabled={isSubmitting}
+                  className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                  whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
+                  whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
                 >
-                  Envoyer le message
+                  {isSubmitting ? t('contact.form.sending', 'Envoi...') : t('contact.form.submit')}
                 </motion.button>
               </form>
             </div>
 
-            {/* Formulaire CV + aperçu */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-              <h2 className="text-lg font-semibold text-navy-900">
-                Recevoir mon CV par mail
-              </h2>
-              <p className="text-sm text-slate-700">
-                Renseignez votre adresse e-mail et, si vous le souhaitez, le contexte de votre demande.
-                L&apos;envoi sera automatisé plus tard via n8n.
-              </p>
-
-              <form onSubmit={handleCvSubmit} className="space-y-4">
-                <div>
-                  <label htmlFor="cv-email" className="block text-sm font-medium text-slate-700 mb-1">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="cv-email"
-                    required
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all"
-                    value={cvForm.email}
-                    onChange={(e) => setCvForm({ ...cvForm, email: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="cv-reason" className="block text-sm font-medium text-slate-700 mb-1">
-                    Raison (optionnelle)
-                  </label>
-                  <input
-                    type="text"
-                    id="cv-reason"
-                    placeholder="Recrutement, collaboration, curiosité..."
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all"
-                    value={cvForm.reason}
-                    onChange={(e) => setCvForm({ ...cvForm, reason: e.target.value })}
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  className="w-full rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-navy-800 transition-colors"
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  Recevoir mon CV par mail
-                </motion.button>
-              </form>
-
-              <div className="mt-4 grid gap-4 md:grid-cols-2 items-center">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-                  <p className="font-semibold mb-1">Aperçu rapide</p>
-                  <p>
-                    CV complet de Lucas Hirschauer — compétences, expériences,
-                    projets entrepreneuriaux et formation ESILV.
-                  </p>
-                  <a
-                    href="/cv-lucas-hirschauer.pdf"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-2 inline-flex items-center text-[11px] font-medium text-navy-900 hover:underline"
-                  >
-                    Ouvrir le CV en plein écran
-                  </a>
-                </div>
-                <div className="hidden md:block h-40 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
-                  <iframe
-                    src="/cv-lucas-hirschauer.pdf#page=1&zoom=80"
-                    title="CV Lucas Hirschauer"
-                    className="w-full h-full"
-                  />
-                </div>
-              </div>
-            </div>
-            {/* Bloc de signature */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center gap-2">
-              <p className="text-sm text-slate-700">
-                Au plaisir d&apos;échanger,
-              </p>
-              <p className="text-sm font-semibold text-navy-900">
-                Lucas Hirschauer
-              </p>
-              <div className="bg-white px-4 py-2 rounded-md border border-slate-200">
-                <img
-                  src="/images/signature_LH.png"
-                  alt="Signature de Lucas Hirschauer"
-                  className="h-10 w-auto object-contain"
-                />
-              </div>
-            </div>
           </motion.div>
         </div>
       </div>

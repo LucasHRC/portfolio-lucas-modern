@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { Suspense, lazy } from 'react'
 import Layout from './components/Layout'
 import Loading from './components/Loading'
+import ScrollToTop from './components/ScrollToTop'
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'))
@@ -17,13 +18,14 @@ const STMicroelectronics = lazy(() => import('./pages/projects/STMicroelectronic
 const Skyvioo = lazy(() => import('./pages/projects/Skyvioo'))
 const InnovationDefense = lazy(() => import('./pages/projects/InnovationDefense'))
 const PianoPatch = lazy(() => import('./pages/projects/PianoPatch'))
-const MyDailyAgent = lazy(() => import('./pages/projects/MyDailyAgent'))
-const Immich = lazy(() => import('./pages/projects/Immich'))
 const Microsoft2017 = lazy(() => import('./pages/projects/Microsoft2017'))
+const Aquaboulevard = lazy(() => import('./pages/projects/Aquaboulevard'))
+const Triathlon = lazy(() => import('./pages/projects/Triathlon'))
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Routes>
         {/* Neural Map - pas de Layout (fullscreen) */}
         <Route path="/neural-map" element={
@@ -48,9 +50,9 @@ function App() {
                 <Route path="/projects/skyvioo" element={<Skyvioo />} />
                 <Route path="/projects/innovation-defense" element={<InnovationDefense />} />
                 <Route path="/projects/pianopatch" element={<PianoPatch />} />
-                <Route path="/projects/mydailyagent" element={<MyDailyAgent />} />
-                <Route path="/projects/immich" element={<Immich />} />
                 <Route path="/projects/microsoft-2017" element={<Microsoft2017 />} />
+                <Route path="/projects/aquaboulevard" element={<Aquaboulevard />} />
+                <Route path="/projects/triathlon" element={<Triathlon />} />
                 
                 <Route path="/contact" element={<Contact />} />
               </Routes>

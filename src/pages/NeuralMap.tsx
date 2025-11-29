@@ -1,8 +1,9 @@
-import { useRef, useState, useMemo } from 'react'
+import { useRef, useState, useMemo, Suspense, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Text, OrbitControls } from '@react-three/drei'
+import { useTranslation } from 'react-i18next'
 import { 
   allNodes, 
   graphEdges, 
@@ -10,6 +11,82 @@ import {
   type GraphNode
 } from '../data/neuralGraphData'
 import * as THREE from 'three'
+
+// Mapping des logos pour chaque projet/expérience
+const getLogoPath = (slug?: string): string | null => {
+  if (!slug) return null
+  const logoMap: Record<string, string> = {
+    'race-lock': '/images/Logos/Logo_R&L.avif',
+    'skyvioo': '/images/Logos/Logo_Skyvioo.avif',
+    'microsoft-2017': '/images/Logos/Logo_Microsoft.avif',
+    '4hirschauer': '/images/Logos/Logo_4hirschauer-1.avif',
+    'stmicroelectronics': '/images/Logos/Logo_STM.avif',
+    'innovation-defense': '/images/Logos/Logo_Ministere_des_armees.avif',
+    'pianopatch': '/images/Logos/Kistarter-PianoPatch.avif',
+    'aquaboulevard': '/images/Logos/Logo_Aquaboulevard.avif',
+    'triathlon': '/images/Logos/FFTRI_logo.png',
+  }
+  return logoMap[slug] || null
+}
+
+// Composant pour afficher un logo sur un mesh avec gestion d'erreur
+function LogoMesh({ url, position, size, opacity }: { url: string; position: [number, number, number]; size: number; opacity: number }) {
+  const [texture, setTexture] = useState<THREE.Texture | null>(null)
+  const [error, setError] = useState(false)
+  const textureRef = useRef<THREE.Texture | null>(null)
+  
+  useEffect(() => {
+    if (!url) return
+    
+    const loader = new THREE.TextureLoader()
+    let cancelled = false
+    
+    loader.load(
+      url,
+      (loadedTexture) => {
+        if (cancelled) {
+          loadedTexture.dispose()
+          return
+        }
+        loadedTexture.colorSpace = THREE.SRGBColorSpace
+        textureRef.current = loadedTexture
+        setTexture(loadedTexture)
+        setError(false)
+      },
+      undefined,
+      () => {
+        if (!cancelled) {
+          setError(true)
+          setTexture(null)
+          textureRef.current = null
+        }
+      }
+    )
+    
+    return () => {
+      cancelled = true
+      if (textureRef.current) {
+        textureRef.current.dispose()
+        textureRef.current = null
+      }
+    }
+  }, [url])
+  
+  if (error || !texture) return null
+
+  return (
+    <mesh position={position}>
+      <planeGeometry args={[size, size * 0.8]} />
+      <meshBasicMaterial 
+        map={texture} 
+        transparent 
+        opacity={opacity}
+        side={THREE.DoubleSide}
+        depthWrite={false}
+      />
+    </mesh>
+  )
+}
 
 // Couleurs Apple épurées
 const COLORS = {
@@ -115,14 +192,26 @@ function NodeCard({ node, position, isHighlighted, isDimmed, onHover, onClick }:
         />
       </lineSegments>
 
+      {/* Logo pour projets et expériences */}
+      {getLogoPath(node.slug) && (node.type === 'PROJECT' || node.type === 'EXPERIENCE') && (
+        <Suspense fallback={null}>
+          <LogoMesh
+            url={getLogoPath(node.slug)!}
+            position={[-width / 2 + 0.9, 0, 0.015]}
+            size={0.9}
+            opacity={opacity}
+          />
+        </Suspense>
+      )}
+
       {/* Texte */}
       <Text
-        position={[0, 0, 0.01]}
+        position={[getLogoPath(node.slug) && (node.type === 'PROJECT' || node.type === 'EXPERIENCE') ? 0.6 : 0, 0, 0.01]}
         fontSize={0.6}
         color={color}
         anchorX="center"
         anchorY="middle"
-        maxWidth={width - 0.5}
+        maxWidth={width - (getLogoPath(node.slug) && (node.type === 'PROJECT' || node.type === 'EXPERIENCE') ? 2.2 : 0.5)}
         textAlign="center"
         outlineWidth={0.05}
         outlineColor={COLORS.background}
@@ -153,21 +242,42 @@ interface EdgeLineProps {
 }
 
 function EdgeLine({ start, end, isHighlighted }: EdgeLineProps) {
-  const points = useMemo(() => {
-    return [new THREE.Vector3(...start), new THREE.Vector3(...end)]
-  }, [start, end])
-
-  const geometry = useMemo(() => {
-    return new THREE.BufferGeometry().setFromPoints(points)
-  }, [points])
-
-  return (
-    <primitive object={new THREE.Line(geometry, new THREE.LineBasicMaterial({
-      color: isHighlighted ? COLORS.edgeHighlight : COLORS.edge,
-      opacity: isHighlighted ? 0.9 : 0.3,
+  const lineRef = useRef<THREE.Line | null>(null)
+  const geometryRef = useRef<THREE.BufferGeometry | null>(null)
+  const materialRef = useRef<THREE.LineBasicMaterial | null>(null)
+  
+  // Création unique des objets au montage
+  useEffect(() => {
+    geometryRef.current = new THREE.BufferGeometry()
+    materialRef.current = new THREE.LineBasicMaterial({
+      color: COLORS.edge,
+      opacity: 0.3,
       transparent: true,
-    }))} />
-  )
+    })
+    lineRef.current = new THREE.Line(geometryRef.current, materialRef.current)
+    
+    return () => {
+      // Cleanup uniquement au démontage
+      geometryRef.current?.dispose()
+      materialRef.current?.dispose()
+    }
+  }, [])
+  
+  // Mise à jour des points et du matériau
+  useEffect(() => {
+    if (!geometryRef.current || !materialRef.current) return
+    
+    // Mise à jour des points
+    const points = [new THREE.Vector3(...start), new THREE.Vector3(...end)]
+    geometryRef.current.setFromPoints(points)
+    
+    // Mise à jour du matériau
+    materialRef.current.color.set(isHighlighted ? COLORS.edgeHighlight : COLORS.edge)
+    materialRef.current.opacity = isHighlighted ? 0.9 : 0.3
+  }, [start, end, isHighlighted])
+  
+  if (!lineRef.current) return null
+  return <primitive object={lineRef.current} />
 }
 
 interface NeuralSceneProps {
@@ -177,7 +287,6 @@ interface NeuralSceneProps {
 
 function NeuralScene({ selectedNode, setSelectedNode }: NeuralSceneProps) {
   const [hoveredNode, setHoveredNode] = useState<GraphNode | null>(null)
-  const navigate = useNavigate()
 
   // Layout sphérique pour occuper tout l'espace
   const positions = useMemo(() => {
@@ -211,13 +320,8 @@ function NeuralScene({ selectedNode, setSelectedNode }: NeuralSceneProps) {
   }, [hoveredNode, selectedNode])
 
   const handleNodeClick = (node: GraphNode) => {
-    if (node.type === 'SKILL') {
-      setSelectedNode(selectedNode?.id === node.id ? null : node)
-    } else if (node.type === 'PROJECT' || node.type === 'EXPERIENCE') {
-      if (node.slug) {
-        navigate(`/projects/${node.slug}`)
-      }
-    }
+    // Ouvrir un popup/modal pour tous les types de nœuds
+    setSelectedNode(selectedNode?.id === node.id ? null : node)
   }
 
   return (
@@ -268,7 +372,15 @@ function NeuralScene({ selectedNode, setSelectedNode }: NeuralSceneProps) {
 
 export default function NeuralMap() {
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null)
+  const [canvasKey, setCanvasKey] = useState(0)
   const navigate = useNavigate()
+  const location = useLocation()
+  const { t } = useTranslation('common')
+
+  useEffect(() => {
+    // Forcer le remontage du Canvas à chaque visite
+    setCanvasKey(prev => prev + 1)
+  }, [location.pathname])
 
   const connectedProjects = useMemo(() => {
     if (!selectedNode) return []
@@ -280,6 +392,32 @@ export default function NeuralMap() {
 
   return (
     <div className="relative w-full h-screen bg-white">
+      {/* Bouton Retour */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        className="absolute top-8 left-8 z-20 pointer-events-auto"
+      >
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-white rounded-xl shadow-lg border border-slate-200 hover:bg-slate-50 transition-all text-black font-semibold"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fillRule="evenodd"
+              d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+              clipRule="evenodd"
+            />
+          </svg>
+          {t('neuralMap.back')}
+        </Link>
+      </motion.div>
+
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
@@ -288,10 +426,10 @@ export default function NeuralMap() {
       >
         <div className="container max-w-4xl mx-auto text-center">
           <h1 className="text-3xl font-bold text-black mb-2">
-            Neural Portfolio Map
+            {t('neuralMap.title')}
           </h1>
           <p className="text-sm text-slate-600">
-            Explorez mes projets, expériences et compétences en 3D
+            {t('neuralMap.subtitle')}
           </p>
         </div>
       </motion.div>
@@ -302,18 +440,26 @@ export default function NeuralMap() {
         animate={{ opacity: 1, x: 0 }}
         className="absolute top-32 left-8 z-10 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-slate-200 p-4 space-y-2"
       >
-        <div className="text-xs font-semibold text-slate-900 mb-3">Légende</div>
+        <div className="text-xs font-semibold text-slate-900 mb-3">
+          {t('neuralMap.legend.title')}
+        </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded border-2" style={{ borderColor: COLORS.project }} />
-          <span className="text-xs text-slate-700">Projets</span>
+          <span className="text-xs text-slate-700">
+            {t('neuralMap.legend.projects')}
+          </span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded border-2" style={{ borderColor: COLORS.experience }} />
-          <span className="text-xs text-slate-700">Expériences</span>
+          <span className="text-xs text-slate-700">
+            {t('neuralMap.legend.experiences')}
+          </span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded border-2" style={{ borderColor: COLORS.skill }} />
-          <span className="text-xs text-slate-700">Compétences</span>
+          <span className="text-xs text-slate-700">
+            {t('neuralMap.legend.skills')}
+          </span>
         </div>
       </motion.div>
 
@@ -323,17 +469,20 @@ export default function NeuralMap() {
         animate={{ opacity: 1, x: 0 }}
         className="absolute top-32 right-8 z-10 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-slate-200 p-4 space-y-2 max-w-xs"
       >
-        <div className="text-xs font-semibold text-slate-900 mb-2">Navigation</div>
+        <div className="text-xs font-semibold text-slate-900 mb-2">
+          {t('neuralMap.navigation.title')}
+        </div>
         <div className="text-xs text-slate-600 space-y-1">
-          <p>• Glisser pour faire pivoter</p>
-          <p>• Molette pour zoomer</p>
-          <p>• Clic sur projet → page détaillée</p>
-          <p>• Clic sur compétence → voir liens</p>
+          <p>{t('neuralMap.navigation.rotate')}</p>
+          <p>{t('neuralMap.navigation.zoom')}</p>
+          <p>{t('neuralMap.navigation.clickProject')}</p>
+          <p>{t('neuralMap.navigation.clickSkill')}</p>
         </div>
       </motion.div>
 
       {/* Canvas 3D */}
       <Canvas
+        key={`neural-map-canvas-${canvasKey}`}
         camera={{ 
           position: [0, 0, 60], 
           fov: 60,
@@ -341,12 +490,25 @@ export default function NeuralMap() {
           far: 500
         }}
         style={{ width: '100%', height: '100%' }}
+        gl={{ 
+          antialias: true,
+          alpha: false,
+          powerPreference: "high-performance",
+          stencil: false,
+          depth: true
+        }}
+        onCreated={({ gl }) => {
+          gl.setClearColor(COLORS.background, 1)
+          gl.shadowMap.enabled = false
+        }}
       >
         <color attach="background" args={[COLORS.background]} />
         <ambientLight intensity={1.2} />
         <directionalLight position={[30, 30, 20]} intensity={0.8} />
         <pointLight position={[-30, -30, -20]} intensity={0.5} color="#60a5fa" />
-        <NeuralScene selectedNode={selectedNode} setSelectedNode={setSelectedNode} />
+        <Suspense fallback={null}>
+          <NeuralScene selectedNode={selectedNode} setSelectedNode={setSelectedNode} />
+        </Suspense>
         <OrbitControls
           enablePan={true}
           enableZoom={true}
@@ -379,11 +541,14 @@ export default function NeuralMap() {
 
             <div className="space-y-4">
               <div>
-                <div className="inline-block px-3 py-1 rounded-full text-xs font-medium mb-3" style={{
-                  backgroundColor: `${COLORS.skill}15`,
-                  color: COLORS.skill
-                }}>
-                  Compétence
+                <div
+                  className="inline-block px-3 py-1 rounded-full text-xs font-medium mb-3"
+                  style={{
+                    backgroundColor: `${COLORS.skill}15`,
+                    color: COLORS.skill,
+                  }}
+                >
+                  {t('neuralMap.panel.skillBadge')}
                 </div>
                 <h2 className="text-2xl font-bold text-black mb-2">
                   {selectedNode.label}
@@ -393,12 +558,31 @@ export default function NeuralMap() {
                     {selectedNode.descriptionShort}
                   </p>
                 )}
+
+                {/* Lien vers la page complète pour les projets et expériences */}
+                {(selectedNode.type === 'PROJECT' || selectedNode.type === 'EXPERIENCE') && selectedNode.slug && (
+                  <div className="mt-4">
+                    <button
+                      onClick={() => navigate(`/projects/${selectedNode.slug}`)}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-navy-900 text-white text-sm rounded-lg font-medium hover:bg-navy-800 transition-colors"
+                    >
+                      {t('neuralMap.panel.viewFull')}
+                      <span className="text-xs">→</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               {connectedProjects.length > 0 && (
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900 mb-3">
-                    Utilisée dans {connectedProjects.length} projet{connectedProjects.length > 1 ? 's' : ''} :
+                    {t('neuralMap.panel.usedIn', {
+                      count: connectedProjects.length,
+                      suffix:
+                        connectedProjects.length > 1
+                          ? t('neuralMap.panel.usedInSuffixPlural')
+                          : '',
+                    })}
                   </h3>
                   <div className="space-y-2">
                     {connectedProjects.map((proj) => (

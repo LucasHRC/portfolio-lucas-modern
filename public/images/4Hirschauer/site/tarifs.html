@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarifs - Babord & Tribord | Ambon, Bretagne</title>
+    <link rel="icon" type="image/avif" href="./assets/img/logo.avif">
+    <link rel="shortcut icon" href="./assets/img/logo.avif">
+    <meta name="description" content="Consultez nos tarifs pour les cottages Babord et Tribord. Prix par saison, par semaine et informations sur les suppléments.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#0A2540'
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        'display': ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap');
+    </style>
+    
+    <!-- Système de tarifs dynamiques -->
+    <script src="./assets/js/dynamic-pricing.js"></script>
+    
+    <script>
+        function tarifsApp() {
+            return {
+                dynamicPricing: null,
+                loading: true,
+
+                init() {
+                    // si le manager est déjà prêt
+                    if (window.dynamicPricingManager?.pricingData) {
+                        this.dynamicPricing = window.dynamicPricingManager.pricingData;
+                        this.loading = window.dynamicPricingManager.isLoading();
+                    }
+                    // écoute les mises à jour
+                    window.addEventListener('dynamicPricingLoaded', (e) => {
+                        this.dynamicPricing = e.detail.pricing;
+                        this.loading = false;
+                    });
+                },
+
+                getBabordPrice(type, season) {
+                    const b = this.dynamicPricing?.babord;
+                    if (!b) return 'N/A';
+                    if (type === 'nuit')  return season === 'haute' ? b.prix_haute_saison_nuit : b.prix_basse_saison_nuit;
+                    if (type === 'semaine') return season === 'haute' ? b.prix_haute_saison_semaine : b.prix_basse_saison_semaine;
+                    if (type === 'menage') return b.menage_fin_sejour;
+                    if (type === 'caution') return b.caution_semaine;
+                    return 'N/A';
+                },
+
+                getTribordPrice(type, season) {
+                    const t = this.dynamicPricing?.tribord;
+                    if (!t) return 'N/A';
+                    if (type === 'nuit')  return season === 'haute' ? t.prix_haute_saison_nuit : t.prix_basse_saison_nuit;
+                    if (type === 'semaine') return season === 'haute' ? t.prix_haute_saison_semaine : t.prix_basse_saison_semaine;
+                    if (type === 'menage') return t.menage_fin_sejour;
+                    if (type === 'caution') return t.caution_semaine;
+                    return 'N/A';
+                },
+
+                getTaxeSejour() {
+                    return this.dynamicPricing?.supplements?.taxe_sejour ?? 0.2;
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50" x-data="tarifsApp()" x-init="init()">
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-lg z-50 border-b border-gray-100" x-data="{ mobileMenu: false }">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+                    <img src="./assets/img/logo.avif" alt="Logo" class="h-10 w-10">
+                    <span class="font-display font-bold text-xl text-ocean-900">Babord & Tribord</span>
+                </a>
+            
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-ocean-600 transition">Accueil</a>
+                    <a href="index.html#cottages" class="text-gray-600 hover:text-ocean-600 transition">Les Cottages</a>
+                    <a href="index.html#galerie" class="text-gray-600 hover:text-ocean-600 transition">Galerie</a>
+                    <a href="tarifs.html" class="text-ocean-600 font-semibold">Tarifs</a>
+                    <a href="reservation.html" class="bg-ocean-500 text-white px-6 py-2 rounded-lg hover:bg-ocean-600 transition">Réserver</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenu = !mobileMenu" class="lg:hidden p-2">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenu" 
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 transform -translate-y-2"
+                 x-transition:enter-end="opacity-100 transform translate-y-0"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 transform translate-y-0"
+                 x-transition:leave-end="opacity-0 transform -translate-y-2"
+                 class="lg:hidden border-t border-gray-200 bg-white">
+                <div class="py-4 space-y-2">
+                    <a href="index.html" class="block px-4 py-2 text-gray-600 hover:text-ocean-600">Accueil</a>
+                    <a href="index.html#cottages" class="block px-4 py-2 text-gray-600 hover:text-ocean-600">Les Cottages</a>
+                    <a href="index.html#galerie" class="block px-4 py-2 text-gray-600 hover:text-ocean-600">Galerie</a>
+                    <a href="tarifs.html" class="block px-4 py-2 text-ocean-600 font-semibold">Tarifs</a>
+                    <a href="reservation.html" class="block mx-4 mt-4 bg-ocean-500 text-white px-6 py-2 rounded-lg text-center hover:bg-ocean-600 transition">Réserver</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-ocean-50 to-blue-50 py-16 lg:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-4xl mx-auto">
+                    <h1 class="font-display font-bold text-4xl lg:text-6xl text-ocean-900 mb-6">
+                        Nos Tarifs
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Des prix transparents pour des séjours d'exception face à la mer
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-ocean-200">
+                            <div class="text-2xl font-bold text-ocean-600">Babord</div>
+                            <div class="text-sm text-gray-600">9 personnes</div>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-ocean-200">
+                            <div class="text-2xl font-bold text-ocean-600">Tribord</div>
+                            <div class="text-sm text-gray-600">7 personnes</div>
+                        </div>
+                    </div>
+            </div>
+            </div>
+        </section>
+            
+        <!-- Tarifs Section -->
+        <section class="py-16 lg:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Sélecteur de cottage -->
+            <div class="flex justify-center mb-12">
+                    <div class="bg-white rounded-xl p-2 shadow-lg border border-gray-200">
+                    <button @click="selectedCottage = 'babord'" 
+                                :class="selectedCottage === 'babord' ? 'bg-ocean-500 text-white' : 'text-gray-600'"
+                                class="px-6 py-3 rounded-lg font-semibold transition">
+                            Cottage Babord (9 pers.)
+                    </button>
+                    <button @click="selectedCottage = 'tribord'" 
+                                :class="selectedCottage === 'tribord' ? 'bg-ocean-500 text-white' : 'text-gray-600'"
+                                class="px-6 py-3 rounded-lg font-semibold transition">
+                            Cottage Tribord (7 pers.)
+                    </button>
+            </div>
+        </div>
+            
+                <!-- Grille des tarifs simplifiée -->
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <!-- Cottage Babord -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition">
+                        <div class="text-center mb-6">
+                            <h3 class="font-bold text-2xl text-gray-900 mb-2">Cottage Babord</h3>
+                            <p class="text-gray-600">9 personnes • 80m² • Climatisé</p>
+                    </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-xl p-4">
+                                <div class="text-center">
+                                    <div class="text-sm font-semibold text-orange-800 mb-1">Haute Saison</div>
+                                    <div class="text-2xl font-bold text-orange-600 prix-babord-haute-semaine">Chargement...</div>
+                                    <div class="text-xs text-orange-600">par semaine</div>
+                    </div>
+                </div>
+                
+                            <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-4">
+                                <div class="text-center">
+                                    <div class="text-sm font-semibold text-blue-800 mb-1">Basse Saison</div>
+                                    <div class="text-2xl font-bold text-blue-600 prix-babord-basse-semaine">Chargement...</div>
+                                    <div class="text-xs text-blue-600">par semaine</div>
+                                </div>
+                    </div>
+                    </div>
+                    </div>
+                    
+                    <!-- Cottage Tribord -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition">
+                        <div class="text-center mb-6">
+                            <h3 class="font-bold text-2xl text-gray-900 mb-2">Cottage Tribord</h3>
+                            <p class="text-gray-600">7 personnes • 50m² • Vue mer</p>
+                </div>
+                
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-xl p-4">
+                                <div class="text-center">
+                                    <div class="text-sm font-semibold text-orange-800 mb-1">Haute Saison</div>
+                                    <div class="text-2xl font-bold text-orange-600 prix-tribord-haute-semaine">Chargement...</div>
+                                    <div class="text-xs text-orange-600">par semaine</div>
+                                </div>
+            </div>
+            
+                            <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-4">
+                                <div class="text-center">
+                                    <div class="text-sm font-semibold text-blue-800 mb-1">Basse Saison</div>
+                                    <div class="text-2xl font-bold text-blue-600 prix-tribord-basse-semaine">Chargement...</div>
+                                    <div class="text-xs text-blue-600">par semaine</div>
+                    </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Suppléments et services -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+                <h3 class="font-bold text-2xl text-gray-900 mb-6 text-center">Suppléments et services</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Babord -->
+                    <div class="space-y-4">
+                        <h4 class="font-semibold text-lg text-blue-600 mb-4">Cottage Babord</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Ménage fin de séjour</span>
+                                <span class="font-semibold text-gray-900 menage-babord">Chargement...</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Caution</span>
+                                <span class="font-semibold text-gray-900 caution-babord">Chargement...</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Draps adulte</span>
+                                <span class="font-semibold text-gray-900 draps-adulte">Chargement...</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Draps enfant</span>
+                                <span class="font-semibold text-gray-900 draps-enfant">Chargement...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tribord -->
+                    <div class="space-y-4">
+                        <h4 class="font-semibold text-lg text-green-600 mb-4">Cottage Tribord</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Ménage fin de séjour</span>
+                                <span class="font-semibold text-gray-900 menage-tribord">Chargement...</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Caution</span>
+                                <span class="font-semibold text-gray-900 caution-tribord">Chargement...</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Taxe de séjour</span>
+                                <span class="font-semibold text-gray-900 taxe-sejour">Chargement...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Informations importantes -->
+                <div class="bg-gradient-to-r from-ocean-500 to-ocean-600 rounded-2xl p-8 text-white">
+                    <h3 class="font-bold text-2xl mb-6 text-center">Informations importantes</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                            <h4 class="font-semibold text-lg mb-3">Conditions de paiement</h4>
+                            <ul class="space-y-2 text-ocean-100">
+                            <li class="flex items-start"><span class="text-ocean-200 mr-2">•</span><span>Acompte <strong>30%</strong> pour réserver et solde <strong>10 jours</strong> avant votre arrivée</span></li>
+                            <li class="flex items-start"><span class="text-ocean-200 mr-2">•</span><span>Caution par semaine — Babord <strong class="caution-babord">600,00€</strong> • Tribord <strong class="caution-tribord">400,00€</strong></span></li>
+                            <li class="flex items-start"><span class="text-ocean-200 mr-2">•</span><span>Arrivées le <strong>samedi</strong> à partir de 17h — Départs le <strong>samedi</strong> (ou dimanche pour les WE) avant 12h</span></li>
+                        </ul>
+                </div>
+                    <div>
+                            <h4 class="font-semibold text-lg mb-3">Inclus dans le prix</h4>
+                            <ul class="space-y-2 text-ocean-100">
+                                <li class="flex items-start"><span class="text-ocean-200 mr-2">•</span><span>Électricité, eau chaude, chauffage</span></li>
+                                <li class="flex items-start"><span class="text-ocean-200 mr-2">•</span><span>WiFi haut débit gratuit</span></li>
+                                <li class="flex items-start"><span class="text-ocean-200 mr-2">•</span><span>Linge de maison (draps, serviettes)</span></li>
+                                <li class="flex items-start"><span class="text-ocean-200 mr-2">•</span><span>Ménage de fin de séjour</span></li>
+                        </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suppléments Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-display font-bold text-3xl lg:text-4xl text-gray-900 mb-4">
+                        Services inclus
+                    </h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Ménage de fin de séjour inclus dans le prix
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                        <div class="text-center mb-4">
+                            <h3 class="font-bold text-lg text-gray-900">Ménage Babord</h3>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-ocean-600 menage-babord">Chargement...</div>
+                            <div class="text-sm text-gray-600">Fin de séjour</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                        <div class="text-center mb-4">
+                            <h3 class="font-bold text-lg text-gray-900">Ménage Tribord</h3>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-ocean-600 menage-tribord">Chargement...</div>
+                            <div class="text-sm text-gray-600">Fin de séjour</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                        <div class="text-center mb-4">
+                            <h3 class="font-bold text-lg text-gray-900">Draps</h3>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <div class="text-lg font-bold text-ocean-600 draps-adulte">Chargement...</div>
+                            <div class="text-sm text-gray-600">Adulte</div>
+                            <div class="text-lg font-bold text-ocean-600 draps-enfant">Chargement...</div>
+                            <div class="text-sm text-gray-600">Enfant</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                        <div class="text-center mb-4">
+                            <h3 class="font-bold text-lg text-gray-900">Taxe de séjour</h3>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-ocean-600 taxe-sejour">Chargement...</div>
+                            <div class="text-sm text-gray-600">Par personne/nuit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- CTA Section -->
+        <section class="py-16 bg-gradient-to-r from-ocean-500 to-ocean-600">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="font-display font-bold text-3xl lg:text-4xl text-white mb-6">
+                    Prêt à réserver votre séjour ?
+                </h2>
+                <p class="text-xl text-ocean-100 mb-8 max-w-2xl mx-auto">
+                    Contactez-nous pour vérifier les disponibilités et réserver votre cottage
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="reservation.html" class="bg-white text-ocean-600 px-8 py-4 rounded-xl font-semibold hover:bg-ocean-50 transition inline-block">
+                        Réserver maintenant
+                    </a>
+                    <a href="index.html" class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-ocean-600 transition inline-block">
+                        Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Galerie d'images -->
+    <section id="galerie" class="py-12 bg-gradient-to-b from-white to-ocean-50">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-3xl font-bold text-ocean-900 mb-8 text-center">Galerie photos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-lg transition">
+                    <img src="./assets/img/gr34-chemin-vers-plage.jpeg" alt="Sentier GR34 vers la plage" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-lg transition">
+                    <img src="./assets/img/gr34-chemin.jpg" alt="Chemin GR34" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-lg transition">
+                    <img src="./assets/img/photo-2025-06-28-22-24-53-2.jpeg" alt="Vue des cottages" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-lg transition">
+                    <img src="./assets/img/piscine-bassin-enfant-avec-transat.jpeg" alt="Piscine avec transat" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-lg transition">
+                    <img src="./assets/img/piscine-deuxieme-bassin.jpeg" alt="Deuxième bassin de la piscine" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-lg transition">
+                    <img src="./assets/img/plage-devant-les-cottages.jpeg" alt="Plage devant les cottages" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-lg transition">
+                    <img src="./assets/img/pornichet-13.jpg" alt="Vue de Pornichet" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="./assets/img/logo.avif" alt="Logo" class="h-10 w-10 brightness-0 invert">
+                        <span class="font-display font-bold text-xl">Babord & Tribord</span>
+                    </div>
+                    <p class="text-gray-400">Deux cottages d'exception face à la mer</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Liens utiles</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Accueil</a></li>
+                        <li><a href="index.html#cottages" class="hover:text-white transition">Les Cottages</a></li>
+                        <li><a href="index.html#galerie" class="hover:text-white transition">Galerie</a></li>
+                        <li><a href="tarifs.html" class="hover:text-white transition">Tarifs</a></li>
+                        <li><a href="reservation.html" class="hover:text-white transition">Réservation</a></li>
+                        </ul>
+                    </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Ambon, Bretagne Sud</li>
+                        <li>0672259101</li>
+                        <li>4hirschauer@gmail.com</li>
+                        </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Babord & Tribord. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Script pour garder la navigation dans l'iframe -->
+    <script>
+        // Forcer tous les liens internes à rester dans l'iframe
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href]');
+            links.forEach(link => {
+                const href = link.getAttribute('href');
+                // Si c'est un lien relatif (pas http/https/mailto/tel/#)
+                if (href && !href.match(/^(https?:\/\/|mailto:|tel:|#)/)) {
+                    link.addEventListener('click', function(e) {
+                        // Si on est dans une iframe, on reste dedans
+                        if (window.self !== window.top) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            // Vérifier si le fichier existe avant navigation
+                            try {
+                                fetch(href, { method: 'HEAD' })
+                                    .then(response => {
+                                        if (response.ok) {
+                                            window.location.href = href;
+                                        } else {
+                                            // Si 404, rediriger vers index.html
+                                            console.warn(`Page ${href} non trouvée, redirection vers index.html`);
+                                            window.location.href = 'index.html';
+                                        }
+                                    })
+                                    .catch(() => {
+                                        // En cas d'erreur, rediriger vers index.html
+                                        window.location.href = 'index.html';
+                                    });
+                            } catch (err) {
+                                // Fallback : rediriger vers index.html
+                                window.location.href = 'index.html';
+                            }
+                            return false;
+                        }
+                    });
+                    // Retirer target="_blank" si présent pour les liens internes
+                    if (link.getAttribute('target') === '_blank') {
+                        link.removeAttribute('target');
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
+

@@ -1,11 +1,14 @@
 import ProjectLayout from '../../components/ProjectLayout'
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
+import { markdownToHtml } from '../../utils/markdownToHtml'
 
 export default function STMicroelectronics() {
+  const { t } = useTranslation('common')
   return (
     <ProjectLayout
-      title="STMicroelectronics Malta"
-      subtitle="Stage IoT & Software Development — Industry 4.0 (Mai-Août 2023)"
+      title={t('project.stmicroelectronics.hero.title')}
+      subtitle={t('project.stmicroelectronics.hero.subtitle')}
       tags={['IoT', 'Industry 4.0', 'C#', 'Autodesk Inventor', 'Mécatronique', 'R&D']}
       prevProject={{ id: '4hirschauer', title: 'Plateforme 4hirschauer' }}
       nextProject={{ id: 'skyvioo', title: 'CRM Skyvioo' }}
@@ -20,7 +23,7 @@ export default function STMicroelectronics() {
           <div className="w-full max-w-2xl rounded-2xl overflow-hidden shadow-xl">
             <img
               src="/images/STM/Site_ST_Exterieur.png"
-              alt="STMicroelectronics site de Kirkop, Malta"
+              alt={t('project.stmicroelectronics.images.siteAlt')}
               className="w-full h-auto"
               loading="eager"
             />
@@ -34,37 +37,27 @@ export default function STMicroelectronics() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="bg-gradient-to-br from-blue-50 to-slate-50 rounded-2xl p-8 md:p-12"
         >
-          <h2 className="heading-3 text-navy-900 mb-6">STMicroelectronics — Leader mondial des semi-conducteurs</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.stmicroelectronics.context.title')}</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div>
-              <p className="text-slate-700 leading-relaxed mb-4">
-                <strong className="text-navy-900">STMicroelectronics</strong>, entreprise du CAC40, est un leader mondial 
-                dans la fabrication de semi-conducteurs et de solutions technologiques avancées. Fondée en 1987, 
-                elle compte plus de <strong className="text-navy-900">46 000 employés</strong> répartis dans plus de 
-                35 pays.
-              </p>
-              <p className="text-slate-700 leading-relaxed">
-                J'ai effectué mon stage dans <strong className="text-navy-900">l'une des plus grosses usines de production</strong>, 
-                basée à <strong className="text-navy-900">Kirkop, Malte</strong>, au sein de l'équipe{' '}
-                <strong className="text-navy-900">IE4.0 IoT and Software Development</strong>.
-              </p>
+              <p className="text-slate-700 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.context.p1')) }} />
+              <p className="text-slate-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.context.p2')) }} />
             </div>
             <div className="space-y-3">
               <div className="card">
-                <h3 className="font-semibold text-navy-900 mb-2">Chiffres clés</h3>
+                <h3 className="font-semibold text-navy-900 mb-2">{t('project.stmicroelectronics.context.keyFigures.title')}</h3>
                 <ul className="text-sm text-slate-700 space-y-1">
-                  <li>• <strong>CA 2020</strong> : 10,22 milliards $</li>
-                  <li>• <strong>R&D</strong> : 1,53 milliard $ (2020)</li>
-                  <li>• <strong>40+</strong> usines et centres de recherche</li>
-                  <li>• <strong>Siège</strong> : Genève, Suisse</li>
+                  {(t('project.stmicroelectronics.context.keyFigures.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                    <li key={idx} dangerouslySetInnerHTML={{ __html: `• ${markdownToHtml(item)}` }} />
+                  ))}
                 </ul>
               </div>
               <div className="card">
-                <h3 className="font-semibold text-navy-900 mb-2">Secteurs d'activité</h3>
+                <h3 className="font-semibold text-navy-900 mb-2">{t('project.stmicroelectronics.context.sectors.title')}</h3>
                 <ul className="text-sm text-slate-700 space-y-1">
-                  <li>• Solutions automobiles</li>
-                  <li>• Solutions industrielles & puissance</li>
-                  <li>• Électronique grand public</li>
+                  {(t('project.stmicroelectronics.context.sectors.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                    <li key={idx}>• {item}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -77,29 +70,27 @@ export default function STMicroelectronics() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Contexte de mon stage</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.stmicroelectronics.internship.title')}</h2>
           <div className="card">
             <div className="grid md:grid-cols-3 gap-6">
               <div>
-                <div className="text-3xl font-bold text-blue-600 mb-2">Mai-Août 2023</div>
-                <div className="text-sm text-slate-700 font-semibold">Durée du stage</div>
-                <div className="text-xs text-slate-600 mt-1">3 mois</div>
+                <div className="text-3xl font-bold text-blue-600 mb-2">{t('project.stmicroelectronics.internship.period.value')}</div>
+                <div className="text-sm text-slate-700 font-semibold">{t('project.stmicroelectronics.internship.period.label')}</div>
+                <div className="text-xs text-slate-600 mt-1">{t('project.stmicroelectronics.internship.period.subtitle')}</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-blue-600 mb-2">Kirkop, Malta</div>
-                <div className="text-sm text-slate-700 font-semibold">Localisation</div>
-                <div className="text-xs text-slate-600 mt-1">Environnement 100% anglophone</div>
+                <div className="text-3xl font-bold text-blue-600 mb-2">{t('project.stmicroelectronics.internship.location.value')}</div>
+                <div className="text-sm text-slate-700 font-semibold">{t('project.stmicroelectronics.internship.location.label')}</div>
+                <div className="text-xs text-slate-600 mt-1">{t('project.stmicroelectronics.internship.location.subtitle')}</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-blue-600 mb-2">IE4.0</div>
-                <div className="text-sm text-slate-700 font-semibold">Équipe</div>
-                <div className="text-xs text-slate-600 mt-1">IoT and Software Development</div>
+                <div className="text-3xl font-bold text-blue-600 mb-2">{t('project.stmicroelectronics.internship.team.value')}</div>
+                <div className="text-sm text-slate-700 font-semibold">{t('project.stmicroelectronics.internship.team.label')}</div>
+                <div className="text-xs text-slate-600 mt-1">{t('project.stmicroelectronics.internship.team.subtitle')}</div>
               </div>
             </div>
             <p className="text-sm text-slate-700 mt-6">
-              <strong className="text-navy-900">Objectif de l'équipe :</strong> Innover et développer des prototypes 
-              d'objets connectés pour améliorer la vie quotidienne des opérateurs dans l'usine. Participer activement 
-              à des projets novateurs dans le domaine de l'IoT et de l'Industry 4.0.
+              {t('project.stmicroelectronics.internship.description')}
             </p>
           </div>
         </motion.section>
@@ -110,7 +101,7 @@ export default function STMicroelectronics() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Mes 5 missions principales</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.stmicroelectronics.missions.title')}</h2>
           
           {/* Mission 1 : Montre connectée */}
           <div className="card mb-6 bg-gradient-to-br from-green-50 to-white">
@@ -120,30 +111,24 @@ export default function STMicroelectronics() {
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-semibold text-navy-900 mb-3">
-                  Développement d'une montre connectée pour les opérateurs
+                  {t('project.stmicroelectronics.missions.watch.title')}
                 </h3>
-                <p className="text-sm text-slate-700 mb-3">
-                  Conception et développement d'une <strong className="text-navy-900">montre intelligente</strong> destinée 
-                  à chaque opérateur de l'usine, fournissant des fonctionnalités pratiques pour améliorer leur efficacité 
-                  et leur confort au quotidien.
-                </p>
+                <p className="text-sm text-slate-700 mb-3" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.missions.watch.description')) }} />
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Fonctionnalités clés</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.watch.features.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• <strong>Traceur GPS</strong> pour se repérer dans l'usine</li>
-                      <li>• Accès aux <strong>informations en temps réel</strong></li>
-                      <li>• Réception de <strong>tâches spécifiques</strong></li>
-                      <li>• <strong>Connectivité réseau sécurisé</strong> de l'entreprise</li>
+                      {(t('project.stmicroelectronics.missions.watch.features.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Impact</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.watch.role.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Communication fluide avec les collègues</li>
-                      <li>• Guidage précis dans les activités</li>
-                      <li>• Optimisation du temps de travail</li>
-                      <li>• Amélioration de la sécurité</li>
+                      {(t('project.stmicroelectronics.missions.watch.role.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -159,31 +144,24 @@ export default function STMicroelectronics() {
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-semibold text-navy-900 mb-3">
-                  Projet du robot Marius — Bras autonome
+                  {t('project.stmicroelectronics.missions.robot.title')}
                 </h3>
-                <p className="text-sm text-slate-700 mb-3">
-                  <strong className="text-navy-900">Projet phare de l'année :</strong> développement d'un{' '}
-                  <strong className="text-navy-900">bras robotique autonome</strong> conçu pour assister les opérateurs 
-                  dans leurs tâches. L'objectif ambitieux était de rendre ce robot entièrement indépendant pour fournir 
-                  une assistance optimale.
-                </p>
+                <p className="text-sm text-slate-700 mb-3" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.missions.robot.description')) }} />
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Ma contribution</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.robot.work.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Exploration et apprentissage <strong>Autodesk Inventor Pro</strong></li>
-                      <li>• Conception de <strong>nouveaux chariots</strong> pour microcomposants</li>
-                      <li>• Design de <strong>boîtiers scanners QR code</strong></li>
-                      <li>• Modélisation 3D de prototypes fonctionnels</li>
+                      {(t('project.stmicroelectronics.missions.robot.work.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx} dangerouslySetInnerHTML={{ __html: `• ${markdownToHtml(item)}` }} />
+                      ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Compétences développées</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.robot.learnings.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Modélisation 3D avancée</li>
-                      <li>• Conception mécatronique</li>
-                      <li>• Prototypage industriel</li>
-                      <li>• Travail sur système autonome</li>
+                      {(t('project.stmicroelectronics.missions.robot.learnings.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -199,30 +177,24 @@ export default function STMicroelectronics() {
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-semibold text-navy-900 mb-3">
-                  Programmation avancée avec C# et MySQL
+                  {t('project.stmicroelectronics.missions.csharp.title')}
                 </h3>
-                <p className="text-sm text-slate-700 mb-3">
-                  Développement d'un système complet d'<strong className="text-navy-900">automatisation d'un cabinet 
-                  de recharge de tablettes</strong> destinées aux opérateurs. Programmation manuelle de chaque aspect 
-                  du système avec <strong className="text-navy-900">C# interconnecté à une base de données MySQL</strong>.
-                </p>
+                <p className="text-sm text-slate-700 mb-3" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.missions.csharp.description')) }} />
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Système développé</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.csharp.features.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• <strong>Casiers automatiques nominatifs</strong></li>
-                      <li>• Ouverture réservée aux utilisateurs autorisés</li>
-                      <li>• Base de données MySQL pour gestion des accès</li>
-                      <li>• Interface C# pour contrôle système</li>
+                      {(t('project.stmicroelectronics.missions.csharp.features.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Apprentissages</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.csharp.tech.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Programmation C# avancée</li>
-                      <li>• Gestion de bases de données MySQL</li>
-                      <li>• Gestion de projet complexe</li>
-                      <li>• Mise en pratique études prépa intégrée</li>
+                      {(t('project.stmicroelectronics.missions.csharp.tech.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -238,38 +210,29 @@ export default function STMicroelectronics() {
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-semibold text-navy-900 mb-3">
-                  Conceptions innovantes avec Autodesk Inventor Pro
+                  {t('project.stmicroelectronics.missions.inventor.title')}
                 </h3>
-                <p className="text-sm text-slate-700 mb-3">
-                  Maîtrise approfondie d'<strong className="text-navy-900">Autodesk Inventor Pro</strong>, logiciel 
-                  de modélisation 3D avancé, pour concevoir divers équipements industriels destinés à améliorer 
-                  les processus de production.
-                </p>
+                <p className="text-sm text-slate-700 mb-3" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.missions.inventor.description')) }} />
                 <div className="grid md:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Chariots pour microcomposants</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.inventor.carts.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Modélisation 3D détaillée</li>
-                      <li>• Prise en compte spécifications techniques</li>
-                      <li>• Fonctionnalités ergonomiques</li>
-                      <li>• Robustesse et sécurité du système</li>
-                      <li>• Tests de différentes configurations</li>
+                      {(t('project.stmicroelectronics.missions.inventor.carts.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Boîtiers scanners QR code</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.inventor.cases.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Traçabilité produits optimisée</li>
-                      <li>• Résistance aux chocs</li>
-                      <li>• Facilité d'accès aux scanners</li>
-                      <li>• Compatibilité avec autres équipements</li>
-                      <li>• Amélioration continue basée sur tests</li>
+                      {(t('project.stmicroelectronics.missions.inventor.cases.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                 </div>
-                <p className="text-xs text-slate-600 italic">
-                  La visualisation 3D m'a permis d'apporter des améliorations continues et d'optimiser 
-                  la fonctionnalité de chaque conception.
+                <p className="text-xs text-slate-600 italic mt-4">
+                  {t('project.stmicroelectronics.missions.inventor.note')}
                 </p>
               </div>
             </div>
@@ -283,36 +246,32 @@ export default function STMicroelectronics() {
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-semibold text-navy-900 mb-3">
-                  Sensibilisation à la confidentialité des documents
+                  {t('project.stmicroelectronics.missions.confidentiality.title')}
                 </h3>
-                <p className="text-sm text-slate-700 mb-3">
-                  Prise de conscience cruciale de la <strong className="text-navy-900">sécurité des informations sensibles</strong> 
-                  {' '}au sein d'une entreprise du CAC40. Apprentissage de la gestion rigoureuse des e-mails et de la 
-                  classification appropriée des documents confidentiels.
-                </p>
+                <p className="text-sm text-slate-700 mb-3" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.missions.confidentiality.description')) }} />
                 <div className="grid md:grid-cols-3 gap-4">
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Gestion e-mails</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.confidentiality.email.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Protocoles de sécurité stricts</li>
-                      <li>• Identification e-mails sensibles</li>
-                      <li>• Chiffrement et accès restreint</li>
+                      {(t('project.stmicroelectronics.missions.confidentiality.email.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Classification</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.confidentiality.classification.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Tri par niveau de sensibilité</li>
-                      <li>• Systèmes de classification</li>
-                      <li>• Accès aux personnes autorisées</li>
+                      {(t('project.stmicroelectronics.missions.confidentiality.classification.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-navy-900 text-sm mb-2">Formations</h4>
+                    <h4 className="font-semibold text-navy-900 text-sm mb-2">{t('project.stmicroelectronics.missions.confidentiality.training.title')}</h4>
                     <ul className="text-xs text-slate-700 space-y-1">
-                      <li>• Meilleures pratiques sécurité</li>
-                      <li>• Outils et technologies avancées</li>
-                      <li>• Protection maximale données</li>
+                      {(t('project.stmicroelectronics.missions.confidentiality.training.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -328,36 +287,29 @@ export default function STMicroelectronics() {
           viewport={{ once: true }}
           className="bg-gradient-to-br from-navy-50 to-blue-50 rounded-2xl p-8 md:p-12"
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Le défi de l'environnement anglophone</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.stmicroelectronics.english.title')}</h2>
           <div className="space-y-4 text-slate-700 leading-relaxed">
-            <p>
-              Travailler au sein de l'équipe IE4.0 IoT and Software Development m'a confronté à un défi majeur : 
-              évoluer dans un <strong className="text-navy-900">environnement de travail entièrement anglophone</strong>. 
-              Les réunions, les discussions avec les collègues, les échanges par e-mail, tout se déroulait exclusivement en anglais.
-            </p>
+            <p dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.english.p1')) }} />
             <div className="grid md:grid-cols-2 gap-6 mt-6">
               <div className="card bg-white">
-                <h3 className="font-semibold text-navy-900 mb-3">Progression linguistique</h3>
+                <h3 className="font-semibold text-navy-900 mb-3">{t('project.stmicroelectronics.english.progress.title')}</h3>
                 <ul className="text-sm text-slate-700 space-y-2">
-                  <li>• <strong>Immersion totale</strong> dès les premiers jours</li>
-                  <li>• Acquisition de <strong>termes techniques</strong> en IoT et développement</li>
-                  <li>• <strong>Fluidité</strong> en réunions et présentations</li>
-                  <li>• <strong>Pensée directe en anglais</strong></li>
+                  {(t('project.stmicroelectronics.english.progress.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                    <li key={idx}>• {item}</li>
+                  ))}
                 </ul>
               </div>
               <div className="card bg-white">
-                <h3 className="font-semibold text-navy-900 mb-3">Ouverture internationale</h3>
+                <h3 className="font-semibold text-navy-900 mb-3">{t('project.stmicroelectronics.english.team.title')}</h3>
                 <ul className="text-sm text-slate-700 space-y-2">
-                  <li>• Collaboration avec collègues de <strong>différents pays</strong></li>
-                  <li>• <strong>Vision globale</strong> des enjeux professionnels</li>
-                  <li>• Compétences en <strong>communication internationale</strong></li>
-                  <li>• Pratiques professionnelles internationales</li>
+                  {(t('project.stmicroelectronics.english.team.items', { returnObjects: true }) as string[]).map((item: string, idx: number) => (
+                    <li key={idx}>• {item}</li>
+                  ))}
                 </ul>
               </div>
             </div>
             <p className="text-sm italic mt-4">
-              Cette immersion linguistique a été un tournant décisif dans mon parcours, renforçant ma maîtrise 
-              de l'anglais et ma capacité à m'exprimer naturellement en contexte professionnel international.
+              {t('project.stmicroelectronics.english.note')}
             </p>
           </div>
         </motion.section>
@@ -368,11 +320,9 @@ export default function STMicroelectronics() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Stack technique</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.stmicroelectronics.techStack.title')}</h2>
           <div className="flex flex-wrap gap-3">
-            {['Autodesk Inventor Pro', 'C#', 'MySQL', 'IoT', 'GPS Tracking', 
-              'Programmation embarquée', 'Modélisation 3D', 'CAO', 'Prototypage', 
-              'Mécatronique', 'Industry 4.0', 'Robotique'].map((tech) => (
+            {(t('project.stmicroelectronics.techStack.items', { returnObjects: true }) as string[]).map((tech: string) => (
               <span
                 key={tech}
                 className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium"
@@ -389,27 +339,27 @@ export default function STMicroelectronics() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Résultats & Impact</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.stmicroelectronics.results.title')}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
             <div className="text-center card">
-              <div className="text-4xl font-bold text-blue-600 mb-2">5</div>
-              <div className="text-sm text-slate-700 font-semibold">Missions complétées</div>
-              <div className="text-xs text-slate-600 mt-1">IoT, Robot, C#, CAO, Sécurité</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.stmicroelectronics.results.missions.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.stmicroelectronics.results.missions.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.stmicroelectronics.results.missions.subtitle')}</div>
             </div>
             <div className="text-center card">
-              <div className="text-4xl font-bold text-blue-600 mb-2">3</div>
-              <div className="text-sm text-slate-700 font-semibold">Mois de stage</div>
-              <div className="text-xs text-slate-600 mt-1">Mai à Août 2023</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.stmicroelectronics.results.months.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.stmicroelectronics.results.months.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.stmicroelectronics.results.months.subtitle')}</div>
             </div>
             <div className="text-center card">
-              <div className="text-4xl font-bold text-blue-600 mb-2">100%</div>
-              <div className="text-sm text-slate-700 font-semibold">Anglophone</div>
-              <div className="text-xs text-slate-600 mt-1">Environnement international</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.stmicroelectronics.results.english.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.stmicroelectronics.results.english.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.stmicroelectronics.results.english.subtitle')}</div>
             </div>
             <div className="text-center card">
-              <div className="text-4xl font-bold text-blue-600 mb-2">CAC40</div>
-              <div className="text-sm text-slate-700 font-semibold">Entreprise</div>
-              <div className="text-xs text-slate-600 mt-1">Leader semi-conducteurs</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.stmicroelectronics.results.company.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.stmicroelectronics.results.company.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.stmicroelectronics.results.company.subtitle')}</div>
             </div>
           </div>
         </motion.section>
@@ -421,27 +371,17 @@ export default function STMicroelectronics() {
           viewport={{ once: true }}
           className="card"
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Recommandation LinkedIn</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.stmicroelectronics.recommendation.title')}</h2>
           <div className="grid md:grid-cols-2 gap-8 items-start">
             {/* Texte à gauche */}
             <div className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-6">
-              <p className="text-slate-700 leading-relaxed">
-                <strong className="text-navy-900">Howard Tang</strong> dirigeait l'équipe 
-                <strong className="text-navy-900"> Industrial Engineering 4.0</strong> (IoT & Software Development) 
-                chez STMicroelectronics à Malte durant mon stage. En tant que 
-                <strong className="text-navy-900"> Site Head of Industrial Engineering 4.0 (Director)</strong>, 
-                il managait une équipe de 30 personnes issues de plus de 10 nationalités dans 
-                <strong className="text-navy-900"> la plus grande usine de ST à Malte</strong>. 
-                Son expertise en Industry 4.0, robotisation, digitalisation et IA a été déterminante 
-                pour mon apprentissage et ma compréhension des enjeux de la production intelligente 
-                à grande échelle.
-              </p>
+              <p className="text-slate-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.recommendation.text')) }} />
             </div>
             {/* Image à droite - plus grande */}
             <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200">
               <img
                 src="/images/STM/Reco_HowardTang.png"
-                alt="Recommandation LinkedIn de Howard Tang pour Lucas Hirschauer"
+                alt={t('project.stmicroelectronics.recommendation.imageAlt')}
                 className="w-full h-auto"
               />
             </div>
@@ -455,30 +395,11 @@ export default function STMicroelectronics() {
           viewport={{ once: true }}
           className="card bg-gradient-to-br from-slate-50 to-white border-2 border-blue-200"
         >
-          <h2 className="heading-3 text-navy-900 mb-4">Ce que ce stage m'a appris</h2>
-          <p className="text-slate-700 leading-relaxed mb-4">
-            Ce stage au sein de l'équipe IE4.0 IoT and Software Development a été une <strong className="text-navy-900">
-            expérience incroyable</strong>. J'ai eu la chance de travailler sur des <strong className="text-navy-900">
-            projets passionnants</strong>, de collaborer avec des professionnels expérimentés et de développer 
-            mes compétences techniques et professionnelles.
-          </p>
-          <p className="text-slate-700 leading-relaxed mb-4">
-            J'ai appris à <strong className="text-navy-900">travailler en équipe</strong>, à{' '}
-            <strong className="text-navy-900">communiquer efficacement</strong> dans un contexte international 
-            et à résoudre des problèmes complexes. J'ai également acquis une expérience pratique de la{' '}
-            <strong className="text-navy-900">conception de produits innovants</strong>, en utilisant des outils 
-            avancés tels qu'Autodesk Inventor Pro et en programmant des systèmes complexes avec C#.
-          </p>
-          <p className="text-slate-700 leading-relaxed mb-4">
-            J'ai eu l'occasion de me familiariser avec les <strong className="text-navy-900">enjeux de confidentialité</strong> 
-            {' '}dans une grande entreprise et de développer des compétences spécialisées dans la{' '}
-            <strong className="text-navy-900">gestion des données sensibles</strong>.
-          </p>
-          <p className="text-slate-700 leading-relaxed italic">
-            Cette expérience enrichissante au sein de STMicroelectronics a eu une influence positive sur ma 
-            carrière professionnelle et m'a permis de confirmer mon intérêt pour l'<strong className="text-navy-900">
-            IoT, l'Industry 4.0 et l'innovation industrielle</strong>.
-          </p>
+          <h2 className="heading-3 text-navy-900 mb-4">{t('project.stmicroelectronics.reflection.title')}</h2>
+          <p className="text-slate-700 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.reflection.p1')) }} />
+          <p className="text-slate-700 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.reflection.p2')) }} />
+          <p className="text-slate-700 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.reflection.p3')) }} />
+          <p className="text-slate-700 leading-relaxed italic" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.reflection.p4')) }} />
         </motion.section>
 
         {/* Remerciements */}
@@ -488,24 +409,12 @@ export default function STMicroelectronics() {
           viewport={{ once: true }}
           className="card bg-gradient-to-br from-blue-50 to-white"
         >
-          <h2 className="heading-3 text-navy-900 mb-4">Remerciements</h2>
+          <h2 className="heading-3 text-navy-900 mb-4">{t('project.stmicroelectronics.thanks.title')}</h2>
           <div className="space-y-3 text-sm text-slate-700">
-            <p>
-              <strong className="text-navy-900">Sammy Cassar</strong>, mon tuteur de stage, pour son engagement 
-              exceptionnel, sa disponibilité et ses explications détaillées. Travailler avec lui a été un honneur.
-            </p>
-            <p>
-              <strong className="text-navy-900">Gorkem</strong>, responsable des ressources humaines, pour son soutien 
-              précieux dans la préparation du stage et les démarches administratives pour mon arrivée à Malte.
-            </p>
-            <p>
-              <strong className="text-navy-900">L'équipe IE4.0 IoT and Software</strong> pour leur accueil chaleureux, 
-              leur partage de connaissances et leur esprit d'équipe exceptionnel.
-            </p>
-            <p>
-              <strong className="text-navy-900">STMicroelectronics</strong> pour m'avoir offert l'opportunité de 
-              réaliser ce stage que je referai sans hésiter.
-            </p>
+            <p dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.thanks.sammy')) }} />
+            <p dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.thanks.gorkem')) }} />
+            <p dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.thanks.team')) }} />
+            <p dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.stmicroelectronics.thanks.stm')) }} />
           </div>
         </motion.section>
       </div>

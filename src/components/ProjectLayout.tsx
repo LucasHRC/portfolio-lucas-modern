@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 
 interface ProjectLayoutProps {
   children: ReactNode
@@ -19,17 +20,19 @@ export default function ProjectLayout({
   prevProject,
   nextProject,
 }: ProjectLayoutProps) {
+  const { t } = useTranslation('common')
+  
   return (
     <div className="min-h-screen pt-32 pb-20">
       <div className="mx-auto px-6 sm:px-8 lg:px-12" style={{ maxWidth: '85%', width: '100%' }}>
         {/* Breadcrumb */}
         <nav className="mb-8 text-sm text-slate-600">
           <Link to="/" className="hover:text-navy-900 transition-colors">
-            Accueil
+            {t('projectLayout.breadcrumb.home')}
           </Link>
           <span className="mx-2">›</span>
           <Link to="/projects" className="hover:text-navy-900 transition-colors">
-            Projets
+            {t('projectLayout.breadcrumb.projects')}
           </Link>
           <span className="mx-2">›</span>
           <span className="text-navy-900 font-medium">{title}</span>
@@ -77,7 +80,7 @@ export default function ProjectLayout({
               to={`/projects/${prevProject.id}`}
               className="card group hover:shadow-lg transition-all p-6"
             >
-              <div className="text-sm text-slate-600 mb-2">← Projet précédent</div>
+              <div className="text-sm text-slate-600 mb-2">{t('projectLayout.navigation.prev')}</div>
               <div className="text-lg font-semibold text-navy-900 group-hover:text-navy-700 transition-colors">
                 {prevProject.title}
               </div>
@@ -91,7 +94,7 @@ export default function ProjectLayout({
               to={`/projects/${nextProject.id}`}
               className="card group hover:shadow-lg transition-all p-6 text-right"
             >
-              <div className="text-sm text-slate-600 mb-2">Projet suivant →</div>
+              <div className="text-sm text-slate-600 mb-2">{t('projectLayout.navigation.next')}</div>
               <div className="text-lg font-semibold text-navy-900 group-hover:text-navy-700 transition-colors">
                 {nextProject.title}
               </div>
@@ -105,7 +108,7 @@ export default function ProjectLayout({
             to="/projects"
             className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-navy-900 transition-colors"
           >
-            ← Retour aux projets
+            {t('projectLayout.navigation.back')}
           </Link>
         </div>
       </div>

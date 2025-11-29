@@ -1,6 +1,8 @@
 import ProjectLayout from '../../components/ProjectLayout'
 import { motion } from 'framer-motion'
 import { useState, useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { markdownToHtml } from '../../utils/markdownToHtml'
 
 export default function RaceLock() {
   const [selectedJournal, setSelectedJournal] = useState<string | null>(null)
@@ -73,12 +75,15 @@ export default function RaceLock() {
     setZoom(1)
     setPosition({ x: 0, y: 0 })
   }
+  
+  const { t } = useTranslation('common')
+  
   return (
     <ProjectLayout
-      title="Race&Lock"
-      subtitle="Cadenas vélo à triple usage — Co-inventeur avec Gaëtan Hirschauer"
+      title={t('project.raceLock.hero.title')}
+      subtitle={t('project.raceLock.hero.subtitle')}
       tags={['Hardware', '3D', 'Innovation', 'Brevet', 'Industrialisation', 'Entrepreneuriat']}
-      prevProject={{ id: 'mydailyagent', title: 'MyDailyAgent' }}
+      prevProject={{ id: 'microsoft-2017', title: 'Stage Microsoft' }}
       nextProject={{ id: '4hirschauer', title: 'Plateforme 4hirschauer' }}
     >
       <div className="space-y-16">
@@ -91,7 +96,7 @@ export default function RaceLock() {
           <div className="w-64 h-32 flex items-center justify-center">
             <img
               src="/images/R&L/Logo_FondBlanc.png"
-              alt="Logo Race&Lock"
+              alt={t('project.raceLock.hero.logoAlt')}
               className="max-w-full max-h-full object-contain"
               loading="eager"
             />
@@ -103,7 +108,7 @@ export default function RaceLock() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
             >
-              <span>Visiter le site Race&Lock</span>
+              <span>{t('project.raceLock.hero.visitSite')}</span>
               <span>→</span>
             </a>
           </div>
@@ -127,7 +132,7 @@ export default function RaceLock() {
               className="w-full h-auto"
               poster="/images/R&L/Logo_FondBlanc.png"
             >
-              Votre navigateur ne supporte pas la lecture de vidéos.
+              {t('project.raceLock.video.notSupported')}
             </video>
           </div>
         </motion.div>
@@ -138,52 +143,49 @@ export default function RaceLock() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Ma contribution (co-inventeur)</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.raceLock.contribution.title')}</h2>
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <div className="card">
-              <h3 className="text-lg font-semibold text-navy-900 mb-3">Conception 3D & R&D</h3>
+              <h3 className="text-lg font-semibold text-navy-900 mb-3">{t('project.raceLock.contribution.conception3d.title')}</h3>
               <ul className="space-y-2 text-sm text-slate-700">
-                <li>• <strong>Modélisation 3D complète</strong> (Fusion 360, SolidWorks)</li>
-                <li>• Études mécaniques et contraintes d'usage</li>
-                <li>• Analyse des points de rupture et optimisation géométrique</li>
-                <li>• Design des dispositifs de serrage et tubes</li>
-                <li>• Ergonomie et positionnement des accoudoirs</li>
-                <li>• Simulations de résistance et validation CAO</li>
+                {(t('project.raceLock.contribution.conception3d.items', {
+                  returnObjects: true,
+                }) as string[]).map((item, i) => (
+                  <li key={i}>• {item}</li>
+                ))}
               </ul>
             </div>
 
             <div className="card">
-              <h3 className="text-lg font-semibold text-navy-900 mb-3">Prototypage & Tests</h3>
+              <h3 className="text-lg font-semibold text-navy-900 mb-3">{t('project.raceLock.contribution.prototyping.title')}</h3>
               <ul className="space-y-2 text-sm text-slate-700">
-                <li>• <strong>Prototypes FDM, SLA, multi-matériaux</strong></li>
-                <li>• Tests de résistance mécanique en conditions réelles</li>
-                <li>• Tests d'usure et de durabilité</li>
-                <li>• Itérations rapides basées sur feedback utilisateurs</li>
-                <li>• Validation ergonomie position aérodynamique</li>
-                <li>• Optimisation des tolérances et ajustements</li>
+                {(t('project.raceLock.contribution.prototyping.items', {
+                  returnObjects: true,
+                }) as string[]).map((item, i) => (
+                  <li key={i}>• {item}</li>
+                ))}
               </ul>
             </div>
 
             <div className="card">
-              <h3 className="text-lg font-semibold text-navy-900 mb-3">Industrialisation</h3>
+              <h3 className="text-lg font-semibold text-navy-900 mb-3">{t('project.raceLock.contribution.industrialization.title')}</h3>
               <ul className="space-y-2 text-sm text-slate-700">
-                <li>• <strong>Sourcing fournisseurs</strong> métallurgie et usinage</li>
-                <li>• Montage pré-série (50+ unités)</li>
-                <li>• Installation sur vélos clients à Clamart</li>
-                <li>• Collecte retours utilisateurs et améliorations</li>
-                <li>• Optimisation processus de production</li>
-                <li>• Gestion qualité et contrôle dimensionnel</li>
+                {(t('project.raceLock.contribution.industrialization.items', {
+                  returnObjects: true,
+                }) as string[]).map((item, i) => (
+                  <li key={i}>• {item}</li>
+                ))}
               </ul>
             </div>
 
             <div className="card">
-              <h3 className="text-lg font-semibold text-navy-900 mb-3">Propriété Intellectuelle & Communication</h3>
+              <h3 className="text-lg font-semibold text-navy-900 mb-3">{t('project.raceLock.contribution.ip.title')}</h3>
               <ul className="space-y-2 text-sm text-slate-700">
-                <li>• <strong>Dépôt de brevet</strong> (co-inventeur avec Gaëtan)</li>
-                <li>• Branding et identité visuelle</li>
-                <li>• Pitch investisseurs (finaliste Moovjee 2023)</li>
-                <li>• Présentation salon Vélo in Paris</li>
-                <li>• Relations presse (Frandroid, etc.)</li>
+                {(t('project.raceLock.contribution.ip.items', {
+                  returnObjects: true,
+                }) as string[]).map((item, i) => (
+                  <li key={i}>• {item}</li>
+                ))}
               </ul>
             </div>
           </div>
@@ -193,7 +195,7 @@ export default function RaceLock() {
             <div className="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-lg">
               <img
                 src="/images/R&L/Vue Transparente de la fixation.png"
-                alt="Vue transparente de la fixation Race&Lock"
+                alt={t('project.raceLock.contribution.images.transparentViewAlt')}
                 className="w-full h-auto"
                 loading="eager"
               />
@@ -201,7 +203,7 @@ export default function RaceLock() {
             <div className="rounded-2xl overflow-hidden bg-transparent flex items-center justify-center">
               <img
                 src="/images/R&L/Guidon&RL.png"
-                alt="Race&Lock installé sur guidon"
+                alt={t('project.raceLock.contribution.images.handlebarAlt')}
                 className="w-full h-auto"
                 style={{ transform: 'rotate(180deg)' }}
                 loading="eager"
@@ -217,28 +219,11 @@ export default function RaceLock() {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="bg-gradient-to-br from-blue-50 to-slate-50 rounded-2xl p-8 md:p-12"
         >
-          <h2 className="heading-3 text-navy-900 mb-6">L'origine du projet</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.raceLock.origin.title')}</h2>
           <div className="space-y-4 text-slate-700 leading-relaxed">
-            <p>
-              <strong className="text-navy-900">Mon frère Gaëtan et moi sommes triathlètes.</strong> 
-              {' '}Depuis des années, nous faisons tous nos déplacements en vélo — entraînements, 
-              compétitions, trajets quotidiens. Et comme beaucoup de cyclistes urbains, nous avons 
-              eu <strong className="text-navy-900">énormément de problèmes de vol de vélo</strong>, 
-              nous contraignant à utiliser des cadenas en U : plus lourds, plus encombrants, mais 
-              plus sécurisants.
-            </p>
-            <p>
-              Le déclic est venu quand nous avons voulu adopter une <strong className="text-navy-900">
-              position aérodynamique sur nos guidons</strong> pour mieux combattre le vent, même 
-              pour un simple trajet. Nous avons alors pensé : <em>"Et si on trouvait une solution 
-              pour accrocher ce cadenas sur le guidon ?"</em>
-            </p>
-            <p>
-              L'idée était simple : <strong className="text-navy-900">donner une utilité au cadenas 
-              en U sur le vélo pour justifier son poids et équilibrer le vélo</strong>. Au lieu de 
-              le transporter comme un fardeau, pourquoi ne pas en faire un prolongateur de guidon 
-              fonctionnel ?
-            </p>
+            <p dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.raceLock.origin.p1')) }} />
+            <p dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.raceLock.origin.p2')) }} />
+            <p dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.raceLock.origin.p3')) }} />
           </div>
         </motion.section>
 
@@ -248,13 +233,13 @@ export default function RaceLock() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Principe de fonctionnement</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.raceLock.principle.title')}</h2>
           
           {/* Schéma éclaté - Essayer plusieurs chemins */}
           <div className="mb-8 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-lg flex justify-center p-4">
             <img
               src="/images/R&L/RL_Eclate_avec_1234.png"
-              alt="Schéma éclaté Race&Lock avec numérotation"
+              alt={t('project.raceLock.principle.diagramAlt')}
               className="max-w-full h-auto max-h-[500px] w-auto object-contain"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
@@ -278,11 +263,9 @@ export default function RaceLock() {
                   1
                 </div>
                 <div>
-                  <h3 className="font-semibold text-navy-900 mb-2">Plaque molletonnée (1)</h3>
+                  <h3 className="font-semibold text-navy-900 mb-2">{t('project.raceLock.principle.step1.title')}</h3>
                   <p className="text-sm text-slate-700">
-                    Deux "reposes bras" composés d'une plaque molletonnée pour les coudes, 
-                    fixés sur les petits tubes (3). Permettent de poser les coudes pour adopter 
-                    une position plus efficace et aérodynamique sur le vélo.
+                    {t('project.raceLock.principle.step1.description')}
                   </p>
                 </div>
               </div>
@@ -294,11 +277,9 @@ export default function RaceLock() {
                   2
                 </div>
                 <div>
-                  <h3 className="font-semibold text-navy-900 mb-2">Cadenas en U (2)</h3>
+                  <h3 className="font-semibold text-navy-900 mb-2">{t('project.raceLock.principle.step2.title')}</h3>
                   <p className="text-sm text-slate-700">
-                    Le cadenas en U classique. Ses deux extrémités sont insérées dans les petits 
-                    tubes (3). Une fois verrouillé, il devient "prisonnier" et sert de prolongateur 
-                    du guidon en posant les mains sur la partie arrondie de la forme en U.
+                    {t('project.raceLock.principle.step2.description')}
                   </p>
                 </div>
               </div>
@@ -310,11 +291,9 @@ export default function RaceLock() {
                   3
                 </div>
                 <div>
-                  <h3 className="font-semibold text-navy-900 mb-2">Petits tubes (3)</h3>
+                  <h3 className="font-semibold text-navy-900 mb-2">{t('project.raceLock.principle.step3.title')}</h3>
                   <p className="text-sm text-slate-700">
-                    Deux petits tubes qui reçoivent les extrémités du cadenas en U (2). 
-                    Ils sont assemblés avec les dispositifs de serrage (4) et supportent les 
-                    reposes bras (1).
+                    {t('project.raceLock.principle.step3.description')}
                   </p>
                 </div>
               </div>
@@ -326,11 +305,9 @@ export default function RaceLock() {
                   4
                 </div>
                 <div>
-                  <h3 className="font-semibold text-navy-900 mb-2">Dispositifs de serrage (4)</h3>
+                  <h3 className="font-semibold text-navy-900 mb-2">{t('project.raceLock.principle.step4.title')}</h3>
                   <p className="text-sm text-slate-700">
-                    Deux dispositifs de serrage qui fixent l'ensemble sur le guidon du vélo. 
-                    Ils maintiennent les petits tubes (3) et permettent l'installation/désinstallation 
-                    rapide du système.
+                    {t('project.raceLock.principle.step4.description')}
                   </p>
                 </div>
               </div>
@@ -339,24 +316,16 @@ export default function RaceLock() {
 
           {/* Étapes d'assemblage */}
           <div className="card bg-gradient-to-br from-blue-50 to-white">
-            <h3 className="font-semibold text-navy-900 mb-4">Assemblage en 4 étapes</h3>
+            <h3 className="font-semibold text-navy-900 mb-4">{t('project.raceLock.principle.assembly.title')}</h3>
             <ol className="space-y-3 text-sm text-slate-700">
-              <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">1</span>
-                <span>Les 2 extrémités de la forme en U du cadenas (2) sont insérées dans 2 petits tubes (3) assemblés par 2 dispositifs de serrage sur le guidon (4).</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">2</span>
-                <span>Les 2 dispositifs de serrage sur le guidon (4) sont fixés sur le guidon du vélo.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">3</span>
-                <span>2 "reposes bras" composés d'une plaque molletonnée pour les coudes (1) fixés sur les 2 petits tubes (3) permettent de poser les coudes pour adopter une position plus efficace en vélo.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">4</span>
-                <span>En faisant dépasser les 2 extrémités de la forme en U du cadenas (2) insérées dans les 2 petits tubes (3), on peut alors verrouiller la base du cadenas en U (2). Le cadenas en U (2) est alors prisonnier et sert de prolongateurs du guidon en posant les mains sur la partie arrondie de la forme en U (2).</span>
-              </li>
+              {(t('project.raceLock.principle.assembly.steps', {
+                returnObjects: true,
+              }) as string[]).map((step, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">{i + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
             </ol>
           </div>
         </motion.section>
@@ -367,34 +336,29 @@ export default function RaceLock() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Un produit "3 en 1"</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.raceLock.threeInOne.title')}</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="card bg-gradient-to-br from-red-50 to-white">
               <div className="text-4xl mb-4">🔒</div>
-              <h3 className="font-semibold text-navy-900 mb-2">Mode parking</h3>
+              <h3 className="font-semibold text-navy-900 mb-2">{t('project.raceLock.threeInOne.parking.title')}</h3>
               <p className="text-sm text-slate-700">
-                Le cadenas en U est l'antivol de vélo le plus robuste. En mode parking, 
-                Race&Lock sécurise votre vélo avec la même efficacité qu'un cadenas U classique.
+                {t('project.raceLock.threeInOne.parking.description')}
               </p>
             </div>
 
             <div className="card bg-gradient-to-br from-green-50 to-white">
               <div className="text-4xl mb-4">🚴</div>
-              <h3 className="font-semibold text-navy-900 mb-2">Usage urbain</h3>
+              <h3 className="font-semibold text-navy-900 mb-2">{t('project.raceLock.threeInOne.urban.title')}</h3>
               <p className="text-sm text-slate-700">
-                Porte-bagage avant visible du conducteur, éclairage en avant du vélo, 
-                support de téléphone GPS déporté au centre du cadenas, brassard ou sacoche. 
-                Tout en surveillant vos affaires.
+                {t('project.raceLock.threeInOne.urban.description')}
               </p>
             </div>
 
             <div className="card bg-gradient-to-br from-blue-50 to-white">
               <div className="text-4xl mb-4">⚡</div>
-              <h3 className="font-semibold text-navy-900 mb-2">Usage sportif</h3>
+              <h3 className="font-semibold text-navy-900 mb-2">{t('project.raceLock.threeInOne.sport.title')}</h3>
               <p className="text-sm text-slate-700">
-                Prolongateur de guidon permettant une position aérodynamique et confortable. 
-                Les accoudoirs permettent de poser les coudes pour une meilleure efficacité 
-                contre le vent.
+                {t('project.raceLock.threeInOne.sport.description')}
               </p>
             </div>
           </div>
@@ -407,52 +371,27 @@ export default function RaceLock() {
           viewport={{ once: true }}
           className="bg-gradient-to-br from-navy-50 to-blue-50 rounded-2xl p-8 md:p-12"
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Les avantages Race&Lock</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.raceLock.advantages.title')}</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">✓</span>
-                <p className="text-slate-700">
-                  <strong className="text-navy-900">Fonction utile, sportive et esthétique</strong> 
-                  {' '}au rangement de votre cadenas en U
-                </p>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">✓</span>
-                <p className="text-slate-700">
-                  <strong className="text-navy-900">Porte-bagage visible du conducteur</strong> 
-                  {' '}ou éclairage dégagé même avec un sac
-                </p>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">✓</span>
-                <p className="text-slate-700">
-                  <strong className="text-navy-900">Téléphone GPS déporté</strong> au centre 
-                  du cadenas en U, meilleure vue ergonomique et protégé
-                </p>
-              </div>
+              {(t('project.raceLock.advantages.items', {
+                returnObjects: true,
+              }) as string[]).slice(0, 3).map((item, i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <span className="text-2xl">✓</span>
+                  <p className="text-slate-700" dangerouslySetInnerHTML={{ __html: markdownToHtml(item) }} />
+                </div>
+              ))}
             </div>
             <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">✓</span>
-                <p className="text-slate-700">
-                  <strong className="text-navy-900">Pas de risque de vol</strong> du prolongateur 
-                  car, en mode parking, il est utilisé en cadenas
-                </p>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">✓</span>
-                <p className="text-slate-700">
-                  <strong className="text-navy-900">Possibilité d'envisager un cadenas en U léger</strong> 
-                  {' '}— l'effet dissuasif de la forme peut suffire
-                </p>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">✓</span>
-                <p className="text-slate-700">
-                  <strong className="text-navy-900">Sécuriser son vélo n'a jamais été aussi agréable</strong>
-                </p>
-              </div>
+              {(t('project.raceLock.advantages.items', {
+                returnObjects: true,
+              }) as string[]).slice(3).map((item, i) => (
+                <div key={i + 3} className="flex items-start gap-3">
+                  <span className="text-2xl">✓</span>
+                  <p className="text-slate-700" dangerouslySetInnerHTML={{ __html: markdownToHtml(item) }} />
+                </div>
+              ))}
             </div>
           </div>
         </motion.section>
@@ -463,40 +402,37 @@ export default function RaceLock() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Résultats & Impact</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.raceLock.results.title')}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
             <div className="text-center card">
-              <div className="text-4xl font-bold text-blue-600 mb-2">1</div>
-              <div className="text-sm text-slate-700 font-semibold">Brevet déposé</div>
-              <div className="text-xs text-slate-600 mt-1">Co-inventeur</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.raceLock.results.stats.patent.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.raceLock.results.stats.patent.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.raceLock.results.stats.patent.subtitle')}</div>
             </div>
             <div className="text-center card">
-              <div className="text-4xl font-bold text-blue-600 mb-2">50+</div>
-              <div className="text-sm text-slate-700 font-semibold">Unités pré-série</div>
-              <div className="text-xs text-slate-600 mt-1">Produites & installées</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.raceLock.results.stats.units.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.raceLock.results.stats.units.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.raceLock.results.stats.units.subtitle')}</div>
             </div>
             <div className="text-center card">
-              <div className="text-4xl font-bold text-blue-600 mb-2">2023</div>
-              <div className="text-sm text-slate-700 font-semibold">Finaliste Moovjee</div>
-              <div className="text-xs text-slate-600 mt-1">Concours jeunes entrepreneurs</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.raceLock.results.stats.moovjee.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.raceLock.results.stats.moovjee.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.raceLock.results.stats.moovjee.subtitle')}</div>
             </div>
             <div className="text-center card">
-              <div className="text-4xl font-bold text-blue-600 mb-2">4</div>
-              <div className="text-sm text-slate-700 font-semibold">Mentions presse</div>
-              <div className="text-xs text-slate-600 mt-1">Frandroid + 3 journaux locaux</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.raceLock.results.stats.press.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.raceLock.results.stats.press.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.raceLock.results.stats.press.subtitle')}</div>
             </div>
           </div>
 
           {/* Salons et médias */}
           <div className="card bg-gradient-to-br from-slate-50 to-white mb-6">
-            <h3 className="font-semibold text-navy-900 mb-4">Présentations & Médias</h3>
+            <h3 className="font-semibold text-navy-900 mb-4">{t('project.raceLock.results.presentations.title')}</h3>
             <div className="space-y-3 text-sm text-slate-700">
               <div className="flex items-start gap-3">
                 <span className="text-blue-600 font-bold">→</span>
-                <div>
-                  <strong className="text-navy-900">Salon Vélo in Paris</strong> — Présentation 
-                  du produit et démonstrations en direct
-                </div>
+                <div>{t('project.raceLock.results.presentations.veloParis')}</div>
               </div>
               <div className="flex items-start gap-3">
                 <span className="text-blue-600 font-bold">→</span>
@@ -508,28 +444,22 @@ export default function RaceLock() {
                     rel="noopener noreferrer"
                     className="text-blue-600 hover:underline"
                   >
-                    Article de presse tech
+                    {t('project.raceLock.results.presentations.frandroid.link')}
                   </a>
-                  {' '}mentionnant Race&Lock comme innovation vélo
+                  {' '}{t('project.raceLock.results.presentations.frandroid.suffix')}
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <span className="text-blue-600 font-bold">→</span>
-                <div>
-                  <strong className="text-navy-900">Moovjee 2023</strong> — Finaliste du concours 
-                  jeunes entrepreneurs, pitch devant jury investisseurs
-                </div>
+                <div>{t('project.raceLock.results.presentations.moovjee')}</div>
               </div>
             </div>
           </div>
 
           {/* Journaux locaux - Projet familial entrepreneurial */}
           <div className="card bg-gradient-to-br from-blue-50 to-white">
-            <h3 className="font-semibold text-navy-900 mb-4">Reconnaissance locale — Projet familial entrepreneurial</h3>
-            <p className="text-sm text-slate-700 mb-4">
-              Race&Lock a été reconnu comme un <strong className="text-navy-900">projet familial entrepreneurial</strong> 
-              {' '}et a fait l'objet d'articles dans plusieurs journaux locaux des Hauts-de-Seine :
-            </p>
+            <h3 className="font-semibold text-navy-900 mb-4">{t('project.raceLock.results.local.title')}</h3>
+            <p className="text-sm text-slate-700 mb-4" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.raceLock.results.local.description')) }} />
             <div className="grid md:grid-cols-3 gap-4">
               <div 
                 className="rounded-lg overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
@@ -537,7 +467,7 @@ export default function RaceLock() {
               >
                 <img
                   src="/images/R&L/Journal de Vanves.png"
-                  alt="Article Journal de Vanves sur Race&Lock"
+                  alt={t('project.raceLock.results.local.journalAlt.vanves')}
                   className="w-full h-auto"
                 />
               </div>
@@ -547,7 +477,7 @@ export default function RaceLock() {
               >
                 <img
                   src="/images/R&L/Journal de Issy Les Moulineaux.png"
-                  alt="Article Journal d'Issy-les-Moulineaux sur Race&Lock"
+                  alt={t('project.raceLock.results.local.journalAlt.issy')}
                   className="w-full h-auto"
                 />
               </div>
@@ -557,17 +487,16 @@ export default function RaceLock() {
               >
                 <img
                   src="/images/R&L/Journal de Clamart.png"
-                  alt="Article Journal de Clamart sur Race&Lock"
+                  alt={t('project.raceLock.results.local.journalAlt.clamart')}
                   className="w-full h-auto"
                 />
               </div>
             </div>
             <p className="text-xs text-slate-500 mt-2 text-center">
-              Cliquez sur une image pour l'agrandir
+              {t('project.raceLock.results.local.clickToZoom')}
             </p>
             <p className="text-xs text-slate-600 mt-4 italic">
-              Ces articles locaux ont mis en avant notre démarche entrepreneuriale familiale et l'innovation 
-              apportée par Race&Lock dans le domaine du vélo urbain.
+              {t('project.raceLock.results.local.note')}
             </p>
           </div>
         </motion.section>
@@ -578,11 +507,11 @@ export default function RaceLock() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="heading-3 text-navy-900 mb-6">Stack technique</h2>
+          <h2 className="heading-3 text-navy-900 mb-6">{t('project.raceLock.techStack.title')}</h2>
           <div className="flex flex-wrap gap-3">
-            {['Fusion 360', 'SolidWorks', 'Impression 3D FDM', 'Impression 3D SLA', 
-              'Tests mécaniques', 'CAO avancée', 'Prototypage rapide', 'Métallurgie', 
-              'Usinage', 'Industrialisation'].map((tech) => (
+            {(t('project.raceLock.techStack.items', {
+              returnObjects: true,
+            }) as string[]).map((tech) => (
               <span
                 key={tech}
                 className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium"
@@ -600,23 +529,11 @@ export default function RaceLock() {
           viewport={{ once: true }}
           className="card bg-gradient-to-br from-slate-50 to-white border-2 border-blue-200"
         >
-          <h2 className="heading-3 text-navy-900 mb-4">Ce que Race&Lock m'a appris</h2>
-          <p className="text-slate-700 leading-relaxed mb-4">
-            Race&Lock représente <strong className="text-navy-900">mon premier projet complet, 
-            du concept à l'industrialisation</strong>. En co-inventant avec mon frère Gaëtan, 
-            j'ai appris l'intégralité de la chaîne : R&D, modélisation 3D, prototypage, tests mécaniques, 
-            propriété intellectuelle, business model, présentation publique et relations presse.
-          </p>
-          <p className="text-slate-700 leading-relaxed mb-4">
-            C'est aussi le projet qui m'a confirmé que <strong className="text-navy-900">
-            l'innovation hardware était ma voie</strong> : transformer un problème quotidien 
-            (le poids du cadenas) en solution fonctionnelle (prolongateur aérodynamique) 
-            m'a montré le pouvoir de l'ingénierie créative et de la modélisation 3D.
-          </p>
+          <h2 className="heading-3 text-navy-900 mb-4">{t('project.raceLock.reflection.title')}</h2>
+          <p className="text-slate-700 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.raceLock.reflection.p1')) }} />
+          <p className="text-slate-700 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: markdownToHtml(t('project.raceLock.reflection.p2')) }} />
           <p className="text-slate-700 leading-relaxed italic">
-            Aujourd'hui, Race&Lock est toujours en vente à Clamart, et chaque installation 
-            me rappelle que l'innovation naît souvent de problèmes simples qu'on transforme 
-            en opportunités.
+            {t('project.raceLock.reflection.p3')}
           </p>
         </motion.section>
       </div>
@@ -650,7 +567,7 @@ export default function RaceLock() {
               <img
                 ref={imageRef}
                 src={selectedJournal}
-                alt="Article de journal agrandi"
+                alt={t('project.raceLock.modal.journalAlt')}
                 className="max-w-none rounded-lg shadow-2xl select-none"
                 style={{
                   transform: `scale(${zoom})`,
@@ -671,7 +588,7 @@ export default function RaceLock() {
                   handleZoomIn()
                 }}
                 className="bg-white/90 hover:bg-white text-navy-900 rounded-lg p-2 shadow-lg transition-colors"
-                aria-label="Zoomer"
+                aria-label={t('project.raceLock.modal.zoom')}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -694,7 +611,7 @@ export default function RaceLock() {
                   handleZoomOut()
                 }}
                 className="bg-white/90 hover:bg-white text-navy-900 rounded-lg p-2 shadow-lg transition-colors"
-                aria-label="Dézoomer"
+                aria-label={t('project.raceLock.modal.zoomOut')}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -718,9 +635,9 @@ export default function RaceLock() {
                     handleResetZoom()
                   }}
                   className="bg-white/90 hover:bg-white text-navy-900 rounded-lg p-2 shadow-lg transition-colors text-xs"
-                  aria-label="Réinitialiser"
+                  aria-label={t('project.raceLock.modal.reset')}
                 >
-                  Reset
+                  {t('project.raceLock.modal.reset')}
                 </button>
               )}
               <button
@@ -729,7 +646,7 @@ export default function RaceLock() {
                   setSelectedJournal(null)
                 }}
                 className="bg-white/90 hover:bg-white text-navy-900 rounded-lg p-2 shadow-lg transition-colors"
-                aria-label="Fermer"
+                aria-label={t('project.raceLock.modal.close')}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -751,7 +668,7 @@ export default function RaceLock() {
             {/* Indicateur de zoom */}
             {zoom > 1 && (
               <div className="absolute bottom-4 left-4 bg-black/70 text-white px-3 py-2 rounded-lg text-sm z-10">
-                Zoom: {Math.round(zoom * 100)}% • Molette pour zoomer • Glisser pour déplacer
+                {t('project.raceLock.modal.zoomIndicator', { percent: Math.round(zoom * 100) })}
               </div>
             )}
           </div>

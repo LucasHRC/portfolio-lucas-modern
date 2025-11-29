@@ -1,12 +1,14 @@
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export default function Header() {
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const { t } = useTranslation('common')
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,11 +19,11 @@ export default function Header() {
   }, [])
 
   const navItems = [
-    { path: '/', label: 'Accueil' },
-    { path: '/portfolio', label: 'Portfolio' },
-    { path: '/neural-map', label: 'Neural Map' },
-    { path: '/contact', label: 'Contact' },
-    { path: '/about', label: 'À propos' },
+    { path: '/', label: t('header.nav.home') },
+    { path: '/portfolio', label: t('header.nav.portfolio') },
+    { path: '/neural-map', label: t('header.nav.neuralMap') },
+    { path: '/contact', label: t('header.nav.contact') },
+    { path: '/about', label: t('header.nav.about') },
   ]
 
   return (
@@ -43,7 +45,7 @@ export default function Header() {
             >
               <img
                 src="/images/Photo_ProfiL_Detoure.png"
-                alt="Portrait de Lucas Hirschauer"
+                alt={t('header.profile.avatarAlt')}
                 className="w-full h-full object-cover"
               />
             </button>
@@ -55,7 +57,7 @@ export default function Header() {
                 LH
               </motion.div>
               <span className="hidden sm:inline text-sm font-medium text-slate-700">
-                Lucas Hirschauer
+                {t('header.profile.name')}
               </span>
             </Link>
           </div>
@@ -178,14 +180,13 @@ export default function Header() {
                 </div>
                 <div className="text-center space-y-2">
                   <h2 className="text-xl font-semibold text-navy-900">
-                    Lucas Hirschauer
+                    {t('header.profile.name')}
                   </h2>
                   <p className="text-sm text-slate-600">
-                    22 ans • ESILV — M2 Creative Technologies
+                    {t('header.profile.subtitle')}
                   </p>
                   <p className="text-sm text-slate-600">
-                    Ingénieur en devenir, passionné par l&apos;innovation, la 3D,
-                    l&apos;IA et l&apos;automatisation de systèmes concrets.
+                    {t('header.profile.bio')}
                   </p>
                 </div>
                 {/* Signature sur fond blanc */}
@@ -193,7 +194,7 @@ export default function Header() {
                   <div className="bg-white px-4 py-2 rounded-md border border-slate-200">
                     <img
                       src="/images/signature_LH.png"
-                      alt="Signature de Lucas Hirschauer"
+                      alt={t('header.profile.signatureAlt')}
                       className="h-10 w-auto object-contain"
                     />
                   </div>
@@ -203,7 +204,7 @@ export default function Header() {
                   onClick={() => setProfileOpen(false)}
                   className="mt-2 rounded-full bg-navy-900 px-5 py-2 text-sm font-medium text-white hover:bg-navy-800 transition-colors"
                 >
-                  Fermer
+                  {t('header.profile.close')}
                 </button>
               </div>
             </motion.div>

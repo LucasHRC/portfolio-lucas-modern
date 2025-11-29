@@ -1,69 +1,25 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 interface Project {
   id: string
-  title: string
-  subtitle: string
-  description: string
-  tags: string[]
-  featured?: boolean
+  key: string
 }
 
+const PROJECTS: Project[] = [
+  { id: 'race-lock', key: 'raceLock' },
+  { id: '4hirschauer', key: 'fourHirschauer' },
+  { id: 'stmicroelectronics', key: 'stmicroelectronics' },
+  { id: 'skyvioo', key: 'skyvioo' },
+  { id: 'innovation-defense', key: 'innovationDefense' },
+  { id: 'pianopatch', key: 'pianopatch' },
+  { id: 'aquaboulevard', key: 'aquaboulevard' },
+  { id: 'triathlon', key: 'triathlon' },
+]
+
 export default function Projects() {
-  const projects: Project[] = [
-    {
-      id: 'race-lock',
-      title: 'Race&Lock',
-      subtitle: 'Co-inventeur',
-      description: 'Antivol vélo breveté, pré-série validée, présenté au salon Vélo in Paris. Finaliste Moovjee 2023.',
-      tags: ['Hardware', '3D', 'Innovation', 'Brevet'],
-      featured: true,
-    },
-    {
-      id: '4hirschauer',
-      title: 'Plateforme de réservation',
-      subtitle: '4hirschauer',
-      description: 'Plateforme SaaS complète de réservation avec pricing dynamique, déployée en production. Utilisée par un business locatif réel.',
-      tags: ['Web', 'Automatisation', 'Full-stack', 'Production'],
-      featured: true,
-    },
-    {
-      id: 'stmicroelectronics',
-      title: 'Stage STMicroelectronics',
-      subtitle: 'Malta - Industry 4.0',
-      description: 'Solutions IoT pour Industry 4.0, tests en environnement industriel international. Stations recharge connectées.',
-      tags: ['IoT', 'Industrie 4.0', 'Hardware'],
-    },
-    {
-      id: 'skyvioo',
-      title: 'CRM Skyvioo',
-      subtitle: 'Workflow automation',
-      description: 'CRM automatisé avec n8n, qualification prospects, emails HTML, en production chez Skyvioo. Gain de 15h/semaine.',
-      tags: ['Automatisation', 'CRM', 'No-code'],
-    },
-    {
-      id: 'innovation-defense',
-      title: '24H Innovation Défense',
-      subtitle: 'Forces Spéciales',
-      description: 'Tente modulaire prototypée en 24h pour le Ministère des Armées. Présentation finale devant jury militaire.',
-      tags: ['Hardware', 'Prototypage rapide'],
-    },
-    {
-      id: 'pianopatch',
-      title: 'PianoPatch',
-      subtitle: 'Kickstarter',
-      description: 'Produit cuir recyclé, campagne Kickstarter, démarche éco-conception. Expérience complète design produit + business model.',
-      tags: ['Design produit', 'Eco-conception'],
-    },
-    {
-      id: 'mydailyagent',
-      title: 'MyDailyAgent',
-      subtitle: 'Assistant santé intelligent',
-      description: 'Dashboard, analyse séances sport IA, génération recettes adaptatives, liste courses automatisée. Serveur IA local.',
-      tags: ['IA', 'React', 'Automatisation'],
-    },
-  ]
+  const { t } = useTranslation('common')
 
   const container = {
     hidden: { opacity: 0 },
@@ -90,9 +46,11 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h1 className="heading-2 text-navy-900 mb-4">Projets</h1>
+          <h1 className="heading-2 text-navy-900 mb-4">
+            {t('projects.page.title')}
+          </h1>
           <p className="text-xl text-slate-700 max-w-3xl mx-auto">
-            De l'idée au prototype fonctionnel — Innovation hardware, software et design
+            {t('projects.page.subtitle')}
           </p>
         </motion.div>
 
@@ -103,7 +61,16 @@ export default function Projects() {
           animate="show"
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {projects.map((project) => (
+          {PROJECTS.map((project) => {
+            const baseKey = `projects.cards.${project.key}`
+            const featured = (t(`${baseKey}.featured`, {
+              defaultValue: 'false',
+            }) === 'true')
+            const tags = (t(`${baseKey}.tags`, {
+              returnObjects: true,
+            }) as string[])
+
+            return (
             <motion.div
               key={project.id}
               variants={item}
@@ -112,7 +79,7 @@ export default function Projects() {
               <Link
                 to={`/projects/${project.id}`}
                 className={`card group cursor-pointer hover:shadow-xl transition-all duration-300 h-full flex flex-col ${
-                  project.featured ? 'ring-2 ring-navy-200' : ''
+                  featured ? 'ring-2 ring-navy-200' : ''
                 }`}
               >
                 {/* Placeholder image */}
@@ -122,21 +89,25 @@ export default function Projects() {
 
                 {/* Project Header */}
                 <div className="mb-4 flex-grow">
-                  {project.featured && (
+                  {featured && (
                     <span className="inline-block px-3 py-1 bg-navy-100 text-navy-700 rounded-full text-xs font-semibold mb-2">
-                      Projet phare
+                      {t('projects.badge.featured')}
                     </span>
                   )}
                   <h3 className="text-xl font-semibold text-navy-900 mb-1">
-                    {project.title}
+                    {t(`${baseKey}.title`)}
                   </h3>
-                  <p className="text-sm text-slate-600 mb-3">{project.subtitle}</p>
-                  <p className="text-sm text-slate-700 leading-relaxed">{project.description}</p>
+                  <p className="text-sm text-slate-600 mb-3">
+                    {t(`${baseKey}.subtitle`)}
+                  </p>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    {t(`${baseKey}.description`)}
+                  </p>
                 </div>
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag, i) => (
+                  {tags.map((tag, i) => (
                     <span
                       key={i}
                       className="px-2 py-1 bg-slate-100 text-slate-600 rounded text-xs"
@@ -149,13 +120,16 @@ export default function Projects() {
                 {/* CTA */}
                 <div className="mt-auto pt-4 border-t border-slate-100">
                   <span className="text-sm font-medium text-navy-900 group-hover:text-navy-700 transition-colors inline-flex items-center gap-2">
-                    Voir le projet complet
-                    <span className="group-hover:translate-x-1 transition-transform">→</span>
+                    {t('projects.cta.viewFull')}
+                    <span className="group-hover:translate-x-1 transition-transform">
+                      {t('projects.cta.arrow')}
+                    </span>
                   </span>
                 </div>
               </Link>
             </motion.div>
-          ))}
+            )
+          })}
         </motion.div>
       </div>
     </section>
