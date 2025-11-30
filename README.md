@@ -1,94 +1,77 @@
-# Portfolio Lucas Hirschauer - Version Moderne
+# Portfolio Lucas Hirschauer
 
-Portfolio professionnel moderne construit avec React, TypeScript, Three.js et TailwindCSS.
+Portfolio professionnel moderne présentant les projets, expériences et compétences de Lucas Hirschauer. Site web interactif avec visualisation 3D et navigation fluide.
 
-## 🚀 Démarrage rapide
+## Objectif
+
+Ce site présente un portfolio professionnel complet incluant :
+- Projets techniques et entrepreneuriaux
+- Expériences professionnelles
+- Compétences en ingénierie, développement et innovation
+- Visualisation interactive sous forme de réseau de neurones 3D
+
+## Technologies utilisées
+
+- React 19 avec TypeScript
+- Vite pour le build et le développement
+- Three.js et React Three Fiber pour les visualisations 3D
+- TailwindCSS pour le styling
+- React Router pour la navigation
+- Framer Motion et GSAP pour les animations
+- i18next pour l'internationalisation (FR/EN)
+
+## Installation
 
 ```bash
-# Installation des dépendances
 npm install
+```
 
-# Lancer le serveur de développement
+## Développement
+
+```bash
 npm run dev
+```
 
-# Build pour la production
+Le site sera accessible sur http://localhost:5173
+
+## Build de production
+
+```bash
 npm run build
+```
 
-# Prévisualiser le build
+Les fichiers de production seront générés dans le dossier `dist/`
+
+## Prévisualisation du build
+
+```bash
 npm run preview
 ```
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 portfolio-lucas-modern/
 ├── src/
-│   ├── components/        # Composants réutilisables
-│   │   ├── Header.tsx    # Navigation
-│   │   ├── Layout.tsx    # Layout principal
-│   │   ├── Loading.tsx   # Écran de chargement
-│   │   └── ThreeAvatar.tsx # Avatar 3D
-│   ├── pages/            # Pages de l'application
-│   │   ├── Home.tsx      # Page d'accueil
-│   │   ├── About.tsx     # À propos
-│   │   ├── Projects.tsx  # Projets
-│   │   └── Contact.tsx   # Contact
-│   ├── App.tsx           # Composant racine
-│   ├── main.tsx          # Point d'entrée
-│   └── index.css         # Styles globaux
+│   ├── components/      # Composants réutilisables
+│   ├── pages/          # Pages de l'application
+│   ├── data/           # Données du graph neuronal
+│   ├── locales/        # Traductions (FR/EN)
+│   └── utils/          # Utilitaires
 ├── public/
-│   └── model/           # Dossier pour le modèle 3D (.glb)
-└── index.html           # HTML principal
+│   ├── images/         # Images et photos
+│   ├── models/         # Modèles 3D
+│   └── cv/             # Curriculum Vitae
+└── docs/               # Documentation du projet
 ```
 
-## 🎨 Personnalisation
+## Commandes disponibles
 
-### Ajouter votre photo de profil
-1. Placez votre photo dans `public/images/profile.jpg`
-2. Mettez à jour le composant dans `src/pages/About.tsx`
+- `npm run dev` - Lance le serveur de développement
+- `npm run build` - Crée le build de production
+- `npm run preview` - Prévisualise le build de production
+- `npm run lint` - Vérifie le code avec ESLint
 
-### Ajouter votre modèle 3D
-1. Placez votre fichier `.glb` dans `public/model/avatar.glb`
-2. Mettez à jour le chemin dans `src/components/ThreeAvatar.tsx`
+## Licence
 
-### Modifier les couleurs
-Les couleurs sont définies dans `tailwind.config.js`. La palette actuelle :
-- Navy: #0A1A2F (couleur principale)
-- Blanc et nuances de gris
-
-## 🛠 Technologies utilisées
-
-- **React** + **TypeScript** - Framework UI moderne
-- **Vite** - Build tool ultra-rapide
-- **TailwindCSS** - Styling utility-first
-- **Three.js** + **React Three Fiber** - Rendu 3D
-- **Framer Motion** + **GSAP** - Animations fluides
-- **React Router** - Navigation SPA
-
-## 📱 Responsive
-
-Le portfolio est entièrement responsive avec :
-- Navigation mobile avec menu burger
-- Grilles adaptatives pour les projets
-- Optimisation de la scène 3D pour mobile
-
-## 🚀 Déploiement
-
-Pour déployer sur Vercel :
-```bash
-npm run build
-# Puis uploadez le dossier dist/ sur Vercel
-```
-
-## 📝 À faire
-
-- [ ] Ajouter la photo de profil réelle
-- [ ] Importer le modèle 3D GLB
-- [ ] Configurer le formulaire de contact (backend)
-- [ ] Ajouter des captures d'écran des projets
-- [ ] Optimiser les performances sur mobile
-- [ ] Ajouter Google Analytics
-
-## 📄 License
-
-© 2024 Lucas Hirschauer. Tous droits réservés.
+Copyright 2024 Lucas Hirschauer. Tous droits réservés.
