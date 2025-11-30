@@ -100,12 +100,12 @@ export default function Home() {
           </div>
 
           {/* Colonne droite : Statue - optimisée pour mobile */}
-          <div className="flex items-center justify-center order-1 lg:order-2 pb-2 sm:pb-4 lg:pb-8">
+          <div className="flex items-center justify-center order-1 lg:order-2 pb-2 sm:pb-4 lg:pb-8 overflow-visible">
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="w-full h-[50vh] sm:h-[55vh] md:h-[50vh] lg:h-[60vh] max-w-none mx-auto relative"
+              className="w-full h-[50vh] sm:h-[60vh] lg:h-[70vh] max-w-none mx-auto relative overflow-visible"
             >
               <ThreeAvatar />
             </motion.div>

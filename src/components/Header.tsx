@@ -38,17 +38,26 @@ export default function Header() {
         <nav className="flex items-center justify-between h-20">
           {/* Logo + avatar */}
           <div className="flex items-center gap-3 relative z-10">
-            <button
+            <motion.button
               type="button"
               onClick={() => setProfileOpen(true)}
-              className="flex items-center justify-center w-11 h-11 rounded-full overflow-hidden border border-slate-200 shadow-sm bg-white"
+              initial={{ scale: 1.5 }}
+              animate={{ scale: 1 }}
+              transition={{ 
+                duration: 0.6,
+                ease: "easeOut",
+                delay: 0.2
+              }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center justify-center w-11 h-11 rounded-full overflow-hidden border border-slate-200 shadow-sm bg-white cursor-pointer"
             >
               <img
                 src="/images/Photo_ProfiL_Detoure.png"
                 alt={t('header.profile.avatarAlt')}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
-            </button>
+            </motion.button>
             <Link to="/" className="flex items-center gap-2">
               <motion.div
                 whileHover={{ scale: 1.05 }}
@@ -56,9 +65,6 @@ export default function Header() {
               >
                 LH
               </motion.div>
-              <span className="hidden sm:inline text-sm font-medium text-slate-700">
-                {t('header.profile.name')}
-              </span>
             </Link>
           </div>
 

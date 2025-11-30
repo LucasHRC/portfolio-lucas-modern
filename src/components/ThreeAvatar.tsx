@@ -47,69 +47,96 @@ export default function ThreeAvatar() {
   // Calcul dynamique du scale basé sur l'espace réel disponible
   const calculateScale = () => {
     const { containerHeight, height, width } = dimensions
-    // Utiliser la hauteur du conteneur si disponible, sinon estimer
+    // Utiliser la hauteur du conteneur si disponible (maintenant fixe grâce au changement dans Home.tsx)
     const availableHeight = containerHeight > 0 ? containerHeight : height * 0.5
     
     // Sur mobile, utiliser la largeur pour un meilleur ajustement
     const isMobile = width < 1024
-    const baseHeight = isMobile ? 500 : 500 // Hauteur de référence
-    const scaleMultiplier = isMobile ? 1.15 : 1.05 // Légèrement réduit pour éviter le décalage
+    const baseHeight = isMobile ? 500 : 700 // Hauteur de référence ajustée pour desktop (70vh)
+    const scaleMultiplier = isMobile ? 1.4 : 1.8 // Desktop : scale réduit pour voir le modèle en entier
     
-    // Scale optimisé pour remplir l'espace sans dépasser
+    // Scale optimisé pour remplir l'espace sans dépasser et voir le modèle complet
     const scale = Math.min(
-      Math.max(availableHeight / baseHeight * scaleMultiplier, isMobile ? 0.95 : 0.9), 
-      isMobile ? 1.4 : 1.8
+      Math.max(availableHeight / baseHeight * scaleMultiplier, isMobile ? 1.0 : 1.0), 
+      isMobile ? 1.6 : 2.5 // Limite réduite pour éviter que le modèle soit trop grand
     )
     return scale
   }
 
-  // Calcul de la position Y du modèle pour centrage vertical
+  // Calcul de la position Y du modèle pour alignement précis avec le bloc texte
   const calculateModelY = () => {
-    const { containerHeight, height } = dimensions
-    // Utiliser la même logique que calculateScale pour la cohérence
+    const { containerHeight, height, width } = dimensions
+    // Utiliser la hauteur du conteneur (maintenant fixe)
     const availableHeight = containerHeight > 0 ? containerHeight : height * 0.5
+    const isMobile = width < 1024
     
-    // Centrer verticalement : ajuster selon la hauteur disponible
-    // Ajustement pour mieux cadrer le modèle complet
-    const baseY = -1.2
-    const adjustment = (availableHeight - 500) * 0.0005
-    return baseY - adjustment
+    // Alignement précis : le haut du modèle doit être au niveau du sous-titre "Ingénieur Innovation & R&D"
+    // Les pieds doivent être EN BAS des boutons CTA
+    // Avec une hauteur fixe, on peut calculer plus précisément
+    const baseY = isMobile ? -1.6 : -1.5 // Position ajustée pour desktop avec hauteur fixe
+    // Ajustement dynamique basé sur la hauteur disponible (70vh sur desktop)
+    const heightAdjustment = (availableHeight - (isMobile ? 500 : 700)) * 0.001
+    // Ajustement pour aligner les pieds avec les boutons
+    const buttonAlignmentOffset = isMobile ? 0 : -0.2 // Offset réduit car le scale est aussi réduit
+    return baseY - heightAdjustment + buttonAlignmentOffset
   }
 
-  // Calcul de la position Z de la caméra
+  // Calcul de la position Z de la caméra pour un cadrage optimal
   const calculateCameraZ = () => {
     const { containerHeight, height, width } = dimensions
-    // Utiliser la même logique que calculateScale pour la cohérence
+    // Utiliser la hauteur du conteneur (maintenant fixe)
     const availableHeight = containerHeight > 0 ? containerHeight : height * 0.5
     const isMobile = width < 1024
     
-    // S'éloigner davantage pour voir tout le modèle, y compris la tête
-    // Sur mobile, s'éloigner un peu plus pour mieux voir le modèle complet
-    const baseZ = isMobile ? 4.8 : 4.5
-    const baseHeight = 500
-    const adjustment = (availableHeight - baseHeight) * 0.001
-    return Math.max(baseZ - adjustment, isMobile ? 4.3 : 4.0)
+    // La caméra doit être à une distance qui permet de voir le modèle COMPLET
+    // de la tête aux pieds, sans coupure
+    // Distance optimale pour cadrer le modèle entier dans le conteneur
+    const baseZ = isMobile ? 5.2 : 6.5 // Distance ajustée pour voir le modèle complet
+    const baseHeight = isMobile ? 500 : 700
+    // Ajustement dynamique basé sur la hauteur disponible
+    const adjustment = (availableHeight - baseHeight) * 0.0008
+    // Limites pour éviter que la caméra soit trop proche ou trop loin
+    return Math.max(baseZ - adjustment, isMobile ? 4.8 : 6.0)
   }
 
-  // Calcul de la position Y de la caméra pour mieux centrer
+  // Calcul de la position Y de la caméra pour cadrer le modèle correctement
   const calculateCameraY = () => {
     const { containerHeight, height, width } = dimensions
-    // Utiliser la même logique que calculateScale pour la cohérence
+    // Utiliser la hauteur du conteneur (maintenant fixe)
     const availableHeight = containerHeight > 0 ? containerHeight : height * 0.5
     const isMobile = width < 1024
     
-    // Ajuster la hauteur de la caméra pour mieux centrer verticalement
-    // Sur mobile, centrer légèrement plus bas pour mieux voir le modèle
-    const baseY = isMobile ? 0.4 : 0.5
-    const baseHeight = 500
+    // La caméra doit être positionnée pour cadrer le modèle COMPLET
+    // - Le haut du modèle (tête) doit être visible et aligné avec le sous-titre
+    // - Les pieds doivent être ENTIÈREMENT visibles et alignés avec les boutons CTA
+    // Position centrée pour voir le modèle en entier
+    const baseY = isMobile ? 0.05 : 0.0 // Position centrée pour voir le modèle complet
+    const baseHeight = isMobile ? 500 : 700
+    // Ajustement dynamique pour s'adapter à la hauteur du conteneur
     const adjustment = (availableHeight - baseHeight) * 0.0003
-    return baseY + adjustment
+    // Offset pour centrer verticalement le modèle dans le conteneur
+    const framingOffset = isMobile ? 0 : -0.05 // Offset léger pour mieux centrer
+    return baseY + adjustment + framingOffset
   }
 
   const scale = calculateScale()
   const cameraZ = calculateCameraZ()
   const cameraY = calculateCameraY()
   const modelY = calculateModelY()
+  
+  // Calcul de la position Y de l'ombre pour qu'elle soit exactement sous les pieds
+  const calculateShadowY = () => {
+    // L'ombre doit être positionnée juste sous les pieds du modèle
+    // On calcule la position des pieds en fonction de la position Y du modèle et de sa taille
+    // Les pieds sont approximativement à modelY - (hauteur du modèle / 2)
+    // En tenant compte du scale, on ajuste la position de l'ombre
+    const feetPosition = modelY - 1.0 * scale // Position estimée des pieds
+    // L'ombre doit être légèrement en dessous des pieds pour un rendu réaliste
+    const shadowOffset = -0.1 // Petit offset pour que l'ombre soit bien visible sous les pieds
+    return feetPosition + shadowOffset
+  }
+  
+  const shadowY = calculateShadowY()
 
   // Suivi de la souris / du doigt pour orienter la statue
   useEffect(() => {
@@ -182,8 +209,9 @@ export default function ThreeAvatar() {
           {/* Modèle avec scale et position Y dynamiques */}
           <AvatarModel scale={scale} positionY={modelY} />
 
-          {/* Ombres de contact */}
+          {/* Ombres de contact - positionnée sous les pieds */}
           <ContactShadows
+            position={[0, shadowY, 0]}
             opacity={0.55}
             scale={8}
             blur={2.2}
