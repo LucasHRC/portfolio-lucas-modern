@@ -17,7 +17,7 @@
       "p1Label": "Projets techniques menés",
       "p2Label": "Brevet déposé (Race&Lock)",
       "p3Label": "Domaines clés : IA, 3D, IoT, Automatisation",
-      "p4Label": "Ans d'expérimentations, prototypes & R&D appliquée",
+      "p4Label": "Années d'expérimentations, prototypes & R&D appliquée",
       "objective": "Mon objectif : passer rapidement d'une idée à une solution testable, robuste et alignée avec les usages terrain."
     },
     "language": {
@@ -145,51 +145,51 @@
         "title": "Race&Lock",
         "subtitle": "Co-inventeur",
         "description": "Antivol vélo breveté, pré-série validée, présenté au salon Vélo in Paris. Finaliste Moovjee 2023.",
-        "tags": ["Hardware", "3D", "Innovation", "Brevet"],
+        "tags": ["Hardware", "CAO", "Innovation"],
         "featured": true
       },
       "fourHirschauer": {
         "title": "Plateforme de réservation",
         "subtitle": "4hirschauer",
         "description": "Plateforme SaaS complète de réservation avec pricing dynamique, déployée en production. Utilisée par un business locatif réel.",
-        "tags": ["Web", "Automatisation", "Full-stack", "Production"],
+        "tags": ["Web", "Automatisation"],
         "featured": true
       },
       "stmicroelectronics": {
         "title": "Stage STMicroelectronics",
         "subtitle": "Malta - Industry 4.0",
         "description": "Solutions IoT pour Industry 4.0, tests en environnement industriel international. Stations recharge connectées.",
-        "tags": ["IoT", "Industrie 4.0", "Hardware"]
+        "tags": ["Hardware", "CAO", "IoT"]
       },
       "skyvioo": {
         "title": "CRM Skyvioo",
         "subtitle": "Workflow automation",
         "description": "CRM automatisé avec n8n, qualification prospects, emails HTML, en production chez Skyvioo. Gain de 15h/semaine.",
-        "tags": ["Automatisation", "CRM", "No-code"]
+        "tags": ["Automatisation", "Web"]
       },
       "innovationDefense": {
         "title": "24H Innovation Défense",
         "subtitle": "Forces Spéciales",
         "description": "Tente modulaire prototypée en 24h pour le Ministère des Armées. Présentation finale devant jury militaire.",
-        "tags": ["Hardware", "Prototypage rapide"]
+        "tags": ["Hardware", "CAO", "Innovation"]
       },
       "pianopatch": {
         "title": "PianoPatch",
         "subtitle": "Kickstarter",
         "description": "Produit cuir recyclé, campagne Kickstarter, démarche éco-conception. Expérience complète design produit + business model.",
-        "tags": ["Design produit", "Eco-conception"]
+        "tags": ["Design", "Innovation"]
       },
       "aquaboulevard": {
         "title": "Sauveteur Aquatique",
         "subtitle": "Aquaboulevard de Paris - BNSSA",
         "description": "Sauveteur aquatique à l'Aquaboulevard, l'un des complexes aquatiques les plus fréquentés de France. Responsable de la sécurité de centaines de personnes par jour. Gestion de situations d'urgence et conditions extrêmes.",
-        "tags": ["Sécurité", "Responsabilité", "Gestion de crise", "BNSSA"]
+        "tags": ["Sport", "Responsabilite"]
       },
       "triathlon": {
         "title": "Triathlon",
         "subtitle": "Championnat de France UNSS Top 5",
         "description": "Parcours triathlon complet : natation compétitive (4 podiums), équipe compétitive, stages intensifs, Championnat de France UNSS (Top 5), coaching jeunesse. Discipline, rigueur, endurance, transmission.",
-        "tags": ["Sport", "Performance", "Coaching", "Discipline", "Endurance"]
+        "tags": ["Sport", "Performance"]
       }
     },
     "cta": {
@@ -225,9 +225,9 @@
           "Présenté salon Vélo in Paris",
           "Finaliste Moovjee 2023",
           "Mentionné par Frandroid",
-          "50+ unités pré-série produites"
+          "100+ unités pré-série produites"
         ],
-        "tags": ["Hardware", "3D", "Innovation", "Brevet"],
+        "tags": ["Hardware", "CAO", "Innovation"],
         "featured": true
       },
       "skyvioo": {
@@ -242,7 +242,7 @@
           "Automatisation complète pipeline prospects",
           "Templates emails HTML professionnels"
         ],
-        "tags": ["Automatisation", "CRM", "n8n", "Production"],
+        "tags": ["Automatisation", "Web"],
         "featured": true
       },
       "microsoft2017": {
@@ -257,7 +257,7 @@
           "Première vision de l'automatisation",
           "Rencontre avec ingénieurs Microsoft"
         ],
-        "tags": ["Innovation", "IA", "Stage 3ème", "Découverte"]
+        "tags": ["Innovation", "IA"]
       },
       "aquaboulevard": {
         "title": "Sauveteur Aquatique",
@@ -272,7 +272,7 @@
           "Application rigoureuse des protocoles de sécurité",
           "Développement de compétences en gestion du stress et responsabilité"
         ],
-        "tags": ["Sécurité", "Responsabilité", "Gestion de crise", "BNSSA"]
+        "tags": ["Sport", "Responsabilite"]
       },
       "triathlon": {
         "title": "Triathlon",
@@ -288,7 +288,7 @@
           "Classe triathlon Lycée Michelet en seconde",
           "Évolution naturelle vers BNSSA et sécurité aquatique"
         ],
-        "tags": ["Sport", "Performance", "Coaching", "Discipline", "Endurance"]
+        "tags": ["Sport", "Performance"]
       },
       "fourHirschauer": {
         "title": "Plateforme 4hirschauer",
@@ -302,7 +302,7 @@
           "Interface client + dashboard propriétaire",
           "Déploiement cloud Hostinger"
         ],
-        "tags": ["Web", "SaaS", "Supabase", "Full-stack"],
+        "tags": ["Web", "Automatisation"],
         "featured": true
       },
       "stmicro": {
@@ -318,7 +318,7 @@
           "Tests environnement international",
           "IoT CAO"
         ],
-        "tags": ["IoT", "CAO", "Hardware"]
+        "tags": ["Hardware", "CAO", "IoT"]
       },
       "innovationDefense": {
         "title": "24H Innovation Défense",
@@ -332,7 +332,7 @@
           "Travail sous pression",
           "Cahier des charges défense"
         ],
-        "tags": ["Hardware", "Prototypage rapide", "R&D"]
+        "tags": ["Hardware", "CAO", "Innovation"]
       },
       "pianopatch": {
         "title": "PianoPatch",
@@ -346,16 +346,20 @@
           "Cycle produit complet (design → marché)",
           "Expérience business model"
         ],
-        "tags": ["Design produit", "Eco-conception", "Marketing"]
+        "tags": ["Design", "Innovation"]
       }
     },
     "labels": {
       "featured": "Projet phare",
-      "projectType": "Projet personnel",
-      "experienceType": "Expérience pro",
-      "achievementsTitle": "Réalisations clés :",
-      "viewFull": "Voir le projet complet",
-      "arrow": "→"
+      "projectType": "Projet",
+      "experienceType": "Experience",
+      "achievementsTitle": "Realisations cles :",
+      "viewFull": "Voir le projet",
+      "arrow": "→",
+      "filterByTags": "Filtrer par tags",
+      "clearFilters": "Effacer les filtres",
+      "noResults": "Aucun projet ne correspond aux filtres",
+      "projectsCount": "{{count}} projet(s)"
     }
   },
   "neuralMap": {
@@ -402,7 +406,7 @@
     "raceLock": {
       "hero": {
         "title": "Race&Lock",
-        "subtitle": "Cadenas vélo à triple usage — Co-inventeur avec Gaëtan Hirschauer",
+        "subtitle": "Cadenas vélo à triple usage — Co-inventeur avec Gaétan Hirschauer",
         "visitSite": "Visiter le site Race&Lock",
         "logoAlt": "Logo Race&Lock"
       },
@@ -437,7 +441,7 @@
           "title": "Industrialisation",
           "items": [
             "Sourcing fournisseurs métallurgie et usinage",
-            "Montage pré-série (50+ unités)",
+            "Montage pré-série (100+ unités)",
             "Installation sur vélos clients à Clamart",
             "Collecte retours utilisateurs et améliorations",
             "Optimisation processus de production",
@@ -447,7 +451,7 @@
         "ip": {
           "title": "Propriété Intellectuelle & Communication",
           "items": [
-            "Dépôt de brevet (co-inventeur avec Gaëtan)",
+            "Dépôt de brevet (co-inventeur avec Gaétan)",
             "Branding et identité visuelle",
             "Pitch investisseurs (finaliste Moovjee 2023)",
             "Présentation salon Vélo in Paris",
@@ -461,7 +465,7 @@
       },
       "origin": {
         "title": "L'origine du projet",
-        "p1": "**Mon frère Gaëtan et moi sommes triathlètes.** Depuis des années, nous faisons tous nos déplacements en vélo — entraînements, compétitions, trajets quotidiens. Et comme beaucoup de cyclistes urbains, nous avons eu **énormément de problèmes de vol de vélo**, nous contraignant à utiliser des cadenas en U : plus lourds, plus encombrants, mais plus sécurisants.",
+        "p1": "**Mon frère Gaétan et moi sommes triathlètes.** Depuis des années, nous faisons tous nos déplacements en vélo — entraînements, compétitions, trajets quotidiens. Et comme beaucoup de cyclistes urbains, nous avons eu **énormément de problèmes de vol de vélo**, nous contraignant à utiliser des cadenas en U : plus lourds, plus encombrants, mais plus sécurisants.",
         "p2": "Le déclic est venu quand nous avons voulu adopter une **position aérodynamique sur nos guidons** pour mieux combattre le vent, même pour un simple trajet. Nous avons alors pensé : *\"Et si on trouvait une solution pour accrocher ce cadenas sur le guidon ?\"*",
         "p3": "L'idée était simple : **donner une utilité au cadenas en U sur le vélo pour justifier son poids et équilibrer le vélo**. Au lieu de le transporter comme un fardeau, pourquoi ne pas en faire un prolongateur de guidon fonctionnel ?"
       },
@@ -529,9 +533,14 @@
             "subtitle": "Co-inventeur"
           },
           "units": {
-            "value": "50+",
+            "value": "100+",
             "label": "Unités pré-série",
             "subtitle": "Produites & installées"
+          },
+          "iterations": {
+            "value": "5+",
+            "label": "Itérations produit",
+            "subtitle": "Sur le produit final"
           },
           "moovjee": {
             "value": "2023",
@@ -583,7 +592,7 @@
       },
       "reflection": {
         "title": "Ce que Race&Lock m'a appris",
-        "p1": "Race&Lock représente **mon premier projet complet, du concept à l'industrialisation**. En co-inventant avec mon frère Gaëtan, j'ai appris l'intégralité de la chaîne : R&D, modélisation 3D, prototypage, tests mécaniques, propriété intellectuelle, business model, présentation publique et relations presse.",
+        "p1": "Race&Lock représente **mon premier projet complet, du concept à l'industrialisation**. En co-inventant avec mon frère Gaétan, j'ai appris l'intégralité de la chaîne : R&D, modélisation 3D, prototypage, tests mécaniques, propriété intellectuelle, business model, présentation publique et relations presse.",
         "p2": "C'est aussi le projet qui m'a confirmé que **l'innovation hardware était ma voie** : transformer un problème quotidien (le poids du cadenas) en solution fonctionnelle (prolongateur aérodynamique) m'a montré le pouvoir de l'ingénierie créative et de la modélisation 3D.",
         "p3": "Aujourd'hui, Race&Lock est toujours en vente à Clamart, et chaque installation me rappelle que l'innovation naît souvent de problèmes simples qu'on transforme en opportunités."
       },

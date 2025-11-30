@@ -131,8 +131,9 @@ export default function About() {
             // Trouver toutes les années uniques pour l'alignement
             return (
               <div className="max-w-7xl mx-auto">
-                {/* Grid 3 colonnes sur desktop, 1 colonne sur mobile */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+                <div className="relative rounded-3xl bg-white/80 backdrop-blur-xl border border-white/50 shadow-2xl p-6 md:p-10">
+                  {/* Grid 3 colonnes sur desktop, 1 colonne sur mobile */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
                   {/* Colonne Sport */}
                   <div className="relative">
                     <div className="sticky top-32 mb-6">
@@ -232,6 +233,7 @@ export default function About() {
                         ))}
                       </div>
                     </div>
+                  </div>
                   </div>
                 </div>
               </div>

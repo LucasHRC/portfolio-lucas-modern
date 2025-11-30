@@ -145,51 +145,51 @@
         "title": "Race&Lock",
         "subtitle": "Co-inventor",
         "description": "Patented bike lock, validated pre‑series, showcased at Vélo in Paris. Moovjee 2023 finalist.",
-        "tags": ["Hardware", "3D", "Innovation", "Patent"],
+        "tags": ["Hardware", "CAD", "Innovation"],
         "featured": true
       },
       "fourHirschauer": {
         "title": "Booking platform",
         "subtitle": "4hirschauer",
         "description": "Full SaaS booking platform with dynamic pricing, deployed in production and used by a real rental business.",
-        "tags": ["Web", "Automation", "Full‑stack", "Production"],
+        "tags": ["Web", "Automation"],
         "featured": true
       },
       "stmicroelectronics": {
         "title": "STMicroelectronics internship",
         "subtitle": "Malta - Industry 4.0",
         "description": "IoT solutions for Industry 4.0, tested in an international industrial environment. Connected charging stations.",
-        "tags": ["IoT", "Industry 4.0", "Hardware"]
+        "tags": ["Hardware", "CAD", "IoT"]
       },
       "skyvioo": {
         "title": "Skyvioo CRM",
         "subtitle": "Workflow automation",
         "description": "Automated CRM with n8n, lead qualification, HTML emails, in production at Skyvioo. Saves 15h/week.",
-        "tags": ["Automation", "CRM", "No‑code"]
+        "tags": ["Automation", "Web"]
       },
       "innovationDefense": {
         "title": "24H Innovation Defense",
         "subtitle": "Special Forces",
         "description": "Modular tent prototyped in 24 hours for the French Ministry of Armed Forces. Final presentation in front of a military jury.",
-        "tags": ["Hardware", "Rapid prototyping"]
+        "tags": ["Hardware", "CAD", "Innovation"]
       },
       "pianopatch": {
         "title": "PianoPatch",
         "subtitle": "Kickstarter",
         "description": "Recycled leather product, Kickstarter campaign, eco‑design approach. Full experience from product design to business model.",
-        "tags": ["Product design", "Eco‑design"]
+        "tags": ["Design", "Innovation"]
       },
       "aquaboulevard": {
         "title": "Lifeguard",
         "subtitle": "Aquaboulevard de Paris - BNSSA",
         "description": "Lifeguard at Aquaboulevard, one of the busiest water parks in France. Responsible for the safety of hundreds of people per day. Crisis management and extreme conditions.",
-        "tags": ["Safety", "Responsibility", "Crisis management", "BNSSA"]
+        "tags": ["Sport", "Responsibility"]
       },
       "triathlon": {
         "title": "Triathlon — Identity pillar",
         "subtitle": "French UNSS Championship Top 5",
         "description": "Complete triathlon journey: competitive swimming (4 podiums), competitive team, intensive camps, French UNSS Championship (Top 5), youth coaching. Discipline, rigour, endurance, transmission.",
-        "tags": ["Sport", "Performance", "Coaching", "Discipline", "Endurance"]
+        "tags": ["Sport", "Performance"]
       }
     },
     "cta": {
@@ -227,7 +227,7 @@
           "Mentioned by Frandroid",
           "50+ pre‑series units produced"
         ],
-        "tags": ["Hardware", "3D", "Innovation", "Patent"],
+        "tags": ["Hardware", "CAD", "Innovation"],
         "featured": true
       },
       "skyvioo": {
@@ -242,7 +242,7 @@
           "Fully automated leads pipeline",
           "Professional HTML email templates"
         ],
-        "tags": ["Automation", "CRM", "n8n", "Production"],
+        "tags": ["Automation", "Web"],
         "featured": true
       },
       "microsoft2017": {
@@ -257,7 +257,7 @@
           "First exposure to automation",
           "Met Microsoft engineers"
         ],
-        "tags": ["Innovation", "AI", "Middle school internship", "Discovery"]
+        "tags": ["Innovation", "IA"]
       },
       "aquaboulevard": {
         "title": "Lifeguard",
@@ -272,7 +272,7 @@
           "Strict application of safety protocols",
           "Developed strong crisis management and responsibility skills"
         ],
-        "tags": ["Safety", "Responsibility", "Crisis management", "BNSSA"]
+        "tags": ["Sport", "Responsibility"]
       },
       "triathlon": {
         "title": "Triathlon — Identity pillar",
@@ -288,7 +288,7 @@
           "Triathlon class at Lycée Michelet",
           "Natural progression towards BNSSA and aquatic safety"
         ],
-        "tags": ["Sport", "Performance", "Coaching", "Discipline", "Endurance"]
+        "tags": ["Sport", "Performance"]
       },
       "fourHirschauer": {
         "title": "4hirschauer platform",
@@ -302,7 +302,7 @@
           "Client interface + owner dashboard",
           "Cloud deployment on Hostinger"
         ],
-        "tags": ["Web", "SaaS", "Supabase", "Full‑stack"],
+        "tags": ["Web", "Automation"],
         "featured": true
       },
       "stmicro": {
@@ -317,7 +317,7 @@
           "Solutions deployed on the factory floor",
           "Tests in an international environment"
         ],
-        "tags": ["IoT", "Industry 4.0", "Hardware"]
+        "tags": ["Hardware", "CAD", "IoT"]
       },
       "innovationDefense": {
         "title": "24H Innovation Defense",
@@ -331,7 +331,7 @@
           "Work under extreme time pressure",
           "Defense‑grade requirements"
         ],
-        "tags": ["Hardware", "Rapid prototyping", "R&D"]
+        "tags": ["Hardware", "CAD", "Innovation"]
       },
       "pianopatch": {
         "title": "PianoPatch",
@@ -345,16 +345,20 @@
           "Full product cycle (design → market)",
           "Business model experience"
         ],
-        "tags": ["Product design", "Eco‑design", "Marketing"]
+        "tags": ["Design", "Innovation"]
       }
     },
     "labels": {
       "featured": "Key project",
-      "projectType": "Personal project",
-      "experienceType": "Professional experience",
+      "projectType": "Project",
+      "experienceType": "Experience",
       "achievementsTitle": "Key achievements:",
-      "viewFull": "View full project",
-      "arrow": "→"
+      "viewFull": "View project",
+      "arrow": "→",
+      "filterByTags": "Filter by tags",
+      "clearFilters": "Clear filters",
+      "noResults": "No projects match the filters",
+      "projectsCount": "{{count}} project(s)"
     }
   },
   "neuralMap": {
@@ -401,7 +405,7 @@
     "raceLock": {
       "hero": {
         "title": "Race&Lock",
-        "subtitle": "Triple-use bike lock — Co-inventor with Gaëtan Hirschauer",
+        "subtitle": "Triple-use bike lock — Co-inventor with Gaétan Hirschauer",
         "visitSite": "Visit Race&Lock website",
         "logoAlt": "Race&Lock logo"
       },
@@ -436,7 +440,7 @@
           "title": "Industrialization",
           "items": [
             "Supplier sourcing for metallurgy and machining",
-            "Pre-series assembly (50+ units)",
+            "Pre-series assembly (100+ units)",
             "Installation on customer bikes in Clamart",
             "User feedback collection and improvements",
             "Production process optimization",
@@ -446,7 +450,7 @@
         "ip": {
           "title": "Intellectual Property & Communication",
           "items": [
-            "Patent filing (co-inventor with Gaëtan)",
+            "Patent filing (co-inventor with Gaétan)",
             "Branding and visual identity",
             "Investor pitch (Moovjee 2023 finalist)",
             "Vélo in Paris trade show presentation",
@@ -460,7 +464,7 @@
       },
       "origin": {
         "title": "Project origin",
-        "p1": "**My brother Gaëtan and I are triathletes.** For years, we've been doing all our trips by bike — training, competitions, daily commutes. And like many urban cyclists, we've had **major bike theft problems**, forcing us to use U-locks: heavier, bulkier, but more secure.",
+        "p1": "**My brother Gaétan and I are triathletes.** For years, we've been doing all our trips by bike — training, competitions, daily commutes. And like many urban cyclists, we've had **major bike theft problems**, forcing us to use U-locks: heavier, bulkier, but more secure.",
         "p2": "The trigger came when we wanted to adopt an **aerodynamic position on our handlebars** to better fight the wind, even for a simple trip. We then thought: *\"What if we found a solution to attach this lock to the handlebar?\"*",
         "p3": "The idea was simple: **give the U-lock a purpose on the bike to justify its weight and balance the bike**. Instead of carrying it as a burden, why not make it a functional handlebar extension?"
       },
@@ -528,9 +532,14 @@
             "subtitle": "Co-inventor"
           },
           "units": {
-            "value": "50+",
+            "value": "100+",
             "label": "Pre-series units",
             "subtitle": "Produced & installed"
+          },
+          "iterations": {
+            "value": "5+",
+            "label": "Product iterations",
+            "subtitle": "On final product"
           },
           "moovjee": {
             "value": "2023",
@@ -582,7 +591,7 @@
       },
       "reflection": {
         "title": "What Race&Lock taught me",
-        "p1": "Race&Lock represents **my first complete project, from concept to industrialization**. By co-inventing with my brother Gaëtan, I learned the entire chain: R&D, 3D modeling, prototyping, mechanical testing, intellectual property, business model, public presentation and press relations.",
+        "p1": "Race&Lock represents **my first complete project, from concept to industrialization**. By co-inventing with my brother Gaétan, I learned the entire chain: R&D, 3D modeling, prototyping, mechanical testing, intellectual property, business model, public presentation and press relations.",
         "p2": "It's also the project that confirmed to me that **hardware innovation was my path**: transforming a daily problem (the weight of the lock) into a functional solution (aerodynamic extension) showed me the power of creative engineering and 3D modeling.",
         "p3": "Today, Race&Lock is still on sale in Clamart, and each installation reminds me that innovation often comes from simple problems that we turn into opportunities."
       },

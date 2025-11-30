@@ -1,9 +1,10 @@
-import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import ProjectCard from '../components/ProjectCard'
+import TagFilter from '../components/TagFilter'
 
-// Mapping des logos pour chaque projet/expérience
+// Mapping des logos pour chaque projet/experience
 const getLogoPath = (slug: string): string | null => {
   const logoMap: Record<string, string> = {
     'race-lock': '/images/Logos/Logo_R&L.avif',
@@ -29,6 +30,7 @@ interface PortfolioItem {
 
 export default function Portfolio() {
   const [filter, setFilter] = useState<'ALL' | 'PROJECT' | 'EXPERIENCE'>('ALL')
+  const [activeTags, setActiveTags] = useState<string[]>([])
   const { t } = useTranslation('common')
 
   const portfolioItems: PortfolioItem[] = [
@@ -43,9 +45,56 @@ export default function Portfolio() {
     { id: 'pianopatch', key: 'pianopatch', type: 'PROJECT', slug: 'pianopatch' },
   ]
 
-  const filteredItems = portfolioItems.filter(item => 
-    filter === 'ALL' || item.type === filter
-  )
+  // Extraire les tags de chaque item
+  const getItemTags = (itemKey: string): string[] => {
+    try {
+      return t(`portfolio.items.${itemKey}.tags`, { returnObjects: true }) as string[]
+    } catch {
+      return []
+    }
+  }
+
+  // Calculer tous les tags uniques et leur compteur
+  const { allTags, tagCounts } = useMemo(() => {
+    const counts: Record<string, number> = {}
+    
+    portfolioItems.forEach((item) => {
+      const tags = getItemTags(item.key)
+      tags.forEach((tag) => {
+        counts[tag] = (counts[tag] || 0) + 1
+      })
+    })
+
+    // Trier par frequence decroissante
+    const sortedTags = Object.keys(counts).sort((a, b) => counts[b] - counts[a])
+
+    return { allTags: sortedTags, tagCounts: counts }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t])
+
+  // Filtrer les items par type ET par tags
+  const filteredItems = useMemo(() => {
+    return portfolioItems.filter((item) => {
+      // Filtre par type
+      if (filter !== 'ALL' && item.type !== filter) return false
+
+      // Filtre par tags (intersection)
+      if (activeTags.length > 0) {
+        const itemTags = getItemTags(item.key)
+        const hasMatchingTag = activeTags.some((tag) => itemTags.includes(tag))
+        if (!hasMatchingTag) return false
+      }
+
+      return true
+    })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter, activeTags, t])
+
+  const handleTagToggle = (tag: string) => {
+    setActiveTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    )
+  }
 
   return (
     <section className="min-h-screen pt-32 pb-20">
@@ -55,7 +104,7 @@ export default function Portfolio() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
           <h1 className="heading-2 text-navy-900 mb-4">
             {t('portfolio.page.title')}
@@ -64,11 +113,11 @@ export default function Portfolio() {
             {t('portfolio.page.subtitle')}
           </p>
 
-          {/* Filtres */}
-          <div className="flex justify-center gap-3">
+          {/* Filtres par type */}
+          <div className="flex flex-wrap justify-center gap-3 mb-6">
             <button
               onClick={() => setFilter('ALL')}
-              className={`px-6 py-2 rounded-lg font-medium transition-all ${
+              className={`px-5 py-2 rounded-lg font-medium transition-all text-sm ${
                 filter === 'ALL'
                   ? 'bg-navy-900 text-white shadow-lg'
                   : 'bg-white text-slate-700 border border-slate-200 hover:border-navy-900'
@@ -80,142 +129,96 @@ export default function Portfolio() {
             </button>
             <button
               onClick={() => setFilter('PROJECT')}
-              className={`px-6 py-2 rounded-lg font-medium transition-all ${
+              className={`px-5 py-2 rounded-lg font-medium transition-all text-sm ${
                 filter === 'PROJECT'
                   ? 'bg-navy-900 text-white shadow-lg'
                   : 'bg-white text-slate-700 border border-slate-200 hover:border-navy-900'
               }`}
             >
               {t('portfolio.filters.labelProjectsCount', {
-                count: portfolioItems.filter(i => i.type === 'PROJECT').length,
+                count: portfolioItems.filter((i) => i.type === 'PROJECT').length,
               })}
             </button>
             <button
               onClick={() => setFilter('EXPERIENCE')}
-              className={`px-6 py-2 rounded-lg font-medium transition-all ${
+              className={`px-5 py-2 rounded-lg font-medium transition-all text-sm ${
                 filter === 'EXPERIENCE'
                   ? 'bg-navy-900 text-white shadow-lg'
                   : 'bg-white text-slate-700 border border-slate-200 hover:border-navy-900'
               }`}
             >
               {t('portfolio.filters.labelExperiencesCount', {
-                count: portfolioItems.filter(i => i.type === 'EXPERIENCE').length,
+                count: portfolioItems.filter((i) => i.type === 'EXPERIENCE').length,
               })}
             </button>
           </div>
         </motion.div>
 
-        {/* Liste des items */}
-        <div className="space-y-8">
-          {filteredItems.map((item, index) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`card hover:shadow-xl transition-all group ${
-                item.featured ? 'ring-2 ring-navy-200' : ''
-              }`}
+        {/* Filtres par tags */}
+        <TagFilter
+          allTags={allTags}
+          activeTags={activeTags}
+          onTagToggle={handleTagToggle}
+          tagCounts={tagCounts}
+        />
+
+        {/* Compteur de resultats */}
+        <div className="flex items-center justify-between mb-6">
+          <p className="text-sm text-slate-500">
+            {t('portfolio.labels.projectsCount', { count: filteredItems.length })}
+          </p>
+          {activeTags.length > 0 && (
+            <button
+              onClick={() => setActiveTags([])}
+              className="text-sm text-slate-500 hover:text-navy-900 transition-colors"
             >
-              <div className="grid md:grid-cols-3 gap-6">
-                {/* Colonne gauche : Info basiques */}
-                <div className="md:col-span-1">
-                  {item.featured && (
-                    <div className="flex items-center gap-2 mb-3">
-                      <svg className="w-4 h-4 text-amber-500 fill-current" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                      <span className="text-xs font-medium text-amber-600">Mise en avant</span>
-                    </div>
-                  )}
-                  {/* Logo */}
-                  {getLogoPath(item.slug) && (
-                    <div className="mb-4">
-                      <img
-                        src={getLogoPath(item.slug)!}
-                        alt={`Logo ${t(`portfolio.items.${item.key}.title`)}`}
-                        className="h-16 w-auto object-contain"
-                        loading="lazy"
-                        onError={(e) => {
-                          // Cacher l'image si elle ne charge pas
-                          e.currentTarget.style.display = 'none'
-                        }}
-                      />
-                    </div>
-                  )}
-                  <h3 className="text-xl font-bold text-navy-900 mb-2">
-                    {t(`portfolio.items.${item.key}.title`)}
-                  </h3>
-                  <p className="text-sm font-medium text-slate-600 mb-2">
-                    {t(`portfolio.items.${item.key}.organization`)}
-                  </p>
-                  <p className="text-xs text-slate-500 mb-4">
-                    {t(`portfolio.items.${item.key}.period`)}
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {(t(`portfolio.items.${item.key}.tags`, {
-                      returnObjects: true,
-                    }) as string[]).map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-1 bg-slate-100 text-slate-600 rounded text-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <span
-                    className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
-                      item.type === 'PROJECT'
-                        ? 'bg-blue-100 text-blue-700'
-                        : 'bg-green-100 text-green-700'
-                    }`}
-                  >
-                    {item.type === 'PROJECT'
-                      ? t('portfolio.labels.projectType')
-                      : t('portfolio.labels.experienceType')}
-                  </span>
-                </div>
-
-                {/* Colonne milieu : Description + achievements */}
-                <div className="md:col-span-2">
-                  <p className="text-base text-slate-700 leading-relaxed mb-6">
-                    {t(`portfolio.items.${item.key}.description`)}
-                  </p>
-
-                  <div className="mb-6">
-                    <h4 className="text-sm font-semibold text-navy-900 mb-3">
-                      {t('portfolio.labels.achievementsTitle')}
-                    </h4>
-                    <ul className="grid md:grid-cols-2 gap-2">
-                      {(t(`portfolio.items.${item.key}.achievements`, {
-                        returnObjects: true,
-                      }) as string[]).map((achievement, i) => (
-                        <li key={i} className="text-sm text-slate-700">
-                          ✓ {achievement}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link
-                    to={`/projects/${item.slug}`}
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-navy-900 text-white rounded-lg font-medium hover:bg-navy-800 transition-colors group-hover:shadow-lg"
-                  >
-                    {t('portfolio.labels.viewFull')}
-                    <span className="group-hover:translate-x-1 transition-transform">
-                      {t('portfolio.labels.arrow')}
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              {t('portfolio.labels.clearFilters')}
+            </button>
+          )}
         </div>
+
+        {/* Grille de projets */}
+        {filteredItems.length > 0 ? (
+          <motion.div
+            layout
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredItems.map((item) => (
+                <ProjectCard
+                  key={item.id}
+                  id={item.id}
+                  itemKey={item.key}
+                  type={item.type}
+                  slug={item.slug}
+                  featured={item.featured}
+                  logoPath={getLogoPath(item.slug)}
+                  tags={getItemTags(item.key)}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-16"
+          >
+            <p className="text-slate-500 text-lg">
+              {t('portfolio.labels.noResults')}
+            </p>
+            <button
+              onClick={() => {
+                setFilter('ALL')
+                setActiveTags([])
+              }}
+              className="mt-4 text-navy-900 font-medium hover:underline"
+            >
+              {t('portfolio.labels.clearFilters')}
+            </button>
+          </motion.div>
+        )}
       </div>
     </section>
   )
 }
-

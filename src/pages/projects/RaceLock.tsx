@@ -403,7 +403,7 @@ export default function RaceLock() {
           viewport={{ once: true }}
         >
           <h2 className="heading-3 text-navy-900 mb-6">{t('project.raceLock.results.title')}</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mb-8">
             <div className="text-center card">
               <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.raceLock.results.stats.patent.value')}</div>
               <div className="text-sm text-slate-700 font-semibold">{t('project.raceLock.results.stats.patent.label')}</div>
@@ -413,6 +413,11 @@ export default function RaceLock() {
               <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.raceLock.results.stats.units.value')}</div>
               <div className="text-sm text-slate-700 font-semibold">{t('project.raceLock.results.stats.units.label')}</div>
               <div className="text-xs text-slate-600 mt-1">{t('project.raceLock.results.stats.units.subtitle')}</div>
+            </div>
+            <div className="text-center card">
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.raceLock.results.stats.iterations.value')}</div>
+              <div className="text-sm text-slate-700 font-semibold">{t('project.raceLock.results.stats.iterations.label')}</div>
+              <div className="text-xs text-slate-600 mt-1">{t('project.raceLock.results.stats.iterations.subtitle')}</div>
             </div>
             <div className="text-center card">
               <div className="text-4xl font-bold text-blue-600 mb-2">{t('project.raceLock.results.stats.moovjee.value')}</div>

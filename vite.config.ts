@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/portfolio-lucas-modern/', // ⚠️ IMPORTANT: Remplacez par le nom exact de votre repository GitHub
+  base: '/', // Base path pour Hostinger (racine du domaine)
   server: {
     port: 5502,
   },
