@@ -195,13 +195,20 @@ export default function Header() {
                     {t('header.profile.bio')}
                   </p>
                 </div>
-                {/* Signature sur fond blanc */}
-                <div className="mt-2 w-full flex justify-center">
-                  <div className="bg-white px-4 py-2 rounded-md border border-slate-200">
+                {/* Signature - protégée contre le téléchargement */}
+                <div 
+                  className="mt-2 w-full flex justify-center"
+                  onContextMenu={(e) => e.preventDefault()}
+                >
+                  <div className="bg-white px-4 py-2 rounded-md border border-slate-200 relative select-none">
+                    {/* Overlay transparent pour bloquer les interactions directes avec l'image */}
+                    <div className="absolute inset-0 z-10" />
                     <img
                       src="/images/signature_LH.png"
                       alt={t('header.profile.signatureAlt')}
-                      className="h-10 w-auto object-contain"
+                      className="h-10 w-auto object-contain pointer-events-none"
+                      draggable={false}
+                      onDragStart={(e) => e.preventDefault()}
                     />
                   </div>
                 </div>

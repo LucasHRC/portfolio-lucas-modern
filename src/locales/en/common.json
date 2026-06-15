@@ -40,6 +40,7 @@
       "subtitle": "22 years old • ESILV — M2 Creative Technologies",
       "bio": "Future engineer, passionate about innovation, 3D, AI and the automation of real-world systems.",
       "signatureAlt": "Signature of Lucas Hirschauer",
+      "signatureNotice": "Personal signature — display only, no download allowed.",
       "close": "Close"
     }
   },
@@ -133,7 +134,8 @@
       "placeholderMessage": "Your message...",
       "submit": "Send message"
     },
-    "signatureAlt": "Signature of Lucas Hirschauer"
+    "signatureAlt": "Signature of Lucas Hirschauer",
+    "signatureProtected": "Personal signature shown for reference only — downloading is not permitted."
   },
   "projects": {
     "page": {

@@ -118,13 +118,20 @@ export default function Contact() {
               ))}
             </div>
 
-            {/* Signature */}
+            {/* Signature - protégée contre le téléchargement */}
             <div className="mb-12 flex justify-center">
-              <div className="bg-white px-6 py-4 rounded-xl border border-slate-200 shadow-sm">
+              <div 
+                className="bg-white px-6 py-4 rounded-xl border border-slate-200 shadow-sm relative select-none"
+                onContextMenu={(e) => e.preventDefault()}
+              >
+                {/* Overlay transparent pour bloquer les interactions directes avec l'image */}
+                <div className="absolute inset-0 z-10" />
                 <img
                   src="/images/signature_LH.png"
                   alt={t('contact.signatureAlt')}
-                  className="h-12 w-auto object-contain"
+                  className="h-12 w-auto object-contain pointer-events-none"
+                  draggable={false}
+                  onDragStart={(e) => e.preventDefault()}
                 />
               </div>
             </div>

@@ -95,3 +95,7 @@ Le fichier `vite.config.ts` est configuré avec `base: '/'` pour un déploiement
 - Vérifiez que les chemins dans le code sont relatifs (commencent par `/` ou `./`)
 
 
+
+
+
+
